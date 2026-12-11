@@ -28,7 +28,7 @@ export default async function Home() {
           <em>{sunday ? `${fmtDate(sunday.date)} · ${sunday.passage}` : ""}</em>
           <span className="go">설교 보기 →</span>
         </a>
-        <a href={PAGES.bulletin} target="_blank" rel="noopener" className="ch-card bu">
+        <a href={PAGES.bulletin} target="_top" className="ch-card bu">
           <small>BULLETIN · 주보</small>
           <b>이번 주 주보</b>
           <em>예배 순서와 교회 소식</em>

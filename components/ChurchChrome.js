@@ -49,8 +49,8 @@ export function ChurchFooter() {
           <a href="https://www.instagram.com/purduekoreanchurch/" target="_blank" rel="noopener">교회 인스타그램</a>
           <a href="https://www.youtube.com/channel/UCoI8yu9To2EGRQn16xxbwKA" target="_blank" rel="noopener">작은불꽃 유튜브</a>
           <a href="https://www.instagram.com/littlespark_purdue/" target="_blank" rel="noopener">작은불꽃 인스타그램</a>
-          <a href={`${GSITE}/bulletin`} target="_blank" rel="noopener">주보</a>
-          <a href={`${GSITE}/advertisement`} target="_blank" rel="noopener">사고팔고</a>
+          <Link href="/church/bulletin">주보</Link>
+          <Link href="/church/market">사고팔고</Link>
         </div>
       </div>
       <div className="cx-copy">© {new Date().getFullYear()} Korean Presbyterian Church of Purdue</div>
