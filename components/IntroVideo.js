@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 
 // 교회 첫 화면: 표어(모션) → 소개 → 소개 영상(무음 자동 반복, 누르면 소리)
-export default function IntroVideo() {
+export default function IntroVideo({ part = "all" }) {
   const v = useRef(null);
   const [muted, setMuted] = useState(true);
   const toggle = () => {
@@ -11,8 +11,8 @@ export default function IntroVideo() {
     if (!el.muted) { el.currentTime = 0; el.play(); }
   };
   return (
-    <main className="hx">
-      <section className="hx-hero">
+    <main className={`hx part-${part}`}>
+      {part !== "video" && <section className="hx-hero">
         <svg className="hx-rings" viewBox="0 0 400 400" aria-hidden="true">
           {[60, 110, 160, 200].map((r) => <circle key={r} cx="200" cy="200" r={r} />)}
           <circle className="dot" cx="200" cy="40" r="3" /><circle className="dot" cx="40" cy="200" r="3" /><circle className="dot" cx="320" cy="320" r="3" />
@@ -26,18 +26,18 @@ export default function IntroVideo() {
         </div>
         <svg className="hx-wave a" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 20 400 20 600 55 C800 90 1000 90 1200 50 L1200 120 L0 120Z" /></svg>
         <svg className="hx-wave b" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C250 40 450 95 700 70 C900 50 1050 40 1200 65 L1200 120 L0 120Z" /></svg>
-      </section>
+      </section>}
 
-      <section className="hx-intro">
+      {part === "all" && <section className="hx-intro">
         <h2>예수님의 말씀이<br /><em>우리의 삶을 빚는 공동체</em></h2>
         <p>하나님의 큰일을 믿음 소망 사랑으로 펼치는<br />퍼듀 공동체에 오신 여러분을 환영합니다.</p>
         <div className="hx-tag"><i />예배 · 양육 · 선교 <em>Worship · Discipleship · Mission</em></div>
-      </section>
+      </section>}
 
-      <section className="hx-video">
+      {part !== "rooted" && <section className="hx-video">
         <video ref={v} src="/media/church-intro.mp4" poster="/media/church-intro.jpg" autoPlay muted loop playsInline preload="auto" onClick={toggle} />
         <button onClick={toggle} className="iv-btn">{muted ? "소리 켜기" : "소리 끄기"}</button>
-      </section>
+      </section>}
     </main>
   );
 }

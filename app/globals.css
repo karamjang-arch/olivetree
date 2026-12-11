@@ -1205,3 +1205,17 @@ html.in-frame:has(.ch-links) body{background:#f7f5ee}
 .ev-hero{margin:16px 0;border-radius:16px;overflow:hidden}
 .ev-hero img{width:100%;display:block}
 @media (max-width:820px){.ev-grid{grid-template-columns:1fr 1fr;gap:12px}.ev-tx b{font-size:15px}}
+
+/* ── 액자 고정 높이 원칙: 액자 안에서는 절대 스크롤하지 않고, 화면이 액자 높이에 맞춰 들어간다 ── */
+html.in-frame:has(.part-video),html.in-frame:has(.part-rooted),html.in-frame:has(.ch-wrap){overflow:hidden}
+.in-frame .hx.part-video,.in-frame .hx.part-rooted{height:100vh;padding:0;max-width:none;background:transparent}
+.in-frame .hx.part-video .hx-video{border-radius:0;box-shadow:none;height:100vh}
+.in-frame .hx.part-rooted .hx-hero{height:100vh;min-height:0;border-radius:0}
+.in-frame .hx.part-rooted .hx-txt{padding:20px 18px 60px}
+html.in-frame:has(.part-video) body,html.in-frame:has(.part-rooted) body{background:#1c2b34}
+@media (max-width:600px){
+  .hx-txt p br{display:none}
+  .hx-txt p{font-size:14px;line-height:1.75;max-width:300px;margin:0 auto}
+  .hx h1{font-size:44px;margin-bottom:14px}
+  .ch-card.il small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
