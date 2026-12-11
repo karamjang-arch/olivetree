@@ -21,7 +21,7 @@ export default function IntroVideo({ part = "all" }) {
         <div className="hx-txt">
           <div className="hx-kick">믿음에 굳게 서서</div>
           <h1>Rooted 2026</h1>
-          <p>그 안에 뿌리를 박으며 세움을 받아 교훈을 받은 대로<br />믿음에 굳게 서서 감사함을 넘치게 하라</p>
+          <p>그 안에 뿌리를 박으며 세움을 받아 교훈을 받은 대로{" "}<br />믿음에 굳게 서서 감사함을 넘치게 하라</p>
           <div className="hx-ref">골로새서 2:7</div>
         </div>
         <svg className="hx-wave a" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 20 400 20 600 55 C800 90 1000 90 1200 50 L1200 120 L0 120Z" /></svg>
