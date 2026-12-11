@@ -1366,3 +1366,12 @@ html.church body{background:#fbfaf6}
   html.church:not(.in-frame) .ch-link em{display:block;white-space:normal}
   html.church:not(.in-frame) .ch-link b{font-size:16px}
 }
+/* 첫 화면 소개 글은 영상 아래(영상 속 자막과 겹치지 않게) */
+.chh{background:none;overflow:visible;border-radius:0}
+.chh-v{border-radius:26px;overflow:hidden;aspect-ratio:16/7.5}
+.chh-t{position:static;background:none;color:#24302a;padding:30px 6px 0;pointer-events:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:end}
+.chh-t h1{grid-row:span 2;margin:0}
+.chh-t h1 em{color:#6f8460}
+.chh-t p{color:#4d564b;margin:0}
+.chh-tag{color:#3b453b}.chh-tag i{background:#8fa27f}.chh-tag em{color:#7f8f6f}
+@media (max-width:820px){.chh-v{aspect-ratio:16/9;border-radius:18px}.chh-t{display:block;padding:22px 4px 0}.chh-t h1{margin-bottom:12px}.chh-t p{margin-bottom:12px}}
