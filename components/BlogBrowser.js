@@ -9,11 +9,11 @@ export { bg, Poster };
 
 
 
-export function PostCard({ x }) {
+export function PostCard({ x, href }) {
   const m = metaOf(x.slug);
   const has = x.cover || x.video;
   return (
-    <Link href={`/blog/p/${x.id}`} className="card pcard" style={{ "--hue": m.hue, "--tint": m.tint }}>
+    <Link href={href || `/blog/p/${x.id}`} className="card pcard" style={{ "--hue": m.hue, "--tint": m.tint }}>
       <div className={`pthumb${has ? "" : " none"}`} style={has ? { backgroundImage: bg(x) } : undefined}>
         {!has && <Poster x={x} m={m} />}
       </div>

@@ -18,6 +18,10 @@ export default async function Recitation() {
         </div>
         <Link href="/blog" className="back">← 블로그로</Link>
 
+        <a className="ow-banner" href="https://claude.ai/artifact/TUXno3QCTG2SbM2GD7HgxG" target="_blank" rel="noopener">
+          <small>OLIVE WORDS</small><b>매일 말씀 암송</b><span>오늘의 구절을 외우고 기록해요. 휴대폰 홈 화면에 추가해 두면 편합니다 →</span>
+        </a>
+
         <section className="block">
           <div className="label">새김 D6</div>
           <h2>말씀 카드</h2>
