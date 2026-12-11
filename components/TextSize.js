@@ -6,7 +6,7 @@ const SIZES = [17, 19, 22, 25, 28];
 export default function TextSize({ children }) {
   const [i, setI] = useState(1);
   useEffect(() => {
-    try { const v = Number(localStorage.getItem("ilSize")); if (v >= 0 && v < SIZES.length) setI(v); } catch {}
+    try { const r = localStorage.getItem("ilSize"); const v = Number(r); if (r !== null && v >= 0 && v < SIZES.length) setI(v); } catch {}
   }, []);
   const go = (n) => { const v = Math.max(0, Math.min(SIZES.length - 1, n)); setI(v); try { localStorage.setItem("ilSize", String(v)); } catch {} };
   return (
