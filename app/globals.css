@@ -1546,3 +1546,7 @@ html.church body{background:#ece8dc;background-image:radial-gradient(1200px 500p
 .gs-mk a,.gs-how a{color:#e0704f;font-weight:600}
 .gs-how h2{font-size:18px}
 @media (max-width:820px){.gs-bul{grid-template-columns:1fr}}
+.loading-dots{display:flex;justify-content:center;gap:8px;padding:120px 0}
+.loading-dots span{width:10px;height:10px;border-radius:50%;background:#8fa27f;animation:ld 1s infinite ease-in-out}
+.loading-dots span:nth-child(2){animation-delay:.15s}.loading-dots span:nth-child(3){animation-delay:.3s}
+@keyframes ld{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}

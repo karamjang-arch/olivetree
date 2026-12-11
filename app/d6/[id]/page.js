@@ -15,7 +15,7 @@ export default async function D6Page({ params }) {
     <>
       <Header />
       <main className="wrap narrow">
-        <div className="label">새김 D6 · 말씀 암송</div>
+        <div className="label">새김 D6 · 말씀 암송{d.topics?.[0] ? ` · ${d.topics[0]}` : ""}</div>
         <h1 className="serif page-title">{d.ref}</h1>
 
         <div className="panel t-read">
@@ -42,7 +42,7 @@ export default async function D6Page({ params }) {
           </div>
         ))}
 
-        <div className="pn"><Link href="/honey">‹ 통독으로</Link><span /><span /></div>
+        <div className="pn"><Link href="/blog/recitation">‹ 말씀 카드로</Link><span /><Link href="/honey">통독으로 ›</Link></div>
         <Footer />
       </main>
     </>
