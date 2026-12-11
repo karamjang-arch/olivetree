@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SETTLE_CATS, settleCat } from "../lib/settle-cats";
 import SettleArt from "./SettleArt";
 
-export default function SettleBrowser({ items }) {
+export default function SettleBrowser({ items, base = "/settle" }) {
   const [tab, setTab] = useState("all");
   const cats = SETTLE_CATS.filter((c) => items.some((i) => i.category === c.key));
   const list = items.filter((i) => tab === "all" || i.category === tab);
@@ -26,7 +26,7 @@ export default function SettleBrowser({ items }) {
         {list.map((i) => {
           const c = settleCat(i.category);
           return (
-            <Link key={i.id} href={`/settle/${i.id}`} className="card scard" style={{ "--hue": c.hue, "--tint": c.tint }}>
+            <Link key={i.id} href={`${base}/${i.id}`} className="card scard" style={{ "--hue": c.hue, "--tint": c.tint }}>
               {i.cover
                 ? <img className="sart" src={`/api/cover/${i.id}`} alt="" loading="lazy" />
                 : <SettleArt cat={i.category} hue={c.hue} tint={c.tint} />}

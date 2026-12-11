@@ -973,3 +973,6 @@ header.top nav .sicon{margin-left:0;padding:0 10px}
   .sb-card,.sb-panel,.sboard{transition:none!important}
 }
 .sb-prep .sb-card{transition:none!important}
+
+/* 교회 홈페이지에 끼워 넣는 화면: 위아래 여백을 줄인다 */
+.wrap.embed{padding-top:12px;padding-bottom:24px}
