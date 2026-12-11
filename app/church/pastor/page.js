@@ -7,8 +7,8 @@ export default function Pastor() {
   return (
     <>
       <Header />
-      <main className="cx cx-page cx-narrow">
-        <div className="cx-ph"><small>PASTOR'S ROOM</small><h1>목양실</h1><p>기도가 필요할 때, 이야기를 나누고 싶을 때 문을 두드려 주세요. 나눠 주신 내용은 목사만 봅니다.</p></div>
+      <main className="cx cx-page cx-narrow" data-sec="care">
+        <div className="cx-ph"><small>PASTORAL CARE</small><h1>목양</h1><p>기도가 필요할 때, 이야기를 나누고 싶을 때 문을 두드려 주세요.</p></div>
         <div className="cx-pastor">
           <a href={FORMS.prayer} style={{ "--c": "#2f4766" }}>
             <span className="ic"><ChIcon name="heart" size={40} /></span>

@@ -12,7 +12,7 @@ export default function About() {
   return (
     <>
       <Header />
-      <main className="cx cx-page">
+      <main className="cx cx-page" data-sec="about">
         <div className="cx-ph"><small>ABOUT</small><h1>교회소개</h1></div>
         <img className="cx-group" src="/church/group.jpg" alt="퍼듀교회 가족" />
 

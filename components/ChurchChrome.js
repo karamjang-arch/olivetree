@@ -16,20 +16,20 @@ export function ChurchHeader() {
         <Link href={PAGES.home} className="cx-logo"><img src="/church/logo.png" alt="퍼듀한인장로교회" /></Link>
         <nav className="cx-nav">
           {MENU.map((m) => (
-            <div key={m.t} className="cx-item">
+            <div key={m.t} className="cx-item" style={{ "--mc": m.c }}>
               <A m={m} className="cx-a">{m.t}</A>
               <div className="cx-drop">{m.sub.map((s) => <A key={s.t} m={s}>{s.t}{s.ext && <i>↗</i>}</A>)}</div>
             </div>
           ))}
-          <Link href={PAGES.pastor} className="cx-cta">목양실</Link>
+          <Link href={PAGES.pastor} className="cx-cta">목양</Link>
         </nav>
         <button className="cx-burger" aria-label="메뉴" onClick={() => setOpen(!open)}><span /><span /><span /></button>
       </div>
       <div className="cx-drawer">
         {MENU.map((m) => (
-          <div key={m.t} className="cx-grp"><b>{m.t}</b><div>{m.sub.map((s) => <A key={s.t} m={s}>{s.t}{s.ext && <i>↗</i>}</A>)}</div></div>
+          <div key={m.t} className="cx-grp" style={{ "--mc": m.c }}><b>{m.t}</b><div>{m.sub.map((s) => <A key={s.t} m={s}>{s.t}{s.ext && <i>↗</i>}</A>)}</div></div>
         ))}
-        <Link href={PAGES.pastor} className="cx-cta">목양실 · 기도제목과 상담·심방</Link>
+        <Link href={PAGES.pastor} className="cx-cta">목양 · 기도제목과 상담·심방</Link>
       </div>
     </header>
   );

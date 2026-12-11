@@ -3,6 +3,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import GospelTabs from "../../components/GospelTabs";
 import { allBooks } from "../../lib/books";
+import { FORMS } from "../../lib/church";
 
 export const metadata = { title: "가스펠 스토리 · Olive Tree" };
 
@@ -34,6 +35,9 @@ export default function GospelStory() {
           ))}
         </div>
         <Footer />
+        <a className="church-only cx-apply" href={FORMS.discipleship} target="_blank" rel="noopener">
+          <small>가스펠 스토리 · 일대일 양육</small><b>함께 읽어 갈 길잡이와 연결해 드립니다</b><span>신청하기 →</span>
+        </a>
       </main>
     </>
   );

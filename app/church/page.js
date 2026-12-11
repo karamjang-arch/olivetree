@@ -6,16 +6,19 @@ import IntroVideo from "../../components/IntroVideo";
 import Week from "../embed/home/page";
 import Links from "../embed/links/page";
 import { PAGES } from "../../lib/church";
+import { WeekStrip } from "../../components/ChurchCalendar";
+import { churchCalendar } from "../../lib/content";
 
 export const revalidate = 300;
 
-export default function Home() {
+export default async function Home() {
+  const { items, today } = await churchCalendar();
   return (
     <>
       <Header />
       <main className="cx">
         <ChurchHero />
-        <section className="cx-sec cx-pn"><div className="cx-h"><small>THIS WEEK</small><h2>이번 주 퍼듀교회</h2></div><Week /></section>
+        <section className="cx-sec cx-pn"><div className="cx-h"><small>THIS WEEK</small><h2>이번 주 퍼듀교회</h2></div><Week /><div className="cx-wk"><div className="cx-wkh"><b>이번 주 일정</b><Link href={PAGES.calendar}>전체 달력 보기 <span>→</span></Link></div><WeekStrip items={items} today={today} /></div></section>
         <section className="cx-sec cx-pn sand"><div><div className="cx-h"><small>QUICK LINKS</small><h2>바로가기</h2></div><Links /></div></section>
         <section className="cx-sec cx-rooted"><IntroVideo part="rooted" /></section>
         <section className="cx-sec">

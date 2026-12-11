@@ -8,7 +8,7 @@ export default function Welcome() {
   return (
     <>
       <Header />
-      <div className="cx-welcome">
+      <div className="cx-welcome" data-sec="new">
         <Calling />
         <div className="cx-next">
           <Link href={PAGES.gospel}><small>새가족 과정</small><b>가스펠 스토리</b><span>창조 · 타락 · 구속 · 회복, 복음의 큰 이야기</span></Link>

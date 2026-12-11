@@ -1398,3 +1398,91 @@ html.church body{background:#f4f1e8}
 .cx-albums a,.cx-pastor a,.cx-mfbtn a,.cx-next a{border-color:transparent}
 .cx-welcome .cl-head{background:#e6ebe0;border-radius:30px;padding:34px 24px;max-width:none}
 @media (max-width:820px){.cx-pn,.cx-page section,.cx-ph,.chh-t{border-radius:22px;padding:22px 18px}.cx-page>iframe{padding:10px;border-radius:22px}}
+
+/* ═══ 교회 웹 v2: 메뉴 색, 정확한 모션, 통합 달력, 바탕 판 통일 ═══ */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.cx-a{position:relative;transition:color .2s var(--ease)}
+.cx-a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mc);margin-right:7px;vertical-align:2px}
+.cx-a::after{content:"";position:absolute;left:14px;right:14px;bottom:15px;height:2px;border-radius:2px;background:var(--mc);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.cx-item:hover .cx-a,.cx-item:focus-within .cx-a{color:var(--mc)}
+.cx-item:hover .cx-a::after,.cx-item:focus-within .cx-a::after{transform:scaleX(1)}
+.cx-drop{border-top:3px solid var(--mc)}
+.cx-drop a{transition:background .15s,color .15s,padding-left .2s var(--ease)}
+.cx-drop a:hover{color:var(--mc);padding-left:16px;background:color-mix(in srgb,var(--mc) 8%,#fff)}
+.cx-grp b{color:var(--mc)}
+.cx-cta{transition:transform .2s var(--ease),box-shadow .2s}
+.cx-cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(36,65,74,.28)}
+/* 카드·버튼·배너: 같은 움직임, 화살표만 앞으로 */
+.ch-card,.ch-col,.ch-link,.cx-albums a,.cx-pastor a,.cx-next a,.cx-mf,.cx-mfbtn a,.ev-card,.cx-apply,.mcard,.cc-it{transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .2s}
+.ch-card:hover,.ch-col:hover,.ch-link:hover,.cx-albums a:hover,.cx-pastor a:hover,.cx-next a:hover,.cx-mf:hover,.cx-mfbtn a:hover,.ev-card:hover,.cx-apply:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,43,52,.13)}
+.ch-card .go,.cx-mf span,.cx-pastor em,.cx-apply span,.ch-sec h2 a,.cx-wkh a span,.mcard .more em,.cc-it em{display:inline-block;transition:transform .22s var(--ease)}
+.ch-card:hover .go,.cx-mf:hover span,.cx-pastor a:hover em,.cx-apply:hover span,.ch-sec h2 a:hover,.cx-wkh a:hover span,.mcard:hover .more em,.cc-it:hover em{transform:translateX(5px)}
+.ch-link .ic,.cx-pastor .ic{transition:transform .22s var(--ease)}
+.ch-link:hover .ic,.cx-pastor a:hover .ic{transform:scale(1.06)}
+/* 구역 색: 페이지 머리표와 바 */
+[data-sec=about]{--sc:#4c6878}[data-sec=word]{--sc:#8a5bb5}[data-sec=grow]{--sc:#4f9a5c}[data-sec=life]{--sc:#e0704f}[data-sec=new]{--sc:#2f8481}[data-sec=care]{--sc:#2f4766}
+[data-sec] .cx-ph small{color:var(--sc)}
+[data-sec] .cx-ph{border-left:6px solid var(--sc)}
+/* 바탕 판: 교회 모드의 모든 화면(공유 화면 포함) */
+html.church main.wrap{background:#fff;border-radius:30px;margin-top:22px;margin-bottom:10px;padding:28px 34px 34px}
+html.church main.wrap.ev-wrap,html.church main.wrap.narrow{max-width:1080px}
+html.church main.wrap.il-wrap{max-width:820px}
+html.church main.wrap .block{background:#f6f3ea;border-radius:24px;padding:24px 26px;margin-top:20px}
+html.church main.wrap .block .card{background:#fff}
+@media (max-width:820px){html.church main.wrap{border-radius:22px;padding:20px 16px 24px;margin:14px 12px 8px}html.church main.wrap .block{padding:18px 14px;border-radius:18px}}
+.cx-mfbtn.one{grid-template-columns:minmax(0,420px);justify-content:center}
+.cx-apply{display:flex;flex-direction:column;gap:4px;margin:26px 0 6px;padding:22px 26px;border-radius:22px;background:#e3efe9;color:#1f2f2b;text-decoration:none}
+.cx-apply small{font-size:12px;font-weight:700;color:#2f8481;letter-spacing:.04em}.cx-apply b{font-size:19px}.cx-apply span{font-weight:700;color:#2f8481;margin-top:4px}
+/* 이번 주 띠 */
+.cx-wk{margin-top:24px;padding-top:20px;border-top:1px solid #eee9da}
+.cx-wkh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cx-wkh b{font-size:17px;color:#1f2f2b}.cx-wkh a{font-size:14px;font-weight:600;color:#c95b7a;text-decoration:none}
+.ws{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ws-d{background:#f6f3ea;border-radius:16px;padding:10px 10px 12px;min-height:118px}
+.ws-d.today{background:#fff;box-shadow:inset 0 0 0 2px #24414a}
+.ws-d.past{opacity:.6}
+.ws-h{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}.ws-h small{font-size:12px;color:#8a8f80}.ws-h b{font-size:19px;color:#1f2f2b}
+.ws-l{display:flex;flex-direction:column;gap:4px}
+.ws-l a,.ws-l span{display:block;font-size:12.5px;line-height:1.35;padding:3px 7px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 70%,#222);text-decoration:none;border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s}
+.ws-l a:hover{background:color-mix(in srgb,var(--c) 26%,#fff)}
+.ws-l em{font-style:normal;font-size:12px;color:#8a8f80}
+@media (max-width:820px){.ws{grid-template-columns:1fr}.ws-d{min-height:0;display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;padding:10px 12px}.ws-d:not(.today):has(.ws-l:empty){display:none}.ws-h{flex-direction:column;gap:0}}
+/* 통합 달력 */
+.cc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cc-chips button{display:flex;align-items:center;gap:7px;border:1px solid #e3dece;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;color:#8a8f80;cursor:pointer;transition:.18s}
+.cc-chips button i{width:9px;height:9px;border-radius:50%;background:#d4d0c3}
+.cc-chips button.on{color:#1f2f2b;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.cc-chips button.on i{background:var(--c)}
+.cc-body{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:start}
+.cc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cc-head strong{font-size:20px;color:#1f2f2b}
+.cc-head button{width:38px;height:38px;border-radius:50%;border:1px solid #e3dece;background:#fff;font-size:20px;cursor:pointer;transition:.15s}.cc-head button:hover{background:#f3f1e8}
+.cc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cc-dow{text-align:center;font-size:12.5px;color:#8a8f80;padding:4px 0}
+.cc-day{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:88px;padding:6px;border:0;border-radius:12px;background:#f8f6ef;text-align:left;cursor:pointer;transition:background .15s,box-shadow .15s;font:inherit;color:#1f2f2b}
+.cc-day:hover{background:#efece1}
+.cc-day>span{font-size:14px;font-weight:600}
+.cc-day.today>span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#24414a;color:#fff}
+.cc-day.sel{box-shadow:inset 0 0 0 2px #24414a;background:#fff}
+.cc-t{display:flex;flex-direction:column;gap:2px;font-style:normal}
+.cc-t u{text-decoration:none;font-size:11px;color:#fff;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-day>i{display:flex;gap:3px;margin-top:auto}.cc-day>i b{width:6px;height:6px;border-radius:50%}
+.cc-list{background:#f6f3ea;border-radius:22px;padding:20px;position:sticky;top:84px}
+.cc-list h3{font-size:18px;margin:0 0 12px;color:#1f2f2b}
+.cc-list p{color:#8a8f80;font-size:14.5px}
+.cc-it{display:grid;grid-template-columns:10px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:#1f2f2b}
+.cc-it i{grid-row:span 2;width:10px;height:10px;border-radius:50%}
+.cc-it small{font-size:12px;color:#8a8f80}.cc-it b{grid-column:2;font-size:15px;line-height:1.4}
+.cc-it em{grid-row:1/3;grid-column:3;font-style:normal;color:#8a8f80}
+a.cc-it:hover{box-shadow:0 8px 18px rgba(28,43,52,.1)}
+@media (max-width:820px){.cc-body{grid-template-columns:1fr}.cc-day{min-height:52px;padding:4px;align-items:center}.cc-t{display:none}.cc-day>i{margin:0 auto}.cc-list{position:static}}
+/* 암송 필터 */
+.d6f{margin:4px 0 16px}
+.d6f-row{display:flex;gap:10px;flex-wrap:wrap}
+.d6f-row input{flex:1;min-width:200px;border:1px solid #e3dece;border-radius:999px;padding:11px 18px;font:inherit;font-size:15px;background:#fff}
+.d6f-row select{border:1px solid #e3dece;border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;background:#fff}
+.d6f-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.d6f-chips button{border:1px solid #e3dece;background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;color:#4d564b;cursor:pointer;transition:.15s}
+.d6f-chips button.on{background:#24414a;color:#fff;border-color:#24414a}
+.d6f-n{font-size:13px;color:#8a8f80;margin-top:10px}
+.mref small{color:#8a8f80;font-weight:500}

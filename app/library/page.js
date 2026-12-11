@@ -25,7 +25,7 @@ export default async function Library() {
         {ours.length > 0 && (
           <section className="block" id="ours">
             <div className="label">Our Books</div>
-            <h2>우리가 쓴 책</h2>
+            <h2><span className="blog-only">우리가 쓴 책</span><span className="church-only">담임목사 신간</span></h2>
             <div className="ourshelf">
               {ours.map((b) => (
                 <Link key={b.id} href={`/library/${b.id}`} className="ourbook">
