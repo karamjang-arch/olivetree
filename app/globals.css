@@ -1550,3 +1550,4 @@ html.church body{background:#ece8dc;background-image:radial-gradient(1200px 500p
 .loading-dots span{width:10px;height:10px;border-radius:50%;background:#8fa27f;animation:ld 1s infinite ease-in-out}
 .loading-dots span:nth-child(2){animation-delay:.15s}.loading-dots span:nth-child(3){animation-delay:.3s}
 @keyframes ld{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.gs-bul{grid-template-columns:1fr}
