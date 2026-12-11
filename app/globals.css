@@ -1096,3 +1096,7 @@ header.top ~ main .il-size{top:72px}
 .ow-banner small{font-size:11px;letter-spacing:.12em;font-weight:700;opacity:.85}
 .ow-banner b{font-size:20px}
 .ow-banner span{font-size:14px;opacity:.9}
+.iv{position:relative;width:100%;aspect-ratio:16/9;background:#0f2a47;overflow:hidden}
+html.in-frame:has(.iv) body{background:#0f2a47}
+.iv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.iv-btn{position:absolute;right:14px;bottom:14px;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:#fff;background:rgba(15,42,71,.6);backdrop-filter:blur(6px);cursor:pointer}
