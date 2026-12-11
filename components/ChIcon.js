@@ -1,4 +1,5 @@
 const P = {
+  photo: '<rect x="22" y="14" width="60" height="50" rx="6"/><path d="M14 30v48a6 6 0 0 0 6 6h52"/><circle cx="66" cy="28" r="6"/><path d="M22 56l18-16 14 12 10-8 18 14"/>',
   play: '<rect x="14" y="24" width="72" height="52" rx="8"/><path d="M44 38l18 12-18 12z"/>',
   book: '<path d="M50 26c-10-8-24-8-34-4v54c10-4 24-4 34 4 10-8 24-8 34-4V22c-10-4-24-4-34 4z"/><path d="M50 26v54"/>',
   doc: '<path d="M28 12h32l16 16v60H28z"/><path d="M60 12v16h16M38 50h28M38 62h28M38 74h18"/>',

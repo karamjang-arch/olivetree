@@ -1165,3 +1165,19 @@ html.in-frame:has(.hx),html.in-frame:has(.hx) body{height:100%}
   .ch-link b{font-size:13px;white-space:nowrap}
 }
 @media (max-width:480px){.ch-link{flex-direction:column}}
+
+/* 인투 라이프 카드: 그림 대신 모션(빛·원·물결) */
+.ch-card.il{background:linear-gradient(130deg,#f6efe2,#efe3cd 55%,#f4ead8);background-size:200% 200%;animation:hxbg 16s ease-in-out infinite alternate}
+.ch-card.il .il-glow{position:absolute!important;width:260px;height:260px;left:-80px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(214,170,96,.38),transparent 65%);animation:ilglow 12s ease-in-out infinite alternate;z-index:0!important}
+@keyframes ilglow{to{transform:translate(300px,90px)}}
+.ch-card.il .il-ring{position:absolute!important;right:-50px;top:50%;width:200px;height:200px;margin-top:-100px;animation:spin 60s linear infinite;z-index:0!important}
+.ch-card.il .il-ring circle{fill:none;stroke:rgba(138,106,45,.22);stroke-width:1}
+.ch-card.il .il-ring .d{fill:rgba(138,106,45,.5);stroke:none}
+.ch-card.il .il-wave{position:absolute!important;left:-10%;bottom:0;width:220%;height:56px;z-index:0!important}
+.ch-card.il .il-wave path{fill:rgba(198,160,104,.28)}
+.ch-card.il .il-wave.a{animation:hxdrift 20s ease-in-out infinite alternate}
+.ch-card.il .il-wave.b{bottom:-8px;animation:hxdrift 28s ease-in-out infinite alternate-reverse}
+.ch-card.il .il-wave.b path{fill:rgba(184,135,90,.3)}
+/* 섹션 바탕: 위 크림 → 가운데 흰색 → 바로가기 크림 */
+html.in-frame:has(.ch-links) body{background:#f7f5ee}
+.ch-links .ch-link{background:#fff}
