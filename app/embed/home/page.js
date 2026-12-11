@@ -18,7 +18,7 @@ export default async function Home() {
           <em>{il ? `${il.passage} · 질문 ${il.questions?.length || 0}개` : "소그룹 나눔"}</em>
           <span className="go">나눔 열기 →</span>
         </a>
-        <a href={PAGES.sermon} target="_top" className="ch-card sm" style={sunday?.video ? { backgroundImage: `linear-gradient(180deg,rgba(15,42,71,.15),rgba(15,42,71,.85)),url(https://i.ytimg.com/vi/${sunday.video}/hqdefault.jpg)` } : undefined}>
+        <a href={PAGES.sermon} target="_top" className="ch-card sm" style={sunday?.video ? { backgroundImage: `linear-gradient(180deg,rgba(15,42,71,.55),rgba(15,42,71,.92)),url(https://i.ytimg.com/vi/${sunday.video}/hqdefault.jpg)` } : undefined}>
           <small>SUNDAY · 주일설교</small>
           <b>{sunday ? clean(sunday.title) : "설교"}</b>
           <em>{sunday ? `${fmtDate(sunday.date)} · ${sunday.passage}` : ""}</em>
