@@ -51,7 +51,7 @@ export default function Calling() {
       <section className="cl-cta">
         <h2>퍼듀교회 가족이 되어 주세요</h2>
         <p>등록카드를 보내 주시면 새가족팀이 연락을 드립니다. 웰컴테이블(새가족환영회)을 비롯해 다음 걸음을 하나씩 안내해 드리겠습니다.</p>
-        <a href={FORMS.register} target="_blank" rel="noopener" className="cl-btn">등록카드 작성하기</a>
+        <a href={FORMS.register} target="_top" className="cl-btn">등록카드 작성하기</a>
       </section>
     </div>
   );
