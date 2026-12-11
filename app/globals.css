@@ -1551,3 +1551,34 @@ html.church body{background:#ece8dc;background-image:radial-gradient(1200px 500p
 .loading-dots span:nth-child(2){animation-delay:.15s}.loading-dots span:nth-child(3){animation-delay:.3s}
 @keyframes ld{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
 .gs-bul{grid-template-columns:1fr}
+
+/* 기도제목 */
+.pf{display:flex;flex-direction:column;gap:16px}
+.pf label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#1f2f2b}
+.pf small{font-weight:400;color:#8a8f80}
+.pf input,.pf textarea{font:inherit;font-weight:400;border:1px solid #e1dccd;border-radius:14px;padding:12px 14px;background:#fcfbf7;transition:border-color .15s,box-shadow .15s}
+.pf input:focus,.pf textarea:focus{outline:0;border-color:#2f4766;box-shadow:0 0 0 3px rgba(47,71,102,.12);background:#fff}
+.pf fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pf legend{font-weight:600;margin-bottom:8px;color:#1f2f2b}
+.pf .pf-opt{flex-direction:column;gap:2px;padding:14px;border:1px solid #e1dccd;border-radius:14px;background:#fcfbf7;cursor:pointer;transition:.15s}
+.pf .pf-opt input{display:none}.pf .pf-opt span{font-weight:400;font-size:13px;color:#6b7463}
+.pf .pf-opt.on{border-color:#2f4766;background:#eef2f7;box-shadow:0 0 0 2px rgba(47,71,102,.18)}
+.pf .pf-chk{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.pf-hp{position:absolute;left:-9999px;width:1px;height:1px}
+.pf button,.pf-done button{align-self:flex-start;border:0;border-radius:999px;background:#2f4766;color:#fff;font:inherit;font-weight:700;padding:14px 30px;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+.pf button:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(47,71,102,.6)}
+.pf-err{color:#b4432f}
+.pf-done{padding:30px;border-radius:20px;background:#eef2f7;text-align:center}.pf-done b{font-size:20px;color:#2f4766}.pf-done button{align-self:center;margin-top:10px}
+@media (max-width:700px){.pf fieldset{grid-template-columns:1fr}}
+
+/* 바탕: 은은한 빛 번짐 그라데이션(위 따뜻한 크림 → 아래 옅은 세이지) */
+html.church body{
+  background-color:#efebe0;
+  background-image:
+    radial-gradient(900px 520px at 8% -6%,rgba(255,250,238,.95),transparent 62%),
+    radial-gradient(780px 520px at 100% 8%,rgba(226,203,170,.42),transparent 64%),
+    radial-gradient(1100px 700px at 50% 112%,rgba(170,190,168,.38),transparent 66%),
+    linear-gradient(180deg,#f3eee2 0%,#ece8dc 48%,#e6e9df 100%);
+  background-attachment:fixed}
+.cx-pn.sand{background:linear-gradient(150deg,#f8f2e3 0%,#efe6d2 100%)}
+.cx-page section:nth-of-type(even){background:linear-gradient(150deg,#faf6ec 0%,#f1ebdc 100%)}
