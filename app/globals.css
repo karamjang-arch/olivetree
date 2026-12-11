@@ -1145,3 +1145,23 @@ html.in-frame:has(.hx) body{background:#f7f5ee}
 .hx-video video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
 @media (max-width:600px){.hx-hero{min-height:360px;border-radius:20px}.hx-rings{width:300px;height:300px;margin-top:-150px;right:-140px}.hx-kick{letter-spacing:.3em}.hx-intro{padding:30px 4px 24px}}
 @media (prefers-reduced-motion:reduce){.hx *, .hx-hero{animation:none!important;opacity:1!important}}
+
+/* ── 액자 높이 맞춤: 휴대폰에서도 세로로 쌓지 않고 옆으로 넘김 → 데스크톱과 높이 비슷 ── */
+/* 첫 화면 위: 액자 높이를 꽉 채우고, 남는 높이는 영상이 가져감 */
+html.in-frame:has(.hx),html.in-frame:has(.hx) body{height:100%}
+.in-frame .hx{height:100vh;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.in-frame .hx-hero{flex:none}
+.in-frame .hx-intro{flex:none}
+.in-frame .hx-video{flex:1 1 auto;min-height:120px;aspect-ratio:auto}
+@media (max-width:820px){
+  .ch-week,.ch-cols,.ch-posters,.ch-posters.n2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ch-week::-webkit-scrollbar,.ch-cols::-webkit-scrollbar,.ch-posters::-webkit-scrollbar{display:none}
+  .ch-week>*,.ch-cols>*,.ch-posters>*{flex:0 0 82%;scroll-snap-align:start}
+  .ch-card{min-height:170px}
+  .ch-links{grid-template-columns:repeat(4,1fr);gap:8px}
+  .ch-link{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 4px;border-radius:14px}
+  .ch-link .ic{width:44px;height:44px;border-radius:12px}
+  .ch-link small,.ch-link em{display:none}
+  .ch-link b{font-size:13px;white-space:nowrap}
+}
+@media (max-width:480px){.ch-link{flex-direction:column}}
