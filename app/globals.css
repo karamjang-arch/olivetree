@@ -1100,3 +1100,13 @@ header.top ~ main .il-size{top:72px}
 html.in-frame:has(.iv) body{background:#0f2a47}
 .iv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .iv-btn{position:absolute;right:14px;bottom:14px;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:#fff;background:rgba(15,42,71,.6);backdrop-filter:blur(6px);cursor:pointer}
+
+/* 인투 라이프 카드: 종이 바탕 + 언덕·집·사람·십자가 */
+.ch-card.il{background:#f3ece0;color:#3d3224;border:1px solid #e6dcc8}
+.ch-card.il small{color:#8a6a2d;opacity:1}
+.ch-card.il .il-brand{font-family:"Nanum Brush Script","Great Vibes",serif;font-size:34px;line-height:1;color:#4a3b28;margin:6px 0 2px;letter-spacing:.02em}
+.ch-card.il b:not(.il-brand){font-size:18px;color:#3d3224;position:relative}
+.ch-card.il em{color:#6b5a44;opacity:1;position:relative}
+.ch-card.il .go{display:inline-block;width:max-content;margin-top:auto;padding:6px 14px;border:1.5px solid #8a6a2d;border-radius:999px;color:#5b4524;background:rgba(255,255,255,.6);position:relative}
+.ch-card.il .il-art{position:absolute;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
+.ch-card.il > *:not(.il-art){position:relative;z-index:1}
