@@ -9,7 +9,7 @@ const clean = (t = "") => t.replace(/\s*\\?\|\s*/g, " | ");
 export default async function Home() {
   const [il, { sunday }, posters, cols] = await Promise.all([intoLifeCurrent(), sermonFeatured(), upcomingPosters(), columnPicks()]);
   return (
-    <main className="ch-wrap">
+    <div className="ch-wrap">
       <section className="ch-week">
         <a href={PAGES.intolife} target="_top" className="ch-card il">
           <span className="il-glow" aria-hidden="true" />
@@ -28,7 +28,7 @@ export default async function Home() {
           <em>{sunday ? `${fmtDate(sunday.date)} · ${sunday.passage}` : ""}</em>
           <span className="go">설교 보기 →</span>
         </a>
-        <a href={PAGES.bulletin} target="_top" className="ch-card bu">
+        <a href={PAGES.bulletin} target="_blank" rel="noopener" className="ch-card bu">
           <small>BULLETIN · 주보</small>
           <b>이번 주 주보</b>
           <em>예배 순서와 교회 소식</em>
@@ -55,7 +55,7 @@ export default async function Home() {
           <h2>최근 칼럼 <a href={PAGES.column} target="_top">모두 보기 →</a></h2>
           <div className="ch-cols">
             {cols.map((x) => (
-              <a key={x.label} href={x.lib ? `/library/${x.id}` : `/embed/column/${x.id}`} target="_blank" rel="noopener" className="ch-col">
+              <a key={x.label} href={x.lib ? `/library/${x.id}` : `/church/column/${x.id}`} target="_top" className="ch-col">
                 <small>{x.label}{x.series ? ` · ${x.series}` : ""}</small>
                 <b>{x.title}</b>
                 {x.summary && <em>{x.summary}</em>}
@@ -64,6 +64,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

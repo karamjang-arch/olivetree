@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { BREAD, OLIVE } from "../lib/bread";
+import { ChurchHeader } from "./ChurchChrome";
 
 export default function Header() {
   return (
-    <header className="top">
+    <>
+    <ChurchHeader />
+    <header className="top blog-only">
       <div className="wrap">
         <Link href="/" className="logo">Olive Tree</Link>
         <Link href="/" className="brand" aria-label="Our Daily Bread">
@@ -25,5 +28,6 @@ export default function Header() {
         </nav>
       </div>
     </header>
+    </>
   );
 }

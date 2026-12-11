@@ -23,7 +23,7 @@ const STAGES = [
 
 export default function Calling() {
   return (
-    <main className="ch-wrap cl">
+    <div className="ch-wrap cl">
       <header className="cl-head">
         <small>WELCOME · 퍼듀교회에 오신 것을 환영합니다</small>
         <h1>부르심에서 보내심까지</h1>
@@ -53,6 +53,6 @@ export default function Calling() {
         <p>등록카드를 보내 주시면 새가족팀이 연락을 드립니다. 웰컴테이블(새가족환영회)을 비롯해 다음 걸음을 하나씩 안내해 드리겠습니다.</p>
         <a href={FORMS.register} target="_blank" rel="noopener" className="cl-btn">등록카드 작성하기</a>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,139 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><style>body{margin:0;background:transparent}</style></head><body><style>
+#yy *{box-sizing:border-box;margin:0;padding:0}
+#yy{font-family:"Noto Sans KR","맑은 고딕",sans-serif;color:#232733;line-height:1.6;padding:4px 2px 20px;word-break:keep-all}
+#yy .t-bible{--h:78,183,158;--d:#17705B}
+#yy .t-gospel{--h:243,169,92;--d:#A85F0E}
+#yy .t-life{--h:112,155,218;--d:#25529A}
+#yy .t-family{--h:148,184,231;--d:#39679F}
+#yy .t-leader{--h:190,140,196;--d:#6F3D79}
+#yy input{position:absolute;opacity:0;pointer-events:none}
+#yy nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#yy nav label{font:600 12px/1 "Noto Sans KR",sans-serif;padding:10px 13px;border:1px solid #DDE1E8;border-radius:20px;background:#fff;color:#5A6070;cursor:pointer;user-select:none}
+#yy h2{font-size:20px;letter-spacing:-.3px;color:var(--d)}
+#yy .sub{font-size:12px;color:#5A6070;font-weight:400;margin-left:6px}
+#yy .rule{height:3px;width:44px;border-radius:2px;background:rgb(var(--h));margin:6px 0 10px}
+#yy section{display:none}
+#yy .lede{font-size:14px;color:#4A505E;margin-bottom:14px}
+#yy .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#yy .c{border:1px solid rgba(var(--h),.5);border-radius:8px;overflow:hidden;background:rgba(var(--h),.05)}
+#yy .c>b{display:block;padding:9px 12px;font-size:14px;color:#fff;background:rgba(var(--h),.9)}
+#yy .c>b i{font-style:normal;font-weight:400;font-size:12px;opacity:.9}
+#yy .c>div{padding:10px 12px;font-size:13px;color:#4A505E}
+#yy .when{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--d)}
+#yy .lbl{font-size:12px;font-weight:600;color:#5A6070;letter-spacing:.5px;margin:16px 0 7px;padding-bottom:4px;border-bottom:1px solid #E8E5DE}
+#yy .badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;background:rgba(var(--h),.18);border:1px solid rgba(var(--h),.55);color:var(--d);vertical-align:3px;margin-left:6px}
+#yy ol{list-style:none;margin-top:6px}
+#yy ol li{display:flex;gap:9px;padding:9px 2px;border-bottom:1px solid #EFECE5;font-size:13.5px}
+#yy ol li em{font-style:normal;color:var(--d);font-weight:600;min-width:16px;text-align:right}
+#yy ol li b{min-width:42px;text-align:right}
+#yy ol li span{color:#3B4250}
+#yy .v{font-size:13px;color:#3B4250;border-left:3px solid rgba(var(--h),.8);padding:2px 0 2px 10px;margin-bottom:12px}
+#yy .v i{font-style:normal;font-size:11.5px;color:#7B8290}
+#yy .note{font-size:12.5px;color:#5A6070;margin-top:9px}
+#yy .apply{margin-top:22px;padding:16px;border-radius:10px;background:linear-gradient(100deg,rgba(243,169,92,.16),rgba(112,155,218,.16) 55%,rgba(190,140,196,.16));text-align:center}
+#yy .apply b{display:block;font-size:15px;margin-bottom:4px}
+#yy .apply p{font-size:12.5px;color:#5A6070;margin-bottom:10px}
+#yy .apply a{display:inline-block;text-decoration:none;font-size:14px;font-weight:700;color:#fff;padding:13px 26px;border-radius:8px;background:#3E6FB8}
+#yy .apply small{display:block;margin-top:9px;font-size:11.5px;color:#7B8290;word-break:break-all}
+#yy .foot{font-size:12.5px;color:#5A6070;text-align:center;margin-top:14px}
+#b:checked~nav [for=b],#g:checked~nav [for=g],#l:checked~nav [for=l],#f:checked~nav [for=f],#d:checked~nav [for=d]{background:#EEF2F7;border-color:#9FB2CC;color:#25529A}
+#b:checked~#sb,#g:checked~#sg,#l:checked~#sl,#f:checked~#sf,#d:checked~#sd{display:block}
+</style>
+
+<div id="yy">
+<input type="radio" name="yt" id="b" checked>
+<input type="radio" name="yt" id="g">
+<input type="radio" name="yt" id="l">
+<input type="radio" name="yt" id="f">
+<input type="radio" name="yt" id="d">
+
+<nav>
+<label for="b">인투 바이블</label>
+<label for="g">인투 가스펠</label>
+<label for="l">인투 가스펠 라이프</label>
+<label for="f">패밀리 라이프</label>
+<label for="d">인투 가스펠 리더십</label>
+</nav>
+
+<section id="sb" class="t-bible">
+<h2>인투 바이블<span class="sub">우리를 자라가게 하는 여호와의 뜰</span></h2><div class="rule"></div>
+<p class="lede">모든 과정을 감싸 안습니다. 어느 자리에 계시든 함께하실 수 있습니다.</p>
+<div class="lbl">통독</div>
+<div class="grid"><div class="c"><b>꿀보다 성경 <i>· 1년 성경통독</i></b><div>말씀 전체를 한 해 동안 처음부터 끝까지 함께 읽어 갑니다.<span class="when">9월 1일 (화) 시작 · 신청 필요</span></div></div></div>
+<div class="lbl">말씀나눔 소그룹 — 각 부서 리더십에게 문의해 주세요</div>
+<div class="grid">
+<div class="c"><b>구역모임</b><div>주일 말씀을 중심으로 삶을 나눕니다.</div></div>
+<div class="c"><b>캠퍼스부서 조모임</b><div>작은불꽃 · 실로암 · 코너스톤 부서 소그룹입니다.</div></div>
+<div class="c"><b>여전도회 성경공부반</b><div>성경 한 권을 깊이 있게 공부합니다.</div></div>
+</div>
+<div class="lbl">말씀나눔 열린모임 — 신청 없이 오시면 됩니다 · 장소 유치부실</div>
+<div class="grid">
+<div class="c"><b>금요 오전 인투 바이블</b><div><span class="when">9월 4일 (금) 오전 10시 개강</span></div></div>
+<div class="c"><b>수요 저녁 인투 바이블</b><div><span class="when">9월 2일 (수) 저녁 7시 30분 개강</span></div></div>
+</div>
+<div class="lbl">귀납적 성경연구 모임</div>
+<div class="grid"><div class="c"><b>인투 제네시스 <i>· 창세기 1 (1–11장) · 2기</i></b><div>본문을 스스로 관찰하고 해석하고 적용하는 훈련입니다.<span class="when">9월 27일 (주일) 오후 1:30–3:30 개강 · 신청 필요</span></div></div></div>
+</section>
+
+<section id="sg" class="t-gospel">
+<h2>인투 가스펠<span class="sub">하나님의 사랑으로</span><span class="badge">상시 신청</span></h2><div class="rule"></div>
+<p class="lede">복음 앞에 처음 서는 자리입니다. 아래 두 과정 중 하나를 선택하시면 됩니다.</p>
+<div class="grid">
+<div class="c"><b>일대일 양육반 「예수님은 누구신가」 <i>· 5주</i></b><div>말씀을 통해 복음의 능력 예수 그리스도를 만납니다.</div></div>
+<div class="c"><b>가스펠 스토리 <i>· 4주</i></b><div>창조 · 타락 · 구속 · 회복, 네 주제로 복음을 나눕니다.</div></div>
+</div>
+<p class="note">개인이나 팀으로 신청하시면 양육팀에서 인투 가스펠로 연결해 드립니다.</p>
+</section>
+
+<section id="sl" class="t-life">
+<h2>인투 가스펠 라이프<span class="sub">변화받아</span><span class="badge">상시 신청</span></h2><div class="rule"></div>
+<p class="lede">한 주제를 선택하면 두 번의 모임으로 함께 걷습니다. 팀 신청과 개별 신청 모두 가능합니다.<br><b>가스펠 스토리 수료자 및 세례교인 이상</b></p>
+<ol>
+<li><em>1</em><b>복음</b><span>믿고 싶었던 것보다 더 죄인이지만, 바라던 것보다 더 사랑받습니다.</span></li>
+<li><em>2</em><b>예배</b><span>사람은 자기가 가장 사랑하고 신뢰하는 대상을 예배합니다.</span></li>
+<li><em>3</em><b>말씀</b><span>성경을 기도로 바꾸고, 큐티와 암송으로 마음에 새깁니다.</span></li>
+<li><em>4</em><b>기도</b><span>기도는 믿음이 바라본 그 보화를 캐내는 일입니다.</span></li>
+<li><em>5</em><b>회개</b><span>신자의 전 생애가 회개이기를 주님은 원하셨습니다.</span></li>
+<li><em>6</em><b>교회</b><span>만물 안에서 만물을 충만하게 하시는 이의 충만함이니라 (엡 1:23)</span></li>
+<li><em>7</em><b>헌금</b><span>우리는 소유주가 아니라 청지기로 이 세상에 두어졌습니다.</span></li>
+<li><em>8</em><b>가정</b><span>네 모든 자녀는 여호와의 교훈을 받을 것이니 (사 54:13)</span></li>
+<li><em>9</em><b>일</b><span>일하는 시간과 기도하는 시간이 다르지 않습니다.</span></li>
+<li><em>10</em><b>쉼</b><span>우리 마음은 주 안에서 쉬기까지 안식하지 못합니다.</span></li>
+<li><em>11</em><b>고난</b><span>하나님은 즐거움 속에 속삭이시고, 고통 속에 외치십니다.</span></li>
+<li><em>12</em><b>이웃</b><span>밭 모퉁이까지 다 거두지 말고 (레 19:9)</span></li>
+</ol>
+</section>
+
+<section id="sf" class="t-family">
+<h2>인투 가스펠 패밀리 라이프<span class="sub">퍼듀 가정 생애주기 제자훈련 · 4주</span><span class="badge">상시 신청</span></h2><div class="rule"></div>
+<p class="v">오늘 내가 네게 명하는 이 말씀을 너는 마음에 새기고 네 자녀에게 부지런히 가르치며 <i>(신 6:6-7)</i></p>
+<p class="lede">가정의 성장에는 단계가 있습니다. 지금 우리 가정이 어느 자리에 서 있는지 확인하고, 그 자리에 맞는 말씀과 지혜를 배웁니다. <b>세례교인 이상</b></p>
+<div class="grid">
+<div class="c"><b>1 결혼예비 청년 · 신혼부부</b><div><b>초점 맞추기</b><br>부부가 서로가 아니라 하나님께 초점을 맞추는 법을 배웁니다.</div></div>
+<div class="c"><b>2 학령기 전 부모</b><div><b>팀워크와 언약 갱신</b><br>한 생명을 돌보는 과정을 통해 엄마와 아빠가 제자로 훈련받습니다.</div></div>
+<div class="c"><b>3 초등학령기 부모</b><div><b>영적 전쟁 선포</b><br>아이가 부모의 품을 떠나기 시작하는 시기, 기도가 가장 필요합니다.</div></div>
+<div class="c"><b>4 청소년기 부모</b><div><b>정체성 형성</b><br>혼란의 시기에 가족이 함께 정체성을 찾아갑니다.</div></div>
+<div class="c"><b>5 청년기 부모</b><div><b>비전 세우기</b><br>세상의 문화를 말씀으로 분별하며 주신 비전을 발견하도록 돕습니다.</div></div>
+<div class="c"><b>6 결혼·독립자녀 부모</b><div><b>새로운 시작을 위한 준비</b><br>성인이 된 자녀가 온전히 독립할 수 있도록 지원합니다.</div></div>
+</div>
+</section>
+
+<section id="sd" class="t-leader">
+<h2>인투 가스펠 리더십<span class="sub">부르심의 자리로</span></h2><div class="rule"></div>
+<p class="lede">세워진 사람이 다음 사람을 세웁니다.</p>
+<div class="grid">
+<div class="c"><b>리더십 1 — 리더훈련 <i>(소그룹과 말씀)</i></b><div>말씀을 나누고 소그룹을 섬기는 리더로 세워집니다.<span class="when">2027년 상반기 개설 예정</span></div></div>
+<div class="c"><b>리더십 2 — 리더훈련 <i>(삶과 성장)</i></b><div>삶으로 다음 사람을 세우는 리더로 자라갑니다.<span class="when">토요 오전반 · 12주 · 9월 12일 개강</span></div></div>
+</div>
+</section>
+
+<div class="apply">
+<b>신청하기</b>
+<p>어느 과정을 선택할지 모르셔도 괜찮습니다. 신청서 마지막에 상담을 요청하실 수 있습니다.</p>
+<a href="https://forms.gle/rbLAPX54XifyApkj8" target="_blank" rel="noopener">2026 하반기 양육 신청서 열기</a>
+<small>버튼이 열리지 않으면 아래 주소를 눌러 주세요<br>https://forms.gle/rbLAPX54XifyApkj8</small>
+</div>
+
+<p class="foot">문의 · 양육팀장 진규형 집사 608-571-9950</p>
+</div>
+</body></html>

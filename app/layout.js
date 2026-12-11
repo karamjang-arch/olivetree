@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ko" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{if(window.self!==window.top)document.documentElement.classList.add('in-frame')}catch(e){document.documentElement.classList.add('in-frame')}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;try{if(window.self!==window.top)d.classList.add('in-frame')}catch(e){d.classList.add('in-frame')}var h=location.hostname,p=location.pathname,c=false;if(!/vercel\\.app$|localhost|127\\.0/.test(h))c=true;else{try{if(p.indexOf('/church')===0)sessionStorage.setItem('ch','1');else if(p==='/'||p==='/blog')sessionStorage.removeItem('ch');c=sessionStorage.getItem('ch')==='1'}catch(e){c=p.indexOf('/church')===0}}if(c)d.classList.add('church')})()" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Great+Vibes&family=Nanum+Brush+Script&display=swap" rel="stylesheet" />
