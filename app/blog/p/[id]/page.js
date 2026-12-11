@@ -25,8 +25,10 @@ export async function generateMetadata({ params }) {
 
 const NUM = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
 
-export default async function PostPage({ params }) {
+export default async function PostPage({ params, church = false }) {
   const { id } = await params;
+  // 교회 웹(칼럼)에서는 모든 연결을 칼럼 쪽으로
+  const u = (h) => !church ? h : h.replace(/^\/blog\/p\//, "/church/column/").replace(/^\/blog\/s\/(.*)$/, (_, s) => `/church/column?series=${s}`).replace(/^\/blog(\?|$)/, "/church/column$1");
   const [p, all, lib] = await Promise.all([getBlogPost(id), blogList(), libAll()]);
   if (!p) notFound();
   const m = metaOf(p.slug);
@@ -38,18 +40,20 @@ export default async function PostPage({ params }) {
   const cards = cardsFromBlocks(p.blocks);
   const keys = new Set([...(p.topics || []), ...(p.tags || [])]);
   const related = all
+    .filter((x) => !church || (x.church && x.slug !== "family"))
     .filter((x) => x.id !== p.id && (!p.series || x.series !== p.series))
     .map((x) => ({ x, s: [...(x.topics || []), ...(x.tags || [])].filter((k) => keys.has(k)).length }))
     .filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).map((r) => r.x);
+  const relatedShown = related;
 
   return (
     <>
       <Header />
       <main className="wrap narrow article" style={{ "--hue": m.hue, "--tint": m.tint }}>
-        <Link href="/blog" className="back">← 블로그</Link>
+        <Link href={u("/blog")} className="back">← {church ? "칼럼" : "블로그"}</Link>
         <div className="eyebrow">
-          <Link href={`/blog?cat=${p.slug}`}>{m.name}</Link>
-          {p.series && <><span className="sep">/</span><Link href={`/blog/s/${encodeURIComponent(p.series)}`}>{p.series}</Link>{p.partLabel ? <span className="partno">{p.partLabel}</span> : p.part ? <span className="partno">{p.part} / {series.filter(isMain).length}</span> : p.part === 0 ? <span className="partno">대문</span> : null}</>}
+          <Link href={u(`/blog?cat=${p.slug}`)}>{m.name}</Link>
+          {p.series && <><span className="sep">/</span><Link href={u(`/blog/s/${encodeURIComponent(p.series)}`)}>{p.series}</Link>{p.partLabel ? <span className="partno">{p.partLabel}</span> : p.part ? <span className="partno">{p.part} / {series.filter(isMain).length}</span> : p.part === 0 ? <span className="partno">대문</span> : null}</>}
         </div>
         <h1 className="serif post-title">{p.title}</h1>
         {p.subtitle && <p className="post-sub">{p.subtitle}</p>}
@@ -58,7 +62,7 @@ export default async function PostPage({ params }) {
           {p.author && <span>{p.author}</span>}
         </div>
         {p.topics?.length > 0 && (
-          <div className="topicrow">{p.topics.map((t) => <Link key={t} href={`/blog?topic=${encodeURIComponent(t)}`}>{t}</Link>)}</div>
+          <div className="topicrow">{p.topics.map((t) => <Link key={t} href={u(`/blog?topic=${encodeURIComponent(t)}`)}>{t}</Link>)}</div>
         )}
 
         {p.cover && <img className="post-cover" src={`/api/cover/${p.id}`} alt="" />}
@@ -71,10 +75,10 @@ export default async function PostPage({ params }) {
         {(p.tags.length > 0 || p.types.length > 0 || p.bibles?.length > 0) && (
           <div className="post-foot">
             {[...p.types, ...p.tags].length > 0 && (
-              <div className="tagrow">{[...p.types, ...p.tags].map((t) => <Link key={t} href={`/blog?tag=${encodeURIComponent(t)}`}>#{t}</Link>)}</div>
+              <div className="tagrow">{[...p.types, ...p.tags].map((t) => <Link key={t} href={u(`/blog?tag=${encodeURIComponent(t)}`)}>#{t}</Link>)}</div>
             )}
             {p.bibles?.length > 0 && (
-              <div className="biblerow"><b>이 글의 성경</b>{p.bibles.map((t) => <Link key={t} href={`/blog?bible=${encodeURIComponent(t)}`}>{t}</Link>)}</div>
+              <div className="biblerow"><b>이 글의 성경</b>{p.bibles.map((t) => <Link key={t} href={u(`/blog?bible=${encodeURIComponent(t)}`)}>{t}</Link>)}</div>
             )}
           </div>
         )}
@@ -90,21 +94,21 @@ export default async function PostPage({ params }) {
         {p.series && (
           <section className="seriesbox">
             <div className="label">Series</div>
-            <h3><Link href={`/blog/s/${encodeURIComponent(p.series)}`}>{p.series}</Link></h3>
-            {series.some((x) => x.lat != null) && <Link className="seriesmap" href={`/blog/s/${encodeURIComponent(p.series)}`}>여정 지도로 보기 →</Link>}
+            <h3><Link href={u(`/blog/s/${encodeURIComponent(p.series)}`)}>{p.series}</Link></h3>
+            {series.some((x) => x.lat != null) && <Link className="seriesmap" href={u(`/blog/s/${encodeURIComponent(p.series)}`)}>여정 지도로 보기 →</Link>}
             <ol>
               {series.map((x) => (
                 <li key={x.id} className={x.id === p.id ? "on" : ""}>
                   <span className="n">{x.part === 0 ? "◦" : x.partLabel ? "·" : NUM[x.part] || x.part || "·"}</span>
-                  {x.id === p.id ? <span>{x.title}</span> : <Link href={`/blog/p/${x.id}`}>{x.title}</Link>}
+                  {x.id === p.id ? <span>{x.title}</span> : <Link href={u(`/blog/p/${x.id}`)}>{x.title}</Link>}
                 </li>
               ))}
               {!next && !series.at(-1)?.partLabel && <li className="soon"><span className="n">{NUM[(p.part || series.length) + 1] || "·"}</span><span>다음 편을 준비하고 있습니다</span></li>}
             </ol>
             {(prev || next) && (
               <div className="pn">
-                {prev ? <Link href={`/blog/p/${prev.id}`}>← 이전 편</Link> : <span />}
-                {next ? <Link href={`/blog/p/${next.id}`}>다음 편 →</Link> : <span />}
+                {prev ? <Link href={u(`/blog/p/${prev.id}`)}>← 이전 편</Link> : <span />}
+                {next ? <Link href={u(`/blog/p/${next.id}`)}>다음 편 →</Link> : <span />}
               </div>
             )}
           </section>
@@ -133,11 +137,11 @@ export default async function PostPage({ params }) {
           <Comments target={`blog:${p.id}`} label={p.title} />
         </div>
 
-        {related.length > 0 && (
+        {relatedShown.length > 0 && (
           <section className="block">
             <div className="label">More</div>
             <h2>함께 읽으면 좋은 글</h2>
-            <div className="pgrid">{related.map((x) => <PostCard key={x.id} x={x} />)}</div>
+            <div className="pgrid">{relatedShown.map((x) => <PostCard key={x.id} x={x} base={church ? "/church/column" : "/blog/p"} />)}</div>
           </section>
         )}
         <Footer />

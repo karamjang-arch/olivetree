@@ -9,11 +9,11 @@ export { bg, Poster };
 
 
 
-export function PostCard({ x, href }) {
+export function PostCard({ x, href, base = "/blog/p" }) {
   const m = metaOf(x.slug);
   const has = x.cover || x.video;
   return (
-    <Link href={href || `/blog/p/${x.id}`} className="card pcard" style={{ "--hue": m.hue, "--tint": m.tint }}>
+    <Link href={href || `${base}/${x.id}`} className="card pcard" style={{ "--hue": m.hue, "--tint": m.tint }}>
       <div className={`pthumb${has ? "" : " none"}`} style={has ? { backgroundImage: bg(x) } : undefined}>
         {!has && <Poster x={x} m={m} />}
       </div>
@@ -32,7 +32,7 @@ export function PostCard({ x, href }) {
 const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, "");
 const KEYS = ["cat", "topic", "series", "tag", "bible", "q"];
 
-export default function BlogBrowser({ posts, decks = [], trips = [] }) {
+export default function BlogBrowser({ posts, decks = [], trips = [], base = "/blog/p", church = false }) {
   const [f, setF] = useState({ cat: "all", topic: "", series: "", tag: "", bible: "", q: "" });
   const [more, setMore] = useState(false);
   const [view, setView] = useState("card"); // card | table
@@ -97,13 +97,13 @@ export default function BlogBrowser({ posts, decks = [], trips = [] }) {
     <div className="bbrowse">
       <div className="bsearch">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-        <input value={f.q} onChange={(e) => setF((o) => ({ ...o, q: e.target.value }))} placeholder="블로그에서 찾기 — 제목, 주제, 성경, 저자, 태그" aria-label="블로그 검색" />
+        <input value={f.q} onChange={(e) => setF((o) => ({ ...o, q: e.target.value }))} placeholder={`${church ? "칼럼" : "블로그"}에서 찾기 — 제목, 주제, 성경, 저자, 태그`} aria-label="검색" />
         {f.q && <button onClick={() => setF((o) => ({ ...o, q: "" }))} aria-label="지우기">×</button>}
       </div>
 
       <div className="tabs big">
         <button className={f.cat === "all" ? "on" : ""} onClick={() => setF((o) => ({ ...o, cat: "all" }))}>전체</button>
-        {BLOG.map((b) => (
+        {BLOG.filter((b) => !church || posts.some((p) => p.slug === b.slug)).map((b) => (
           <button key={b.slug} className={f.cat === b.slug ? "on" : ""} onClick={() => setF((o) => ({ ...o, cat: b.slug }))}>
             <b className="dot" style={{ background: b.hue }} />{b.name}
           </button>
@@ -182,8 +182,8 @@ export default function BlogBrowser({ posts, decks = [], trips = [] }) {
         : list.length === 0
         ? <div className="panel t-text"><h3>{active.length ? "찾는 글이 없습니다" : "준비 중"}</h3><p className="muted">{active.length ? "다른 낱말이나 주제로 찾아보세요." : "아직 올라온 글이 없습니다."}</p></div>
         : view === "card"
-          ? <div className="pgrid">{(f.series || f.q ? list.map((x) => ({ post: x })) : collapseSeries(list)).map((it) =>
-              it.post ? <PostCard key={it.post.id} x={it.post} /> : <SeriesCard key={it.series.name} s={it.series} m={metaOf(it.series.slug)} />)}</div>
+          ? <div className="pgrid">{(church || f.series || f.q ? list.map((x) => ({ post: x })) : collapseSeries(list)).map((it) =>
+              it.post ? <PostCard key={it.post.id} x={it.post} base={base} /> : <SeriesCard key={it.series.name} s={it.series} m={metaOf(it.series.slug)} />)}</div>
           : (() => {
               const rows = order === "new" ? list : [...list].reverse();
               const pages = Math.max(1, Math.ceil(rows.length / PER));
@@ -201,7 +201,7 @@ export default function BlogBrowser({ posts, decks = [], trips = [] }) {
                             <td className="c-no">{no}</td>
                             <td className="c-cat"><button style={{ "--hue": m.hue, "--tint": m.tint }} onClick={() => setF((o) => ({ ...o, cat: x.slug }))}>{m.name}</button></td>
                             <td className="c-title">
-                              <Link href={`/blog/p/${x.id}`}>
+                              <Link href={`${base}/${x.id}`}>
                                 {x.series && <span className="tser">{x.series}{x.partLabel ? ` ${x.partLabel}` : x.part ? ` ${x.part}` : ""}</span>}
                                 <b>{x.title}</b>
                               </Link>
@@ -256,7 +256,7 @@ function CardViewer({ v, setV }) {
         </div>
         <div className="cnv-dots">{Array.from({ length: count }, (_, k) => <button key={k} className={k + 1 === i ? "on" : ""} onClick={() => setV((o) => ({ ...o, i: k + 1 }))} aria-label={`${k + 1}장`} />)}</div>
         <div className="cnv-foot">
-          <Link href={`/blog/p/${x.id}`} className="btn primary">본문 읽기 →</Link>
+          <Link href={`${base}/${x.id}`} className="btn primary">본문 읽기 →</Link>
           <a href={`/api/card/${x.id}/${i}?dl=1`}>이 장 저장</a>
           <a href={`/api/card/${x.id}/zip`}>전체 ZIP</a>
         </div>

@@ -7,5 +7,5 @@ export const revalidate = 300;
 export default async function Col({ params }) {
   const { id } = await params;
   if (!(await churchColumns()).some((x) => x.id === id)) notFound();
-  return <PostPage params={Promise.resolve({ id })} />;
+  return <PostPage params={Promise.resolve({ id })} church />;
 }
