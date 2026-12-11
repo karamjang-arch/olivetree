@@ -1,13 +1,14 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import EventCard from "../../components/EventCard";
-import { eventsNow } from "../../lib/content";
+import { eventsNow, eventsArchive } from "../../lib/content";
+import EventArchive from "../../components/EventArchive";
 
 export const revalidate = 300;
 export const metadata = { title: "행사 갤러리", robots: { index: false, follow: false } };
 
 export default async function Events() {
-  const { now, recent, today } = await eventsNow();
+  const [{ now, today }, archive] = await Promise.all([eventsNow(), eventsArchive()]);
   const m = Number(today.slice(5, 7));
   return (
     <>
@@ -19,12 +20,7 @@ export default async function Events() {
         ) : (
           <p className="ev-empty">이번 달과 앞으로 2주 안에 올라온 행사가 아직 없습니다.</p>
         )}
-        {recent.length > 0 && (
-          <>
-            <h2 className="ev-sub">최근 지난 행사</h2>
-            <div className="ev-grid">{recent.map((e) => <EventCard key={e.id} e={e} today={today} />)}</div>
-          </>
-        )}
+        <EventArchive list={archive} today={today} />
       </main>
       <Footer />
     </>

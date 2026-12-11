@@ -1486,3 +1486,7 @@ a.cc-it:hover{box-shadow:0 8px 18px rgba(28,43,52,.1)}
 .d6f-chips button.on{background:#24414a;color:#fff;border-color:#24414a}
 .d6f-n{font-size:13px;color:#8a8f80;margin-top:10px}
 .mref small{color:#8a8f80;font-weight:500}
+
+.ev-arch{margin-top:34px;padding-top:24px;border-top:1px solid #eee9da}
+.ev-arch .d6f-chips{margin:12px 0 4px}.ev-arch .d6f-n{margin-bottom:14px}
+.ev-more{display:block;margin:20px auto 0;border:1px solid #e3dece;background:#fff;border-radius:999px;padding:11px 28px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}.ev-more:hover{background:#f3f1e8}
