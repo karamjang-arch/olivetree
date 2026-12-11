@@ -1490,3 +1490,39 @@ a.cc-it:hover{box-shadow:0 8px 18px rgba(28,43,52,.1)}
 .ev-arch{margin-top:34px;padding-top:24px;border-top:1px solid #eee9da}
 .ev-arch .d6f-chips{margin:12px 0 4px}.ev-arch .d6f-n{margin-bottom:14px}
 .ev-more{display:block;margin:20px auto 0;border:1px solid #e3dece;background:#fff;border-radius:999px;padding:11px 28px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}.ev-more:hover{background:#f3f1e8}
+
+/* ═══ 깊이감: 바탕 · 판 · 카드 세 층을 그림자와 선으로 구분 ═══ */
+html.church body{background:#ece8dc;background-image:radial-gradient(1200px 500px at 10% -10%,rgba(255,255,255,.55),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(214,200,168,.25),transparent 60%);background-attachment:fixed}
+.cx-top{background:rgba(250,248,242,.86);border-bottom:1px solid rgba(60,52,30,.08);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 20px rgba(40,35,20,.05)}
+/* 1층 판 */
+.cx-pn,.cx-page section,.chh-t,html.church main.wrap{background:#fff;border:1px solid rgba(60,52,30,.07);box-shadow:0 1px 2px rgba(40,35,20,.04),0 10px 30px -12px rgba(40,35,20,.14)}
+.cx-pn.sand,.cx-page section:nth-of-type(even){background:linear-gradient(180deg,#f7f3e8,#f1ecdd);border-color:rgba(120,100,60,.12)}
+/* 머리표 칸: 옅은 색 그라데이션 + 무늬 */
+.cx-ph{position:relative;overflow:hidden;background:linear-gradient(120deg,#fbfaf5 0%,color-mix(in srgb,var(--sc,#557565) 10%,#fbfaf5) 100%);border:1px solid rgba(60,52,30,.07);border-left:6px solid var(--sc,#557565);box-shadow:0 1px 2px rgba(40,35,20,.04),0 10px 30px -14px rgba(40,35,20,.16)}
+.cx-ph::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid color-mix(in srgb,var(--sc,#557565) 22%,transparent);box-shadow:0 0 0 40px color-mix(in srgb,var(--sc,#557565) 4%,transparent),0 0 0 80px color-mix(in srgb,var(--sc,#557565) 3%,transparent);pointer-events:none}
+.cx-ph h1{position:relative;z-index:1}
+/* 2층 카드 */
+.ch-col,.cx-wcard,.cx-albums a,.cx-pastor a,.cx-next a,.ev-card,.cc-it,.mcard,.cx-pn.sand .ch-link,.cx-mfbtn a{background:#fff;border:1px solid rgba(60,52,30,.08);box-shadow:0 1px 2px rgba(40,35,20,.05),0 4px 14px -6px rgba(40,35,20,.10)}
+.cx-two aside{background:linear-gradient(180deg,#f8f5ec,#f2eee2);border:1px solid rgba(120,100,60,.10);box-shadow:inset 0 1px 0 #fff}
+.ch-card{box-shadow:0 2px 4px rgba(20,30,40,.06),0 12px 26px -10px rgba(20,30,40,.28)}
+/* 통합 달력 */
+.cc-chips button{background:#faf8f2;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(40,35,20,.06)}
+.cc-chips button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px -2px color-mix(in srgb,var(--c) 45%,transparent)}
+.cc-cal{background:#fbfaf6;border:1px solid rgba(60,52,30,.07);border-radius:22px;padding:16px;box-shadow:inset 0 1px 0 #fff}
+.cc-day{background:#fff;border:1px solid rgba(60,52,30,.07);box-shadow:0 1px 1px rgba(40,35,20,.03)}
+.cc-day:hover{background:#fff;border-color:rgba(60,52,30,.18);box-shadow:0 6px 14px -6px rgba(40,35,20,.18);transform:translateY(-1px)}
+.cc-day{transition:transform .18s var(--ease),box-shadow .18s,border-color .18s}
+.cc-grid>.cc-day:nth-child(7n+8),.cc-grid>.cc-day:nth-child(7n+14){background:#fcfbf7}
+.cc-day.sel{border-color:#24414a;box-shadow:0 0 0 2px #24414a,0 10px 20px -10px rgba(36,65,74,.5)}
+.cc-dow{font-weight:600;letter-spacing:.04em}
+.cc-list{background:linear-gradient(180deg,#24414a,#1d353d);color:#eef2ee;border:0;box-shadow:0 18px 40px -18px rgba(29,53,61,.6)}
+.cc-list h3{color:#fff}
+.cc-list p{color:#b9c6c2}
+.cc-list .cc-it{background:rgba(255,255,255,.96);border:0}
+.cc-head button{box-shadow:0 1px 2px rgba(40,35,20,.08)}
+/* 이번 주 띠 */
+.ws-d{background:#fbfaf6;border:1px solid rgba(60,52,30,.07);box-shadow:inset 0 1px 0 #fff}
+.ws-d.today{background:#fff;box-shadow:0 0 0 2px #24414a,0 10px 22px -12px rgba(36,65,74,.5)}
+/* 섹션 제목 */
+.cx-h h2,.cx-page section>h2{position:relative;padding-left:14px}
+.cx-h h2::before,.cx-page section>h2::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:4px;background:var(--sc,#8a6a2d)}

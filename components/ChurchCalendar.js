@@ -34,7 +34,7 @@ export default function ChurchCalendar({ items, today }) {
   const [y0, m0] = today.split("-").map(Number);
   const [ym, setYm] = useState({ y: y0, m: m0 });
   const [sel, setSel] = useState(today);
-  const [on, setOn] = useState({ schedule: true, event: true, sermon: true, dawn: true, honey: false });
+  const [on, setOn] = useState({ schedule: true, event: true, sermon: true, dawn: true, honey: true });
   const map = useMemo(() => byDay(items, on), [items, on]);
   const first = new Date(Date.UTC(ym.y, ym.m - 1, 1)).getUTCDay();
   const days = new Date(Date.UTC(ym.y, ym.m, 0)).getUTCDate();
