@@ -33,7 +33,7 @@ export function PostCard({ x, href, base = "/blog/p" }) {
 const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, "");
 const KEYS = ["cat", "topic", "series", "tag", "bible", "q"];
 
-export default function BlogBrowser({ posts, decks = [], trips = [], base = "/blog/p", church = false }) {
+export default function BlogBrowser({ posts: own, books = [], decks = [], trips = [], base = "/blog/p", church = false }) {
   const [f, setF] = useState({ cat: "all", topic: "", series: "", tag: "", bible: "", q: "" });
   const [more, setMore] = useState(false);
   const [view, setView] = useState("card"); // card | table
@@ -71,6 +71,8 @@ export default function BlogBrowser({ posts, decks = [], trips = [], base = "/bl
     window.history.replaceState(null, "", q ? `?${q}#archive` : window.location.pathname);
   }, [f]);
 
+  // 서재 책은 블로그 모드의 「도서」 탭에서만 합친다(교회 칼럼에는 넣지 않음). 누르면 /library/<id>
+  const posts = !church && f.cat === "book" && books.length ? [...own, ...books].sort((a, b) => b.created.localeCompare(a.created)) : own;
   const set = (k, v) => setF((o) => ({ ...o, [k]: o[k] === v ? (k === "cat" ? "all" : "") : v }));
   const inCat = posts.filter((p) => f.cat === "all" || p.slug === f.cat);
   const topics = [...new Set(posts.flatMap((p) => p.topics || []))];
@@ -87,7 +89,7 @@ export default function BlogBrowser({ posts, decks = [], trips = [], base = "/bl
       (!f.bible || p.bibles?.includes(f.bible)) &&
       (words.length === 0 || words.every((w) => norm([p.title, p.subtitle, p.summary, p.series, p.author, ...(p.topics || []), ...p.tags, ...p.types, ...(p.bibles || [])].join(" ")).includes(w)))
     );
-  }, [posts, f]);
+  }, [posts, f]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const deckOf = Object.fromEntries(decks.map((d) => [d.id, d.count]));
   const newsList = list.filter((p) => deckOf[p.id]);
@@ -184,7 +186,7 @@ export default function BlogBrowser({ posts, decks = [], trips = [], base = "/bl
         ? <div className="panel t-text"><h3>{active.length ? "찾는 글이 없습니다" : "준비 중"}</h3><p className="muted">{active.length ? "다른 낱말이나 주제로 찾아보세요." : "아직 올라온 글이 없습니다."}</p></div>
         : view === "card"
           ? <div className="pgrid">{(church || f.series || f.q ? list.map((x) => ({ post: x })) : collapseSeries(list)).map((it) =>
-              it.post ? <PostCard key={it.post.id} x={it.post} base={base} /> : <SeriesCard key={it.series.name} s={it.series} m={metaOf(it.series.slug)} />)}</div>
+              it.post ? <PostCard key={it.post.id} x={it.post} base={base} href={it.post.href} /> : <SeriesCard key={it.series.name} s={it.series} m={metaOf(it.series.slug)} />)}</div>
           : (() => {
               const rows = order === "new" ? list : [...list].reverse();
               const pages = Math.max(1, Math.ceil(rows.length / PER));
@@ -202,7 +204,7 @@ export default function BlogBrowser({ posts, decks = [], trips = [], base = "/bl
                             <td className="c-no">{no}</td>
                             <td className="c-cat"><button style={{ "--hue": m.hue, "--tint": m.tint }} onClick={() => setF((o) => ({ ...o, cat: x.slug }))}>{m.name}</button></td>
                             <td className="c-title">
-                              <Link href={`${base}/${x.id}`}>
+                              <Link href={x.href || `${base}/${x.id}`}>
                                 {x.series && <span className="tser">{x.series}{x.partLabel ? ` ${x.partLabel}` : x.part ? ` ${x.part}` : ""}</span>}
                                 <b>{x.title}</b>
                               </Link>
