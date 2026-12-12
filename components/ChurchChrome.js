@@ -42,7 +42,7 @@ export function ChurchFooter() {
         <div>
           <b>퍼듀한인장로교회</b>
           <p>Korean Presbyterian Church of Purdue<br />4505 State Road 26 W, West Lafayette, IN 47906</p>
-          <p>담임목사 장가람 · 765-532-1512<br />karam.jang@purduekoreanchurch.org<br />미디어부 purduekcmedia@gmail.com</p>
+          <p>담임목사 장가람 · 765-532-1512<br />karam.jang@purduekoreanchurch.org<br />미디어팀 media@purduekoreanchurch.org</p>
         </div>
         <div className="cx-foot-links">
           <a href="https://www.youtube.com/channel/UCCjlbKHRQuLi56PUJmiFhpg/featured" target="_blank" rel="noopener">교회 유튜브</a>
