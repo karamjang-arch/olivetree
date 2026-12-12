@@ -12,11 +12,13 @@ export default async function Recitation() {
   return (
     <>
       <Header />
-      <main className="wrap">
-        <div className="narrow-top">
-          <div className="label">Blog · Memory</div>
+      <main className="wrap sv" data-sec="grow">
+        <div className="narrow-top sv-ph">
+          <small className="church-only">MEMORY</small>
+          <div className="label blog-only">Blog · Memory</div>
           <h1 className="serif page-title">암송</h1>
         </div>
+        <div className="sv-body">
         <Link href="/blog" className="back blog-only">← 블로그로</Link>
 
         <a className="ow-banner" href="https://claude.ai/artifact/TUXno3QCTG2SbM2GD7HgxG" target="_blank" rel="noopener">
@@ -34,6 +36,7 @@ export default async function Recitation() {
           <h2>카드뉴스</h2>
           <div className="panel t-text"><h3>준비 중</h3><p className="muted">카드뉴스가 올라오면 이곳에 함께 모입니다.</p></div>
         </section>
+        </div>
         <Footer />
       </main>
     </>

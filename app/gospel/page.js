@@ -12,12 +12,14 @@ export default function GospelStory() {
   return (
     <>
       <Header />
-      <main className="wrap">
-        <div className="narrow-top">
-          <div className="label">Gospel</div>
+      <main className="wrap sv" data-sec="grow">
+        <div className="narrow-top sv-ph">
+          <small className="church-only">GOSPEL</small>
+          <div className="label blog-only">Gospel</div>
           <h1 className="serif page-title">가스펠</h1>
           <GospelTabs active="story" />
         </div>
+        <div className="sv-body">
         <div className="cards list">
           {books.map((b) => (
             <div key={b.slug} className={`card book ${b.kind === "교재" ? "t-text" : "t-audio"}`}>
@@ -34,10 +36,11 @@ export default function GospelStory() {
             </div>
           ))}
         </div>
-        <Footer />
         <a className="church-only cx-apply" href={FORMS.discipleship} target="_blank" rel="noopener">
           <small>가스펠 스토리 · 일대일 양육</small><b>함께 읽어 갈 길잡이와 연결해 드립니다</b><span>신청하기 →</span>
         </a>
+        </div>
+        <Footer />
       </main>
     </>
   );

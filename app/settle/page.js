@@ -12,13 +12,16 @@ export default async function Settle() {
   return (
     <>
       <Header />
-      <main className="wrap">
-        <div className="narrow-top">
-          <div className="label">Settle in</div>
+      <main className="wrap sv" data-sec="life">
+        <div className="narrow-top sv-ph">
+          <small className="church-only">SETTLE IN</small>
+          <div className="label blog-only">Settle in</div>
           <h1 className="serif page-title">정착</h1>
           <p className="muted">퍼듀에 새로 오신 분들을 위한 안내입니다. 공식 자료로 사실 확인을 마친 내용만 올립니다.</p>
         </div>
+        <div className="sv-body">
         <SettleBrowser items={items} />
+        </div>
         <Footer />
       </main>
     </>

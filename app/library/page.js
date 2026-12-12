@@ -15,12 +15,14 @@ export default async function Library() {
   return (
     <>
       <Header />
-      <main className="wrap">
-        <div className="narrow-top">
-          <div className="label">Library</div>
+      <main className="wrap sv" data-sec="grow">
+        <div className="narrow-top sv-ph">
+          <small className="church-only">LIBRARY</small>
+          <div className="label blog-only">Library</div>
           <h1 className="serif page-title">서재</h1>
           <p className="muted">한 권을 오래 곁에 두고 읽을 수 있도록, 책마다 읽는 길을 정리해 둡니다.</p>
         </div>
+        <div className="sv-body">
 
         {ours.length > 0 && (
           <section className="block" id="ours">
@@ -50,6 +52,7 @@ export default async function Library() {
             ? <div className="panel t-text"><h3>준비 중</h3><p className="muted">한 권씩 정리해 올립니다.</p></div>
             : <LibraryBrowser books={books} />}
         </section>
+        </div>
         <Footer />
       </main>
     </>

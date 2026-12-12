@@ -11,12 +11,14 @@ export default function GospelLife() {
   return (
     <>
       <Header />
-      <main className="wrap">
-        <div className="narrow-top">
-          <div className="label">Gospel</div>
+      <main className="wrap sv" data-sec="grow">
+        <div className="narrow-top sv-ph">
+          <small className="church-only">GOSPEL</small>
+          <div className="label blog-only">Gospel</div>
           <h1 className="serif page-title">가스펠</h1>
           <GospelTabs active="life" />
         </div>
+        <div className="sv-body">
         <div className="cards list">
           {books.map((b) => (
             <div key={b.slug} className={`card book ${b.kind === "교재" ? "t-text" : "t-audio"}`}>
@@ -32,6 +34,7 @@ export default function GospelLife() {
               </div>
             </div>
           ))}
+        </div>
         </div>
         <Footer />
       </main>

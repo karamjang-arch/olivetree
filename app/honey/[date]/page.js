@@ -27,9 +27,13 @@ export default async function HoneyPage({ params }) {
   return (
     <>
       <Header />
-      <main className="wrap narrow">
-        <div className="label">통독 · 꿀보다성경</div>
-        <h1 className="serif page-title">{fmtDate(date)}</h1>
+      <main className="wrap narrow sv" data-sec="grow">
+        <div className="sv-ph">
+          <small className="church-only">꿀보다성경 · 통독</small>
+          <div className="label blog-only">통독 · 꿀보다성경</div>
+          <h1 className="serif page-title">{fmtDate(date)}</h1>
+        </div>
+        <div className="sv-body">
 
         <div className="panel t-read"><h3>오늘의 읽기</h3><div className="passage">{day.passage}</div></div>
 
@@ -84,6 +88,7 @@ export default async function HoneyPage({ params }) {
           <h2>통독 달력</h2>
           <Calendar events={events} today={todayKey()} selected={date} mode="honey" links={links} />
         </section>
+        </div>
         <Footer />
       </main>
     </>
