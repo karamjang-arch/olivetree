@@ -24,7 +24,7 @@ export default async function Ev({ params }) {
         {e.cover && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={`/api/cover/${e.id}`} alt="" /></figure>}
         {e.apply && <ApplyBar e={e} open={applyOpen(e, todayKey())} />}
         <article className="post md"><Blocks blocks={e.blocks} /></article>
-        {e.apply && applyOpen(e, todayKey()) && <ApplyBar e={e} open />}
+        {e.apply && applyOpen(e, todayKey()) && (e.blocks || []).length > 4 && <ApplyBar e={e} open />}
       </main>
       <Footer />
     </>

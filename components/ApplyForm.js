@@ -28,10 +28,10 @@ export default function ApplyForm({ id, form, title }) {
       {bday && (
         <div className="ap-birth">
           <label>생년월일 <small>(필수)</small><input type="date" value={f.birth} onChange={(e) => set("birth", e.target.value)} required /></label>
-          <label className="pf-chk"><input type="checkbox" checked={f.hideYear} onChange={(e) => set("hideYear", e.target.checked)} />태어난 해는 밝히지 않을게요 <small>(생일 날짜만 저장합니다)</small></label>
+          <label className="pf-chk"><input type="checkbox" checked={f.hideYear} onChange={(e) => set("hideYear", e.target.checked)} />태어난 해는 밝히지 않을게요</label>
         </div>
       )}
-      <div className="rg-two">
+      <div className={bday ? "ap-one" : "rg-two"}>
         <label>연락처 <small>(필수) 전화번호 또는 카톡 연결 번호</small><input value={f.phone} onChange={(e) => set("phone", e.target.value)} inputMode="tel" required /></label>
         {!bday && <label>인원 <small>본인 포함</small><input type="number" min={1} max={30} value={f.count} onChange={(e) => set("count", e.target.value)} /></label>}
       </div>

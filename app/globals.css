@@ -1706,7 +1706,7 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 .ap .pf-opt.on{border-color:#e0704f;background:#fdf0ea;box-shadow:0 0 0 2px rgba(224,112,79,.18)}
 .ap button{background:#e0704f}.pf-done.ap{background:#fdf0ea}.pf-done.ap b{color:#c25a3b}
 .ap .pf-chk input{width:18px;height:18px;accent-color:#e0704f}
-.ap-birth,.ap-ride{display:flex;flex-direction:column;gap:10px}
+.ap-birth,.ap-ride,.ap-one{display:flex;flex-direction:column;gap:10px}
 .ap-closed{padding:22px;border-radius:16px;background:#f1f2f1;color:#4a5248}
 .pf fieldset.n3{grid-template-columns:repeat(3,1fr)}.pf fieldset.n5{grid-template-columns:repeat(3,1fr)}
 @media (max-width:700px){.pf fieldset.n3,.pf fieldset.n5{grid-template-columns:1fr 1fr}}
