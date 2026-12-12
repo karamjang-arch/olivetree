@@ -41,10 +41,10 @@ export default async function Home() {
           <h2>다가오는 행사</h2>
           <div className={`ch-posters n${Math.min(posters.length, 3)}`}>
             {posters.slice(0, 3).map((p) => (
-              <figure key={p.id}>
+              <a key={p.id} href={`/events/${p.id}`} target="_top" className="ch-poster"><figure>
                 <img src={`/api/poster/${p.id}`} alt={p.title} loading="lazy" />
-                <figcaption><b>{p.title}</b><span>{p.start.slice(5).replace("-", ".")}{p.end && p.end !== p.start ? ` – ${p.end.slice(5).replace("-", ".")}` : ""}</span></figcaption>
-              </figure>
+                <figcaption><b>{p.title}</b><span>{p.start.slice(5).replace("-", ".")}{p.end && p.end !== p.start ? ` – ${p.end.slice(5).replace("-", ".")}` : ""} · 자세히 →</span></figcaption>
+              </figure></a>
             ))}
           </div>
         </section>
