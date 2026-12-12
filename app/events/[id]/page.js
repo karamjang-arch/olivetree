@@ -4,7 +4,8 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import Blocks from "../../../components/Blocks";
 import { when } from "../../../components/EventCard";
-import { eventGet } from "../../../lib/content";
+import { eventGet, todayKey } from "../../../lib/content";
+import { applyOpen } from "../../../lib/apply";
 
 export const revalidate = 300;
 export const metadata = { robots: { index: false, follow: false } };
@@ -21,9 +22,19 @@ export default async function Ev({ params }) {
         <div className="label">{when(e)}{e.cats.length ? ` · ${e.cats.join(" · ")}` : ""}</div>
         <h1 className="serif page-title">{e.title}</h1>
         {e.cover && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={`/api/cover/${e.id}`} alt="" /></figure>}
+        {e.apply && <ApplyBar e={e} open={applyOpen(e, todayKey())} />}
         <article className="post md"><Blocks blocks={e.blocks} /></article>
+        {e.apply && applyOpen(e, todayKey()) && <ApplyBar e={e} open />}
       </main>
       <Footer />
     </>
   );
+}
+
+// 신청 받는 행사에만 나타나는 신청 버튼(교회·블로그 모드 공용)
+function ApplyBar({ e, open }) {
+  const due = `${Number(e.due.slice(5, 7))}월 ${Number(e.due.slice(8, 10))}일`;
+  return open
+    ? <div className="ev-apply"><span>{due}까지 신청을 받습니다</span><Link href={`/church/apply/${e.id}`}>신청하기</Link></div>
+    : <div className="ev-apply off"><span>신청이 마감되었습니다</span></div>;
 }

@@ -1695,3 +1695,18 @@ html.church .sv-ph .page-title{margin-bottom:6px}
 .ch-poster:hover figure{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(30,45,70,.4)}
 /* 반투명 패널(backdrop-filter)이 전체화면 보기(.reader, .cnview)를 가두지 않도록 */
 html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnview),.cx-page section:has(.reader,.cnview){-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 행사 신청 (교회 홈피 창, 2026-12-12) */
+.ev-apply{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;padding:14px 18px;border-radius:16px;background:#fdf0ea;border:1px solid #f3cdbd}
+.ev-apply span{font-weight:600;color:#8a3f26}
+.ev-apply a{border-radius:999px;background:#e0704f;color:#fff;font-weight:800;padding:11px 26px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.ev-apply a:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(224,112,79,.6)}
+.ev-apply.off{background:#f1f2f1;border-color:#dde0dd}.ev-apply.off span{color:#6b7463}
+.ev-badge.ev-open{left:auto;right:12px;background:#2f8481}
+.ap .pf-opt.on{border-color:#e0704f;background:#fdf0ea;box-shadow:0 0 0 2px rgba(224,112,79,.18)}
+.ap button{background:#e0704f}.pf-done.ap{background:#fdf0ea}.pf-done.ap b{color:#c25a3b}
+.ap .pf-chk input{width:18px;height:18px;accent-color:#e0704f}
+.ap-birth,.ap-ride{display:flex;flex-direction:column;gap:10px}
+.ap-closed{padding:22px;border-radius:16px;background:#f1f2f1;color:#4a5248}
+.pf fieldset.n3{grid-template-columns:repeat(3,1fr)}.pf fieldset.n5{grid-template-columns:repeat(3,1fr)}
+@media (max-width:700px){.pf fieldset.n3,.pf fieldset.n5{grid-template-columns:1fr 1fr}}
