@@ -1,4 +1,5 @@
 import { notionPosterUrl } from "../../../../lib/notion";
+import { shrink } from "../../../../lib/shrink";
 export const dynamic = "force-dynamic";
 export async function GET(_r, { params }) {
   const { id } = await params;
@@ -6,6 +7,8 @@ export async function GET(_r, { params }) {
     const url = await notionPosterUrl(id);
     if (!url) return new Response("not found", { status: 404 });
     const img = await fetch(url);
-    return new Response(img.body, { headers: { "Content-Type": img.headers.get("content-type") || "image/jpeg", "Cache-Control": "public, max-age=1800, s-maxage=1800" } });
+    if (!img.ok) return new Response("not found", { status: 404 });
+    const { body, type } = await shrink(img, 900);
+    return new Response(body, { headers: { "Content-Type": type, "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400" } });
   } catch { return new Response("error", { status: 502 }); }
 }
