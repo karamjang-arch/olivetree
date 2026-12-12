@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { partName } from "../lib/part";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { BLOG, metaOf } from "../lib/blog";
 import { bg, Poster, SeriesCard, collapseSeries } from "./PostArt";
 import WorldTrips from "./WorldTrips";
@@ -225,7 +226,7 @@ export default function BlogBrowser({ posts, decks = [], trips = [], base = "/bl
                 </>
               );
             })()}
-      {viewer && <CardViewer v={viewer} setV={setViewer} base={base} />}
+      {viewer && typeof document !== "undefined" && createPortal(<CardViewer v={viewer} setV={setViewer} base={base} />, document.body)}
     </div>
   );
 }

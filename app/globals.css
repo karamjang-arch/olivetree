@@ -1693,3 +1693,5 @@ html.church .sv-ph .page-title{margin-bottom:6px}
 .ch-poster{display:block;color:inherit;text-decoration:none}
 .ch-poster figure{transition:transform .35s var(--ease,ease),box-shadow .35s var(--ease,ease)}
 .ch-poster:hover figure{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(30,45,70,.4)}
+/* 반투명 패널(backdrop-filter)이 전체화면 보기(.reader, .cnview)를 가두지 않도록 */
+html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnview),.cx-page section:has(.reader,.cnview){-webkit-backdrop-filter:none;backdrop-filter:none}
