@@ -225,13 +225,13 @@ export default function BlogBrowser({ posts, decks = [], trips = [], base = "/bl
                 </>
               );
             })()}
-      {viewer && <CardViewer v={viewer} setV={setViewer} />}
+      {viewer && <CardViewer v={viewer} setV={setViewer} base={base} />}
     </div>
   );
 }
 
 // 카드뉴스 넘겨 보기 (모아 보기 → 카드뉴스 탭)
-function CardViewer({ v, setV }) {
+function CardViewer({ v, setV, base = "/blog/p" }) {
   const { x, count, i } = v;
   const go = (d) => setV((o) => ({ ...o, i: Math.min(count, Math.max(1, o.i + d)) }));
   useEffect(() => {
