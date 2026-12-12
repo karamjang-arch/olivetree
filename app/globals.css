@@ -1624,3 +1624,27 @@ html.church body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 .cx-pn.sand,.cx-page section:nth-of-type(even){background:linear-gradient(150deg,rgba(255,255,255,.70),rgba(236,243,246,.66))}
 html.church main.wrap .block{background:rgba(238,243,246,.7)}
 .ws-d{background:rgba(236,242,246,.85)}
+
+/* 메뉴바: 한 톤 진한 회청 유리 */
+.cx-top{background:linear-gradient(90deg,rgba(203,219,232,.94),rgba(212,222,236,.94) 50%,rgba(204,225,219,.94));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(40,65,90,.16);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 10px 26px -12px rgba(30,50,80,.38)}
+.cx-top::after{opacity:.8}
+
+/* 쪽 머리(교회소개 등): 섹션 색의 진한 그라데이션 + 궤도를 도는 점 */
+.cx-ph,[data-sec] .cx-ph{background:linear-gradient(125deg,color-mix(in srgb,var(--sc,#4c6878) 62%,#0d1a26) 0%,var(--sc,#4c6878) 58%,color-mix(in srgb,var(--sc,#4c6878) 72%,#fff) 100%);border:0;border-left:0;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 22px 46px -22px color-mix(in srgb,var(--sc,#4c6878) 70%,#000)}
+.cx-ph h1{color:#fff}
+.cx-ph p{color:rgba(255,255,255,.86);position:relative;z-index:1}
+.cx-ph small,[data-sec] .cx-ph small{color:rgba(255,255,255,.72);position:relative;z-index:1}
+.cx-ph::before,.cx-ph::after{content:"";position:absolute;border-radius:50%;border:0;box-shadow:none;pointer-events:none;
+  background:
+    radial-gradient(circle 4.5px at 50% 6px,#fff 0 3px,rgba(255,255,255,.35) 3.5px,transparent 4.5px),
+    radial-gradient(circle closest-side at 50% 50%,transparent calc(100% - 7px),rgba(255,255,255,.30) calc(100% - 6.5px),rgba(255,255,255,.30) calc(100% - 5.5px),transparent calc(100% - 5px));
+  animation:phorbit 26s linear infinite}
+.cx-ph::after{width:300px;height:300px;right:-70px;top:-90px}
+.cx-ph::before{width:170px;height:170px;right:-5px;top:-25px;animation-duration:15s;animation-direction:reverse;
+  background:
+    radial-gradient(circle 4px at 50% 6px,#ffe9b8 0 2.5px,rgba(255,233,184,.35) 3px,transparent 4px),
+    radial-gradient(circle closest-side at 50% 50%,transparent calc(100% - 7px),rgba(255,255,255,.22) calc(100% - 6.5px),rgba(255,255,255,.22) calc(100% - 5.5px),transparent calc(100% - 5px)),
+    radial-gradient(circle closest-side at 50% 50%,rgba(255,255,255,.10),transparent 70%)}
+@keyframes phorbit{to{transform:rotate(360deg)}}
+@media (max-width:820px){.cx-ph::after{width:220px;height:220px;right:-80px;top:-80px}.cx-ph::before{width:120px;height:120px;right:-30px;top:-30px}}
+@media (prefers-reduced-motion:reduce){.cx-ph::before,.cx-ph::after{animation:none}}
