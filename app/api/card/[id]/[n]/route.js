@@ -8,6 +8,8 @@ import { Card } from "../../../../../components/CardArt";
 // /api/card/<글 id>/<장 번호>  → 1080×1350 PNG  (?dl 붙이면 내려받기)
 // /api/card/<글 id>/zip        → 전체 장 ZIP
 async function render(c, total, base, cat) {
+  const host = new URL(base).hostname;
+  const brandName = /vercel\.app$|^localhost|^127\./.test(host) ? "Olive Tree" : "퍼듀한인장로교회";
   let img = null;
   if (c.img) {
     try {
@@ -15,8 +17,8 @@ async function render(c, total, base, cat) {
       if (r.ok) img = `data:${r.headers.get("content-type") || "image/jpeg"};base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}`;
     } catch {}
   }
-  const text = Object.values(c).filter((v) => typeof v === "string").join("");
-  return new ImageResponse(<Card c={c} total={total} img={img} cat={cat} />, { width: CARD_W, height: CARD_H, fonts: await cardFonts(text) });
+  const text = Object.values(c).filter((v) => typeof v === "string").join("") + brandName;
+  return new ImageResponse(<Card c={c} total={total} img={img} cat={cat} brandName={brandName} />, { width: CARD_W, height: CARD_H, fonts: await cardFonts(text) });
 }
 
 export async function GET(req, { params }) {

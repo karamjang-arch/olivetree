@@ -50,7 +50,7 @@ function Footer({ c, total }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", fontFamily: SANS, fontSize: 26, color: K.body }}>{c.ref || ""}</div>
         <div style={{ display: "flex", alignItems: "center", fontFamily: SANS }}>
-          <span style={{ fontSize: 27, color: K.body }}>Olive Tree</span>
+          <span style={{ fontSize: 27, color: K.body }}>{c.brand || "Olive Tree"}</span>
           <span style={{ width: 2, height: 26, background: K.gold, margin: "0 16px" }} />
           <span style={{ fontSize: 28, fontWeight: 700, color: K.ink }}>{c.n} / {total}</span>
         </div>
@@ -73,7 +73,7 @@ function Cover({ c, img }) {
       </div>
       <div style={{ position: "absolute", left: 0, bottom: 56, width: 1080 - X, display: "flex", justifyContent: "flex-end", alignItems: "center", height: 66 }}>
         <Leaf size={40} />
-        <span style={{ marginLeft: 12, fontFamily: SERIF, fontWeight: 700, fontSize: 34, color: K.deep }}>Olive Tree</span>
+        <span style={{ marginLeft: 12, fontFamily: SERIF, fontWeight: 700, fontSize: 34, color: K.deep }}>{c.brand || "Olive Tree"}</span>
       </div>
     </>
   );
@@ -153,7 +153,7 @@ function ArchFooter({ c, total, dark, A }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", fontFamily: SANS, fontSize: 26, color: fg }}>{c.ref || ""}</div>
         <div style={{ display: "flex", alignItems: "center", fontFamily: SANS }}>
-          <span style={{ fontSize: 27, color: fg }}>Olive Tree</span>
+          <span style={{ fontSize: 27, color: fg }}>{c.brand || "Olive Tree"}</span>
           <span style={{ width: 2, height: 26, background: A.terra, margin: "0 16px" }} />
           <span style={{ fontSize: 28, fontWeight: 700, color: dark ? A.cream : A.ink }}>{c.n} / {total}</span>
         </div>
@@ -176,7 +176,7 @@ function ArchCover({ c, img, A }) {
         {c.sub && <div style={{ display: "flex", width: 410 }}><Lines text={c.sub} style={{ fontFamily: SANS, fontWeight: 500, fontSize: 30, lineHeight: 1.6, color: A.ink, letterSpacing: 1 }} /></div>}
         {c.meta && <div style={{ display: "flex", marginTop: 18, fontFamily: SANS, fontSize: 26, color: A.body, letterSpacing: 1 }}>{c.meta}</div>}
       </div>
-      <div style={{ position: "absolute", left: 0, top: 60, width: 1010, display: "flex", justifyContent: "flex-end", fontFamily: SERIF, fontWeight: 700, fontSize: 32, color: A.ink }}>Olive Tree</div>
+      <div style={{ position: "absolute", left: 0, top: 60, width: 1010, display: "flex", justifyContent: "flex-end", fontFamily: SERIF, fontWeight: 700, fontSize: 32, color: A.ink }}>{c.brand || "Olive Tree"}</div>
     </>
   );
 }
@@ -198,7 +198,7 @@ function TravelCover({ c, img, A }) {
         {c.sub && <Lines text={c.sub} style={{ fontFamily: SANS, fontWeight: 500, fontSize: 30, lineHeight: 1.6, color: A.ink, letterSpacing: 1 }} />}
       </div>
       <div style={{ position: "absolute", left: 800, top: 1080, display: "flex" }}><LineLeaf size={210} /></div>
-      <div style={{ position: "absolute", left: 80, bottom: 64, display: "flex", fontFamily: SERIF, fontWeight: 700, fontSize: 32, color: A.ink }}>Olive Tree</div>
+      <div style={{ position: "absolute", left: 80, bottom: 64, display: "flex", fontFamily: SERIF, fontWeight: 700, fontSize: 32, color: A.ink }}>{c.brand || "Olive Tree"}</div>
     </>
   );
 }
@@ -251,7 +251,8 @@ export const ARCH_ACCENT = {
   journal: ["#C79A4E", "#E3C48C"],    // 저널: 황토
 };
 
-export function Card({ c, total, img, cat }) {
+export function Card({ c: c0, total, img, cat, brandName }) {
+  const c = { ...c0, brand: brandName || "Olive Tree" };
   if (c.style === "arch") {
     const [terra, soft] = ARCH_ACCENT[cat] || ARCH_ACCENT.recitation;
     const A = { ...ARCH, terra, soft };
