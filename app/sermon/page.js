@@ -37,10 +37,12 @@ export default async function SermonPage() {
   return (
     <>
       <Header />
-      <main className="wrap">
-        <div className="narrow-top">
-          <div className="label">Sermons</div>
+      <main className="wrap sv" data-sec="word">
+        <div className="narrow-top sv-ph">
+          <small className="church-only">SERMONS</small>
+          <div className="label blog-only">Sermons</div>
           <h1 className="serif page-title">설교</h1>
+          <p className="church-only">새벽설교와 주일설교를 날짜와 본문으로 찾아 들으실 수 있습니다.</p>
         </div>
 
         <div className="cards two">
