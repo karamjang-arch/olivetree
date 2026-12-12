@@ -27,7 +27,7 @@ export default function Calling() {
       <header className="cl-head">
         <small>WELCOME · 퍼듀교회에 오신 것을 환영합니다</small>
         <h1>부르심에서 보내심까지</h1>
-        <p>하나님은 먼저 우리를 부르셨고, 그 부르심 안에서 한 가족으로 자라 가게 하십니다. 퍼듀교회는 그 길을 네 걸음으로 함께 걷습니다. 어느 자리에서 시작하시든, 이곳은 이미 여러분의 자리입니다.</p>
+        <p>하나님은 먼저 우리를 부르셨고, 그 부르심 안에서 한 가족으로 자라 가게 하십니다.</p>
       </header>
 
       <div className="cl-end top"><b>Calling</b><span>나를 위한 하나님의 부르심</span></div>
@@ -49,7 +49,7 @@ export default function Calling() {
       <div className="cl-end"><b>Mission</b><span>열방을 위한 하나님의 보내심</span></div>
 
       <section className="cl-cta">
-        <h2>퍼듀교회 가족이 되어 주세요</h2>
+        <h2>퍼듀교회의 가족이 되신 여러분을 환영합니다</h2>
         <p>등록카드를 보내 주시면 새가족팀이 연락을 드립니다. 웰컴테이블(새가족환영회)을 비롯해 다음 걸음을 하나씩 안내해 드리겠습니다.</p>
         <a href={FORMS.register} target="_top" className="cl-btn">등록카드 작성하기</a>
       </section>

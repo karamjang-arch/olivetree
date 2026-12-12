@@ -16,15 +16,15 @@ export default function PrayerForm() {
   );
   return (
     <form className="pf" onSubmit={send}>
-      <label>이름 <small>(비워 두셔도 됩니다)</small><input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} maxLength={40} /></label>
+      <label>이름<input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} maxLength={40} /></label>
       <label>기도제목<textarea value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} rows={6} required placeholder="나누고 싶은 기도제목을 적어 주세요." /></label>
       <fieldset><legend>누가 함께 기도할까요?</legend>
         {SCOPES.map(([k, d]) => (
           <label key={k} className={`pf-opt${f.scope === k ? " on" : ""}`}><input type="radio" name="scope" checked={f.scope === k} onChange={() => setF({ ...f, scope: k })} /><b>{k}</b><span>{d}</span></label>
         ))}
       </fieldset>
-      <label className="pf-chk"><input type="checkbox" checked={f.contact} onChange={(e) => setF({ ...f, contact: e.target.checked })} /> 목사님의 연락을 받고 싶습니다</label>
-      {f.contact && <label>연락처<input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="전화번호 또는 카톡 ID" /></label>}
+      <label className="pf-chk"><input type="checkbox" checked={f.contact} onChange={(e) => setF({ ...f, contact: e.target.checked })} /> 목사님의 연락을 받고 싶습니다 <small>(연락처도 남겨 주세요)</small></label>
+      {f.contact && <label>연락처<input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="전화번호 또는 카톡 ID" required /></label>}
       <input className="pf-hp" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} aria-hidden="true" />
       <button type="submit" disabled={st === "sending"}>{st === "sending" ? "보내는 중…" : "기도제목 보내기"}</button>
       {st && st !== "sending" && <p className="pf-err">{st}</p>}
