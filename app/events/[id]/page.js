@@ -20,7 +20,7 @@ export default async function Ev({ params }) {
         <Link href="/events" className="back">← 행사 갤러리</Link>
         <div className="label">{when(e)}{e.cats.length ? ` · ${e.cats.join(" · ")}` : ""}</div>
         <h1 className="serif page-title">{e.title}</h1>
-        {e.cover && <figure className="ev-hero"><img src={`/api/cover/${e.id}`} alt="" /></figure>}
+        {e.cover && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={`/api/cover/${e.id}`} alt="" /></figure>}
         <article className="post md"><Blocks blocks={e.blocks} /></article>
       </main>
       <Footer />
