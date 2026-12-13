@@ -25,7 +25,7 @@ export default function IntoLife({ s, base = "/intolife", past = [], embed = fal
         <section className="il-card il-bible">
           <h2>본문 <small>{s.scripture.head || s.passage}</small></h2>
           <ol className="il-verses">
-            {s.scripture.verses.map((v) => <li key={v.n}><sup>{v.n}</sup>{v.t}</li>)}
+            {s.scripture.verses.map((v, i) => v.sub ? <li key={i} className="il-sub">{v.t}</li> : <li key={i}><sup>{v.n}</sup>{v.t}</li>)}
           </ol>
         </section>
       )}
