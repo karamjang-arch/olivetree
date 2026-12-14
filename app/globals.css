@@ -1713,3 +1713,4 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 /* 다가오는 행사 포스터: 원본 크기와 상관없이 3:4 칸으로 통일 (2026-12-12) */
 .ch-posters img{aspect-ratio:3/4;height:auto;object-fit:cover;object-position:center;background:#f1eee2}
 .il-verses li.il-sub{margin:1.2em 0 .5em;font-weight:700;color:#8a6a2d}
+.post figure.nvid video{width:100%;max-height:80vh;border-radius:12px;background:#000;display:block}

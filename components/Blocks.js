@@ -82,6 +82,13 @@ function One({ b, anchors }) {
       const url = d.external?.url || d.url || "";
       const id = youtubeId(url);
       if (id) return <div className="vwrap"><iframe src={`https://www.youtube.com/embed/${id}`} allowFullScreen title="영상" /></div>;
+      // 노션에 직접 올린 동영상: 서명 주소가 1시간 뒤 만료되므로 /api/vid가 그때그때 새 주소로 넘겨 준다
+      if (b.type === "video" && d.type === "file") return (
+        <figure className="nvid">
+          <video src={`/api/vid/${b.id.replace(/-/g, "")}`} controls playsInline preload="metadata" />
+          {d.caption?.length > 0 && <figcaption><RT t={d.caption} /></figcaption>}
+        </figure>
+      );
       return b.type === "bookmark" && url ? <p><a href={url} target="_blank" rel="noreferrer">{url}</a></p> : null;
     }
     case "table": {
