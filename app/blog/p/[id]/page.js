@@ -5,6 +5,7 @@ import Header from "../../../../components/Header";
 import Comments from "../../../../components/Comments";
 import Footer from "../../../../components/Footer";
 import { getBlogPost, blogList } from "../../../../lib/content";
+import { COLUMN_HIDE_SERIES } from "../../../../lib/church";
 import { metaOf } from "../../../../lib/blog";
 import Blocks from "../../../../components/Blocks";
 import { PostCard } from "../../../../components/BlogBrowser";
@@ -40,7 +41,7 @@ export default async function PostPage({ params, church = false }) {
   const cards = cardsFromBlocks(p.blocks);
   const keys = new Set([...(p.topics || []), ...(p.tags || [])]);
   const related = all
-    .filter((x) => !church || (x.church && x.slug !== "family"))
+    .filter((x) => !church || (x.church && x.slug !== "family" && !COLUMN_HIDE_SERIES.includes(x.series)))
     .filter((x) => x.id !== p.id && (!p.series || x.series !== p.series))
     .map((x) => ({ x, s: [...(x.topics || []), ...(x.tags || [])].filter((k) => keys.has(k)).length }))
     .filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).map((r) => r.x);
