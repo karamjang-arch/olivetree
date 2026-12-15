@@ -11,10 +11,12 @@ export async function POST(req) {
   console.log("[grammar-auth] input type:", typeof rawPassword);
   console.log("[grammar-auth] input length:", rawPassword != null ? String(rawPassword).trim().length : "null");
 
-  if (!expected) return NextResponse.json({ ok: false }, { status: 500 });
+  if (!expected) return NextResponse.json({ ok: false, reason: "env_missing" }, { status: 500 });
 
   const pw = String(rawPassword ?? "").trim();
-  const exp = expected.trim();
+  // strip accidental surrounding quotes Vercel sometimes preserves
+  const exp = expected.trim().replace(/^["']|["']$/g, "");
+  console.log("[grammar-auth] exp-length:", exp.length, "pw-length:", pw.length);
   console.log("[grammar-auth] match:", pw === exp);
 
   if (pw !== exp) return NextResponse.json({ ok: false }, { status: 401 });
