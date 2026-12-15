@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import SpeakButton, { SlowToggle } from "./SpeakButton";
 
 const LEVEL_LABELS = ["All", "Key", "Verb", "Hint", "Korean"];
 
@@ -117,6 +118,7 @@ function SentenceCard({ sentence, level }) {
         <span className="gr-src">{src}</span>
         {sentence.SourceRef && <span className="gr-ref">{sentence.SourceRef}</span>}
         {sentence.Priority === 3 && <span className="gr-badge">Memorize</span>}
+        <SpeakButton text={sentence.En} audioUrl={sentence.AudioUrl} />
       </div>
       {level < 4 && (
         <div className="gr-sent-en">
@@ -142,6 +144,7 @@ export default function GrammarSentences({ sentences, initialLevel = 0 }) {
               {label}
             </button>
           ))}
+          <SlowToggle />
         </div>
       </div>
       <div className="gr-sent-list">

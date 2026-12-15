@@ -6,6 +6,7 @@ import GrammarSentences from "../../../components/GrammarSentences";
 import GrammarQuiz from "../../../components/GrammarQuiz";
 import GrammarCalendar from "../../../components/GrammarCalendar";
 import GrammarPromptCopy from "../../../components/GrammarPromptCopy";
+import GrammarExpressionCard from "../../../components/GrammarExpressionCard";
 import {
   todayKey, unitForDate, sentencesForUnitDirect, quizForUnitDirect,
   expressionsForUnitDirect, grammarNeighbors, monthDates, daysBetween,
@@ -21,25 +22,6 @@ function fmtDate(d) {
   return `${y}년 ${months[+m - 1]} ${+day}일`;
 }
 
-function ExpressionCard({ ex }) {
-  return (
-    <div className="card" style={{ padding: "18px 20px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
-        <div>
-          <div style={{ fontWeight: 700, fontSize: 17 }}>{ex.Expression}</div>
-          <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 3 }}>{ex.Ko}</div>
-        </div>
-        <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-          {ex.Domain && <span className="gr-badge">{ex.Domain}</span>}
-          {ex.Function && <span className="gr-badge gr-badge-fn">{ex.Function}</span>}
-        </div>
-      </div>
-      {ex.NuanceKo && <div style={{ marginTop: 10, fontSize: 14, color: "#3d4636" }}>{ex.NuanceKo}</div>}
-      {ex.Mistake && <div style={{ marginTop: 6, fontSize: 13, color: "var(--muted)" }}>⚠ {ex.Mistake}</div>}
-      {ex.Example && <div style={{ marginTop: 8, fontSize: 14, fontStyle: "italic", color: "var(--navy)" }}>"{ex.Example}"</div>}
-    </div>
-  );
-}
 
 function ContentSkeleton() {
   return (
@@ -123,7 +105,7 @@ async function GrammarDateContent({ unit }) {
         <div className="panel">
           <h3>Expressions · {expressions.length}</h3>
           <div className="gr-expr-list">
-            {expressions.slice(0, 3).map((ex) => <ExpressionCard key={ex.Key} ex={ex} />)}
+            {expressions.slice(0, 3).map((ex) => <GrammarExpressionCard key={ex.Key} ex={ex} />)}
           </div>
         </div>
       )}

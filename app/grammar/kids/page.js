@@ -1,6 +1,10 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Footer from "../../../components/Footer";
-import { grUnits, grExpressions, todayKey, GRAMMAR_START, daysBetween } from "../../../lib/grammar";
+import GrammarPromptCopy from "../../../components/GrammarPromptCopy";
+import GrammarExpressionCard from "../../../components/GrammarExpressionCard";
+import { SlowToggle } from "../../../components/SpeakButton";
+import { grUnits, grExpressions, sentencesForUnitDirect, todayKey, GRAMMAR_START, daysBetween } from "../../../lib/grammar";
 
 const KIDS_FN_LABELS = {
   "Greeting": "인사·친구 사귀기",
@@ -28,6 +32,11 @@ function hasPastoralTerm(ex) {
 
 export const revalidate = 3600;
 export const metadata = { title: "아이들 · Grammar in Use" };
+
+async function KidsGeminiButton({ unit }) {
+  const sentences = await sentencesForUnitDirect(unit._pid);
+  return <GrammarPromptCopy unit={unit} sentences={sentences} kids />;
+}
 
 export default async function GrammarKidsPage() {
   const [all, allExprs] = await Promise.all([grUnits(), grExpressions()]);
@@ -77,17 +86,24 @@ export default async function GrammarKidsPage() {
           <div className="pn" style={{ marginBottom: 24 }}><Link href="/grammar">← 홈</Link></div>
 
           {todayUnit && (
-            <Link href={`/grammar/units/${todayUnit.Key}`} className="panel gr-today-card" style={{ textDecoration: "none", display: "block", marginBottom: 20 }}>
-              <div className="label">Today · {today}</div>
-              <h2 className="serif" style={{ margin: "8px 0 6px" }}>{todayUnit.Title}</h2>
-              <div className="gr-category">{todayUnit.Category}</div>
-              {todayUnit.PointKo && (
-                <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: 1.7, color: "var(--ink)" }}>
-                  {todayUnit.PointKo.slice(0, 80)}{todayUnit.PointKo.length > 80 ? "…" : ""}
-                </p>
-              )}
-              <div style={{ marginTop: 16, color: "var(--navy)", fontWeight: 600, fontSize: 15 }}>오늘 공부하기 →</div>
-            </Link>
+            <>
+              <Link href={`/grammar/units/${todayUnit.Key}`} className="panel gr-today-card" style={{ textDecoration: "none", display: "block", marginBottom: 16 }}>
+                <div className="label">Today · {today}</div>
+                <h2 className="serif" style={{ margin: "8px 0 6px" }}>{todayUnit.Title}</h2>
+                <div className="gr-category">{todayUnit.Category}</div>
+                {todayUnit.PointKo && (
+                  <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: 1.7, color: "var(--ink)" }}>
+                    {todayUnit.PointKo.slice(0, 80)}{todayUnit.PointKo.length > 80 ? "…" : ""}
+                  </p>
+                )}
+                <div style={{ marginTop: 16, color: "var(--navy)", fontWeight: 600, fontSize: 15 }}>오늘 공부하기 →</div>
+              </Link>
+              <div className="panel">
+                <Suspense fallback={null}>
+                  <KidsGeminiButton unit={todayUnit} />
+                </Suspense>
+              </div>
+            </>
           )}
 
           <section className="block">
@@ -105,8 +121,13 @@ export default async function GrammarKidsPage() {
 
           {kidsExprs.length > 0 && (
             <section className="block">
-              <div className="label">표현 · {kidsExprs.length}</div>
-              <h2>말하기 표현</h2>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
+                <div>
+                  <div className="label">표현 · {kidsExprs.length}</div>
+                  <h2 style={{ margin: "4px 0 0" }}>말하기 표현</h2>
+                </div>
+                <SlowToggle />
+              </div>
               {Object.entries(
                 kidsExprs.reduce((acc, ex) => {
                   const label = KIDS_FN_LABELS[ex.Function] || ex.Function || "기타";
@@ -115,17 +136,10 @@ export default async function GrammarKidsPage() {
                   return acc;
                 }, {})
               ).map(([label, items]) => (
-                <div key={label} style={{ marginBottom: 24 }}>
+                <div key={label} style={{ marginBottom: 24, marginTop: 20 }}>
                   <div className="label" style={{ marginBottom: 10 }}>{label}</div>
                   <div className="gr-expr-list">
-                    {items.map((ex) => (
-                      <div key={ex.Key} className="card" style={{ padding: "16px 18px" }}>
-                        <div style={{ fontWeight: 700, fontSize: 16 }}>{ex.Expression}</div>
-                        {ex.Ko && <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 3 }}>{ex.Ko}</div>}
-                        {ex.NuanceKo && <div style={{ marginTop: 8, fontSize: 14, color: "#3d4636" }}>{ex.NuanceKo}</div>}
-                        {ex.Example && <div style={{ marginTop: 8, fontSize: 14, fontStyle: "italic", color: "var(--navy)" }}>"{ex.Example}"</div>}
-                      </div>
-                    ))}
+                    {items.map((ex) => <GrammarExpressionCard key={ex.Key} ex={ex} />)}
                   </div>
                 </div>
               ))}

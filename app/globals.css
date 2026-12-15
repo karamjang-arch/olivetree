@@ -1773,3 +1773,8 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 /* ── 뼈대 로딩 ── */
 .gr-skeleton{background:#e5e1d8;border-radius:6px;animation:gr-pulse 1.4s ease-in-out infinite}
 @keyframes gr-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+/* ── TTS 버튼 ── */
+.gr-speak-btn{background:none;border:none;cursor:pointer;font-size:14px;padding:2px 4px;border-radius:4px;color:var(--muted);line-height:1;flex-shrink:0;margin-left:auto}
+.gr-speak-btn:hover{opacity:.7}
+.gr-speak-btn.playing{color:var(--navy)}
+.gr-slow-btn{font-size:12px;width:auto;padding:0 10px}

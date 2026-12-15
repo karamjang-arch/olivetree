@@ -5,6 +5,7 @@ import GrammarSentences from "../../../../components/GrammarSentences";
 import GrammarQuiz from "../../../../components/GrammarQuiz";
 import GrammarPromptCopy from "../../../../components/GrammarPromptCopy";
 import { unitByKey, sentencesForUnitDirect, quizForUnitDirect, expressionsForUnitDirect } from "../../../../lib/grammar";
+import GrammarExpressionCard from "../../../../components/GrammarExpressionCard";
 
 export const revalidate = 3600;
 
@@ -111,13 +112,7 @@ export default async function GrammarUnitDetailPage({ params }) {
             <div className="panel">
               <h3>Expressions</h3>
               <div className="gr-expr-list">
-                {expressions.map((ex) => (
-                  <div key={ex.Key} className="card" style={{ padding: "14px 16px" }}>
-                    <strong>{ex.Expression}</strong>{" "}
-                    <span style={{ color: "var(--muted)", fontSize: 14 }}>{ex.Ko}</span>
-                    {ex.NuanceKo && <div style={{ fontSize: 13, color: "#3d4636", marginTop: 6 }}>{ex.NuanceKo}</div>}
-                  </div>
-                ))}
+                {expressions.map((ex) => <GrammarExpressionCard key={ex.Key} ex={ex} />)}
               </div>
             </div>
           )}
