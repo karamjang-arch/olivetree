@@ -22,6 +22,7 @@ const KIDS_FN_LABELS = {
   "Thanks": "고마워",
   "Filler": "말 이을 때",
   "Faith": "신앙",
+  "Meal": "식사 자리",
 };
 
 const PASTORAL_TERMS = ["심방", "새가족", "설교"];
@@ -49,7 +50,8 @@ export default async function GrammarKidsPage() {
 
   const kidsExprs = allExprs
     .filter((ex) => ex.Track.includes("Kids"))
-    .filter((ex) => !hasPastoralTerm(ex));
+    .filter((ex) => !hasPastoralTerm(ex))
+    .filter((ex) => ex.Function in KIDS_FN_LABELS);
 
   const today = todayKey();
 
