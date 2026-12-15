@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /grammar
+Disallow: /grammar/
+
+User-agent: Googlebot
+Disallow: /grammar
+Disallow: /grammar/
