@@ -1714,3 +1714,51 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 .ch-posters img{aspect-ratio:3/4;height:auto;object-fit:cover;object-position:center;background:#f1eee2}
 .il-verses li.il-sub{margin:1.2em 0 .5em;font-weight:700;color:#8a6a2d}
 .post figure.nvid video{width:100%;max-height:80vh;border-radius:12px;background:#000;display:block}
+
+/* ── 그래마 연습실 /grammar ───────────────────────────────── */
+.gr-slider-wrap{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.gr-slider-labels{display:flex;gap:4px}
+.gr-slider-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;font-weight:600;color:var(--muted)}
+.gr-slider-btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.gr-slider-label{font-size:13px;color:var(--muted)}
+.gr-sent-list{display:flex;flex-direction:column;gap:14px}
+.gr-sent{padding:14px 0;border-top:1px solid var(--line)}.gr-sent:first-child{border-top:0;padding-top:0}
+.gr-sent-meta{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.gr-src{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.gr-ref{font-size:12px;color:var(--muted)}
+.gr-badge{font-size:11px;background:var(--navy);color:#fff;border-radius:999px;padding:2px 8px;font-weight:600}
+.gr-badge-fn{background:#557565}
+.gr-sent-en{font-size:17px;line-height:1.8;margin-bottom:5px}
+.gr-sent-ko{font-size:14.5px;color:var(--muted);line-height:1.6}
+.gr-spoken-note{font-size:13px;color:var(--navy);margin-top:5px}
+.gr-masked{background:var(--navy);color:var(--navy);border-radius:4px;cursor:pointer;user-select:none;padding:0 2px;transition:background .15s,color .15s}
+.gr-masked:hover,.gr-masked:active{background:#2c5877;color:#fff}
+.gr-revealed{background:#e5edf6;color:var(--navy);border-radius:4px;padding:0 2px;cursor:pointer}
+.gr-mask-rest{opacity:0}
+.gr-blank-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.gr-blank-input{padding:8px 12px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:15px;min-width:0;flex:1}
+.gr-home{display:flex;flex-direction:column;gap:16px}
+.gr-streak{text-align:center}
+.gr-streak-num{font-size:36px;font-weight:800;color:var(--navy)}
+.gr-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.gr-week-day{display:flex;flex-direction:column;gap:4px;padding:8px 4px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:inherit;text-align:center;font-size:12px;transition:background .15s}
+.gr-week-day:hover{background:#f1efe4}
+.gr-week-day.today{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gr-week-date{font-weight:700}
+.gr-week-unit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--muted)}
+.gr-week-day.today .gr-week-unit{color:rgba(255,255,255,.75)}
+.gr-unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:8px}
+.gr-unit-card{padding:16px!important;display:flex;flex-direction:column;gap:4px}
+.gr-unit-no{font-size:28px;font-weight:800;color:var(--accent)}
+.gr-unit-title{font-size:14px;font-weight:600;line-height:1.4}
+.gr-unit-freq{font-size:11px;color:var(--muted);letter-spacing:.06em}
+.gr-expr-grid{display:grid;gap:14px}
+.gr-expr-list{display:flex;flex-direction:column;gap:10px}
+.gr-nav-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.gr-category{font-size:13px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+@media(max-width:640px){
+  .gr-unit-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .gr-week{gap:2px}
+  .gr-week-day{padding:6px 2px}
+  .gr-week-unit{display:none}
+}
