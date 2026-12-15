@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import Footer from "../../../../components/Footer";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import GrammarPromptCopy from "../../../../components/GrammarPromptCopy";
 import { unitByKey, sentencesForUnitDirect, quizForUnitDirect, expressionsForUnitDirect } from "../../../../lib/grammar";
 import GrammarExpressionCard from "../../../../components/GrammarExpressionCard";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 function attachKoHints(quiz, nkjvSentences) {
   return quiz.map((q) => {
@@ -24,6 +25,9 @@ function attachKoHints(quiz, nkjvSentences) {
 }
 
 export default async function GrammarUnitDetailPage({ params }) {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const { key } = await params;
   const unit = await unitByKey(key);
   if (!unit) notFound();

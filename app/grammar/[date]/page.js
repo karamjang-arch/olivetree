@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ import {
   GRAMMAR_START, grUnits,
 } from "../../../lib/grammar";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 function fmtDate(d) {
   if (!d) return "";
@@ -143,6 +144,9 @@ async function GrammarDateCalendar({ date, today }) {
 }
 
 export default async function GrammarDatePage({ params }) {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const { date } = await params;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) notFound();
 

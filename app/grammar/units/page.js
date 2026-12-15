@@ -1,11 +1,15 @@
+import { cookies } from "next/headers";
 import Footer from "../../../components/Footer";
 import Link from "next/link";
 import { grUnits } from "../../../lib/grammar";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "문법 지도 · Grammar in Use" };
 
 export default async function GrammarUnitsPage() {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const units = await grUnits();
   const pastorUnits = units
     .filter((u) => u.Track.includes("Pastor"))

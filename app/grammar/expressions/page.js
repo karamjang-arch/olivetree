@@ -1,13 +1,17 @@
+import { cookies } from "next/headers";
 import Footer from "../../../components/Footer";
 import Link from "next/link";
 import { grExpressions } from "../../../lib/grammar";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "표현 은행 · Grammar in Use" };
 
 const DOMAIN_LABEL = { Sermon: "설교", Conversation: "회화", Prayer: "기도" };
 
 export default async function GrammarExpressionsPage({ searchParams }) {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const sp = await searchParams;
   const domain = sp?.domain || "all";
   const fn = sp?.fn || "all";

@@ -1,12 +1,16 @@
+import { cookies } from "next/headers";
 import Footer from "../../../components/Footer";
 import Link from "next/link";
 import GrammarSentences from "../../../components/GrammarSentences";
 import { grSentences, grUnits } from "../../../lib/grammar";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "내 설교 문장 · Grammar in Use" };
 
 export default async function GrammarMinePage() {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const [sentences, units] = await Promise.all([grSentences(), grUnits()]);
   const mine = sentences.filter((s) => s.Source === "MySermon");
   const unitMap = Object.fromEntries(units.map((u) => [u.Key, u]));

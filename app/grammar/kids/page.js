@@ -30,7 +30,7 @@ function hasPastoralTerm(ex) {
   return PASTORAL_TERMS.some((t) => text.includes(t));
 }
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "아이들 · Grammar in Use" };
 
 async function KidsGeminiButton({ unit }) {
@@ -39,6 +39,9 @@ async function KidsGeminiButton({ unit }) {
 }
 
 export default async function GrammarKidsPage() {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const [all, allExprs] = await Promise.all([grUnits(), grExpressions()]);
   const kidsUnits = all
     .filter((u) => u.Track.includes("Kids"))

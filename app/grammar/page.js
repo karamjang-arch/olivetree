@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import Footer from "../../components/Footer";
 import Link from "next/link";
 import GrammarHome from "../../components/GrammarHome";
@@ -7,6 +8,9 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Grammar in Use · 홈" };
 
 export default async function GrammarIndexPage() {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const today = todayKey();
   const todayUnit = await unitForDate(today);
 

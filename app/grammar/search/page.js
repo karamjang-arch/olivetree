@@ -1,11 +1,15 @@
+import { cookies } from "next/headers";
 import Footer from "../../../components/Footer";
 import Link from "next/link";
 import { grUnits, grSentences, grExpressions } from "../../../lib/grammar";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 export const metadata = { title: "검색 · Grammar in Use" };
 
 export default async function GrammarSearchPage({ searchParams }) {
+  const store = await cookies();
+  if (store.get("grammar_ok")?.value !== "1") return null;
+
   const sp = await searchParams;
   const q = (sp?.q || "").trim().toLowerCase();
 
