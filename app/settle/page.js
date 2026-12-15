@@ -8,7 +8,7 @@ export const metadata = { title: "정착 · Olive Tree" };
 export const revalidate = 300;
 
 export default async function Settle() {
-  const items = (await settleAll()).map(({ id, category, sub, title, summary, verified, church, cover }) => ({ id, category, sub, title, summary, verified, church, cover }));
+  const items = (await settleAll({ strict: true })).map(({ id, category, sub, title, summary, verified, church, cover }) => ({ id, category, sub, title, summary, verified, church, cover }));
   return (
     <>
       <Header />

@@ -7,7 +7,7 @@ import { settleGet, settleCat } from "../lib/settle";
 
 
 export default async function SettleDetail({ id, base = "/settle", embed = false }) {
-  const x = await settleGet(id);
+  const x = await settleGet(id, { strict: true });
   if (!x) notFound();
   const c = settleCat(x.category);
   return (
