@@ -3,13 +3,13 @@ import { useState } from "react";
 
 export default function GrammarPasswordGate() {
   const [pw, setPw] = useState("");
-  const [errMsg, setErrMsg] = useState("");
+  const [err, setErr] = useState(false);
   const [loading, setLoading] = useState(false);
 
   async function submit(e) {
     e.preventDefault();
     setLoading(true);
-    setErrMsg("");
+    setErr(false);
     try {
       const r = await fetch("/api/grammar-auth", {
         method: "POST",
@@ -19,11 +19,11 @@ export default function GrammarPasswordGate() {
       if (r.ok) {
         window.location.reload();
       } else {
-        setErrMsg(r.status === 500 ? `서버 오류 (${r.status}) — 환경변수 미설정` : `비밀번호가 맞지 않습니다 (${r.status})`);
+        setErr(true);
         setLoading(false);
       }
-    } catch (e2) {
-      setErrMsg(`네트워크 오류 — ${e2?.message || "unknown"}`);
+    } catch {
+      setErr(true);
       setLoading(false);
     }
   }
@@ -38,7 +38,7 @@ export default function GrammarPasswordGate() {
           placeholder="비밀번호" autoFocus
           style={{ padding: "12px 16px", borderRadius: 12, border: "1px solid var(--line)", font: "inherit", fontSize: 16 }}
         />
-        {errMsg && <p style={{ color: "#c0392b", fontSize: 14, margin: 0 }}>{errMsg}</p>}
+        {err && <p style={{ color: "#c0392b", fontSize: 14, margin: 0 }}>비밀번호가 맞지 않습니다.</p>}
         <button type="submit" disabled={loading || !pw} className="btn primary" style={{ cursor: loading ? "wait" : "pointer" }}>
           {loading ? "확인 중…" : "입장"}
         </button>

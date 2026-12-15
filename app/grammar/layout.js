@@ -8,9 +8,7 @@ export const metadata = {
 
 export default async function GrammarLayout({ children }) {
   const store = await cookies();
-  const cookieVal = store.get("grammar_ok")?.value;
-  console.log("[grammar-layout] grammar_ok cookie:", cookieVal ?? "not set");
-  const ok = cookieVal === "1";
+  const ok = store.get("grammar_ok")?.value === "1";
   if (!ok) return <GrammarPasswordGate />;
   return <>{children}</>;
 }
