@@ -1,4 +1,3 @@
-import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Link from "next/link";
 import GrammarHome from "../../components/GrammarHome";
@@ -20,7 +19,6 @@ export default async function GrammarIndexPage() {
 
   return (
     <>
-      <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
           <h1 className="serif page-title">Grammar in Use</h1>

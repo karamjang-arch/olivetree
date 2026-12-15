@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-const LEVEL_LABELS = ["전체 보기", "문법 목표 가림", "동사구 가림", "첫 글자만", "한국어만"];
+const LEVEL_LABELS = ["All", "Key", "Verb", "Hint", "Korean"];
 
 const FUNCTION_WORDS = new Set([
   "a","an","the","is","are","am","was","were","be","been","being",
@@ -17,7 +17,26 @@ const FUNCTION_WORDS = new Set([
 ]);
 
 function tokenize(str) {
-  return str.match(/[\w']+|[^\w\s]/g) || [];
+  return str.match(/[\w''’‘]+|[^\w\s]/g) || [];
+}
+
+// returns set of token indices that are part of any target phrase
+function buildTargetMask(tokens, targetsStr) {
+  const norm = (s) => s.toLowerCase().replace(/['’‘]/g, "'");
+  const phrases = (targetsStr || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const masked = new Set();
+  for (const phrase of phrases) {
+    const pToks = tokenize(phrase).map(norm);
+    if (!pToks.length) continue;
+    for (let i = 0; i <= tokens.length - pToks.length; i++) {
+      let ok = true;
+      for (let j = 0; j < pToks.length; j++) {
+        if (norm(tokens[i + j]) !== pToks[j]) { ok = false; break; }
+      }
+      if (ok) for (let j = 0; j < pToks.length; j++) masked.add(i + j);
+    }
+  }
+  return masked;
 }
 
 function detectVerbPhraseIndices(tokens) {
@@ -41,10 +60,17 @@ function detectVerbPhraseIndices(tokens) {
   return mask;
 }
 
+// no trailing space if next token is closing punctuation
+function trailSpace(tokens, i) {
+  const next = tokens[i + 1];
+  if (!next) return "";
+  return /^[.,!?;:)'"'"\]}>]/.test(next) ? "" : " ";
+}
+
 function MaskedText({ en, targets, level }) {
   const [revealed, setRevealed] = useState(new Set());
   const tokens = tokenize(en);
-  const targetSet = new Set((targets || "").split(",").map((t) => t.trim().toLowerCase()).filter(Boolean));
+  const targetMask = (level === 1 || level === 2) ? buildTargetMask(tokens, targets) : new Set();
   const verbIndices = level >= 2 ? detectVerbPhraseIndices(tokens) : new Set();
 
   const toggle = (i) => setRevealed((prev) => {
@@ -58,22 +84,24 @@ function MaskedText({ en, targets, level }) {
       {tokens.map((tok, i) => {
         const w = tok.toLowerCase().replace(/[^a-z']/g, "");
         let masked = false;
-        if (level === 1) masked = targetSet.has(w) || targetSet.has(tok.toLowerCase());
-        else if (level === 2) masked = targetSet.has(w) || verbIndices.has(i);
+        if (level === 1) masked = targetMask.has(i);
+        else if (level === 2) masked = targetMask.has(i) || verbIndices.has(i);
         else if (level === 3) masked = !FUNCTION_WORDS.has(w) && /[a-z]/.test(w);
 
-        if (!masked) return <span key={i}>{tok} </span>;
-        if (revealed.has(i)) return <span key={i} className="gr-revealed" onClick={() => toggle(i)}>{tok} </span>;
+        const sp = trailSpace(tokens, i);
+
+        if (!masked) return <span key={i}>{tok}{sp}</span>;
+        if (revealed.has(i)) return <span key={i} className="gr-revealed" onClick={() => toggle(i)}>{tok}{sp}</span>;
         if (level === 3) {
           return (
-            <span key={i} className="gr-masked" onClick={() => toggle(i)} title="누르면 보임">
-              {tok[0]}<span className="gr-mask-rest">{"_".repeat(Math.max(tok.length - 1, 2))}</span>{" "}
+            <span key={i} className="gr-masked" onClick={() => toggle(i)} title="tap to reveal">
+              {tok[0]}<span className="gr-mask-rest">{"_".repeat(Math.max(tok.length - 1, 2))}</span>{sp}
             </span>
           );
         }
         return (
-          <span key={i} className="gr-masked" onClick={() => toggle(i)} title="누르면 보임">
-            {"_".repeat(Math.max(tok.length, 3))}{" "}
+          <span key={i} className="gr-masked" onClick={() => toggle(i)} title="tap to reveal">
+            {"_".repeat(Math.max(tok.length, 3))}{sp}
           </span>
         );
       })}
@@ -82,13 +110,13 @@ function MaskedText({ en, targets, level }) {
 }
 
 function SentenceCard({ sentence, level }) {
-  const src = { Murphy: "EGU", MySermon: "설교", NKJV: "NKJV", Keller: "Keller" }[sentence.Source] || sentence.Source || "";
+  const src = { Murphy: "EGU", MySermon: "Pastor Jang", NKJV: "NKJV", Keller: "Keller" }[sentence.Source] || sentence.Source || "";
   return (
     <div className="gr-sent">
       <div className="gr-sent-meta">
         <span className="gr-src">{src}</span>
         {sentence.SourceRef && <span className="gr-ref">{sentence.SourceRef}</span>}
-        {sentence.Priority === 3 && <span className="gr-badge">암송</span>}
+        {sentence.Priority === 3 && <span className="gr-badge">Memorize</span>}
       </div>
       {level < 4 && (
         <div className="gr-sent-en">
@@ -109,13 +137,12 @@ export default function GrammarSentences({ sentences, initialLevel = 0 }) {
     <div className="gr-sentences">
       <div className="gr-slider-wrap">
         <div className="gr-slider-labels">
-          {LEVEL_LABELS.map((_, i) => (
+          {LEVEL_LABELS.map((label, i) => (
             <button key={i} className={`gr-slider-btn${level === i ? " on" : ""}`} onClick={() => setLevel(i)}>
-              {i === 0 ? "全" : i}
+              {label}
             </button>
           ))}
         </div>
-        <div className="gr-slider-label">{LEVEL_LABELS[level]}</div>
       </div>
       <div className="gr-sent-list">
         {sentences.map((s) => <SentenceCard key={s.Key} sentence={s} level={level} />)}

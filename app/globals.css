@@ -1762,3 +1762,14 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
   .gr-week-day{padding:6px 2px}
   .gr-week-unit{display:none}
 }
+
+/* ── GrammarNav 상단 바 ── */
+.gr-topbar{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.gr-topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;max-width:860px;margin:0 auto}
+.gr-topbar-brand{font-family:var(--serif,Georgia,serif);font-size:16px;font-weight:700;color:var(--navy);text-decoration:none}
+.gr-topbar-nav{display:flex;gap:16px}
+.gr-topbar-nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.gr-topbar-nav a:hover{color:var(--ink)}
+/* ── 뼈대 로딩 ── */
+.gr-skeleton{background:#e5e1d8;border-radius:6px;animation:gr-pulse 1.4s ease-in-out infinite}
+@keyframes gr-pulse{0%,100%{opacity:1}50%{opacity:.45}}

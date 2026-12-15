@@ -1,4 +1,3 @@
-import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import Link from "next/link";
 import { grExpressions } from "../../../lib/grammar";
@@ -18,7 +17,6 @@ export default async function GrammarExpressionsPage({ searchParams }) {
   if (all.length === 0) {
     return (
       <>
-        <Header />
         <main className="wrap narrow sv" data-sec="grow">
           <div className="sv-ph">
             <div className="label">Grammar in Use</div>
@@ -45,7 +43,6 @@ export default async function GrammarExpressionsPage({ searchParams }) {
 
   return (
     <>
-      <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
           <div className="label">Grammar in Use</div>

@@ -1,13 +1,12 @@
 import { notFound } from "next/navigation";
-import Header from "../../../../components/Header";
 import Footer from "../../../../components/Footer";
 import Link from "next/link";
 import GrammarSentences from "../../../../components/GrammarSentences";
 import GrammarQuiz from "../../../../components/GrammarQuiz";
 import GrammarPromptCopy from "../../../../components/GrammarPromptCopy";
-import { unitByKey, sentencesForUnit, quizForUnit, expressionsForUnit } from "../../../../lib/grammar";
+import { unitByKey, sentencesForUnitDirect, quizForUnitDirect, expressionsForUnitDirect } from "../../../../lib/grammar";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function GrammarUnitDetailPage({ params }) {
   const { key } = await params;
@@ -15,19 +14,23 @@ export default async function GrammarUnitDetailPage({ params }) {
   if (!unit) notFound();
 
   const [sentences, quiz, expressions] = await Promise.all([
-    sentencesForUnit(key),
-    quizForUnit(key),
-    expressionsForUnit(key),
+    sentencesForUnitDirect(unit._pid),
+    quizForUnitDirect(unit._pid),
+    expressionsForUnitDirect(unit._pid),
   ]);
 
-  const murphySentences = sentences.filter((s) => s.Source === "Murphy");
-  const sermonSentences = sentences.filter((s) => s.Source === "MySermon");
-  const nkjvSentences = sentences.filter((s) => s.Source === "NKJV");
-  const kellerSentences = sentences.filter((s) => s.Source === "Keller");
+  const SRC_ORDER = { Murphy: 0, MySermon: 1, NKJV: 2, Keller: 3 };
+  const sorted = [...sentences].sort(
+    (a, b) => (SRC_ORDER[a.Source] ?? 9) - (SRC_ORDER[b.Source] ?? 9) || b.Priority - a.Priority
+  );
+
+  const murphySentences = sorted.filter((s) => s.Source === "Murphy");
+  const sermonSentences = sorted.filter((s) => s.Source === "MySermon");
+  const nkjvSentences = sorted.filter((s) => s.Source === "NKJV");
+  const kellerSentences = sorted.filter((s) => s.Source === "Keller");
 
   return (
     <>
-      <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
           <div className="label">{unit.Category} · {unit.Book} Unit {unit.UnitNo}</div>
@@ -39,24 +42,42 @@ export default async function GrammarUnitDetailPage({ params }) {
           </div>
 
           <div className="panel t-read">
-            <h3>포인트</h3>
+            <h3>Point</h3>
             <p style={{ lineHeight: 1.75, marginTop: 0 }}>{unit.PointKo}</p>
             {unit.PitfallKo && (
               <>
-                <h3 style={{ marginTop: 18 }}>흔한 실수</h3>
+                <h3 style={{ marginTop: 18 }}>Watch out</h3>
                 <div style={{ fontSize: 15, lineHeight: 1.75, whiteSpace: "pre-line" }}>{unit.PitfallKo}</div>
               </>
             )}
           </div>
 
+          {unit.PronKo && (
+            <div className="panel t-read">
+              <h3>발음</h3>
+              <p style={{ lineHeight: 1.75, marginTop: 0 }}>{unit.PronKo}</p>
+              {unit.VideoQuery && (
+                <a
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(unit.VideoQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                  style={{ marginTop: 10, display: "inline-block" }}
+                >
+                  쇼츠 보기
+                </a>
+              )}
+            </div>
+          )}
+
           {murphySentences.length > 0 && (
-            <div className="panel"><h3>회화 예문</h3><GrammarSentences sentences={murphySentences} /></div>
+            <div className="panel"><h3>Examples · EGU</h3><GrammarSentences sentences={murphySentences} /></div>
           )}
           {sermonSentences.length > 0 && (
-            <div className="panel t-text"><h3>내 설교</h3><GrammarSentences sentences={sermonSentences} /></div>
+            <div className="panel t-text"><h3>Pastor Jang</h3><GrammarSentences sentences={sermonSentences} /></div>
           )}
           {nkjvSentences.length > 0 && (
-            <div className="panel t-memory"><h3>성경 · NKJV</h3><GrammarSentences sentences={nkjvSentences} /></div>
+            <div className="panel t-memory"><h3>Bible · NKJV</h3><GrammarSentences sentences={nkjvSentences} /></div>
           )}
           {kellerSentences.length > 0 && (
             <div className="panel"><h3>Keller</h3><GrammarSentences sentences={kellerSentences} /></div>
@@ -65,7 +86,7 @@ export default async function GrammarUnitDetailPage({ params }) {
           {quiz.length > 0 && (
             <div className="panel t-quiz">
               <details className="quizbox">
-                <summary>퀴즈 · {quiz.length}문항</summary>
+                <summary>Quiz · {quiz.length}</summary>
                 <GrammarQuiz items={quiz} />
               </details>
             </div>
@@ -73,7 +94,7 @@ export default async function GrammarUnitDetailPage({ params }) {
 
           {expressions.length > 0 && (
             <div className="panel">
-              <h3>연관 표현</h3>
+              <h3>Expressions</h3>
               <div className="gr-expr-list">
                 {expressions.map((ex) => (
                   <div key={ex.Key} className="card" style={{ padding: "14px 16px" }}>
@@ -87,8 +108,8 @@ export default async function GrammarUnitDetailPage({ params }) {
           )}
 
           <div className="panel">
-            <h3>말하기 미션</h3>
-            <GrammarPromptCopy unit={unit} sentences={sentences} />
+            <h3>Speaking</h3>
+            <GrammarPromptCopy unit={unit} sentences={sorted} />
           </div>
         </div>
         <Footer />

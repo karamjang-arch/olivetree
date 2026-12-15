@@ -1,19 +1,18 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import GrammarSentences from "../../../components/GrammarSentences";
 import GrammarQuiz from "../../../components/GrammarQuiz";
 import GrammarCalendar from "../../../components/GrammarCalendar";
 import GrammarPromptCopy from "../../../components/GrammarPromptCopy";
 import {
-  todayKey, unitForDate, sentencesForUnit, quizForUnit,
-  expressionsForUnit, grammarNeighbors, monthDates, daysBetween,
+  todayKey, unitForDate, sentencesForUnitDirect, quizForUnitDirect,
+  expressionsForUnitDirect, grammarNeighbors, monthDates, daysBetween,
   GRAMMAR_START, grUnits,
 } from "../../../lib/grammar";
 
-export const revalidate = 300;
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 function fmtDate(d) {
   if (!d) return "";
@@ -42,34 +41,32 @@ function ExpressionCard({ ex }) {
   );
 }
 
-export default async function GrammarDatePage({ params }) {
-  const { date } = await params;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) notFound();
+function ContentSkeleton() {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      {[80, 60, 90].map((w, i) => (
+        <div key={i} className="panel" style={{ padding: "24px 20px" }}>
+          <div className="gr-skeleton" style={{ height: 14, width: "35%", marginBottom: 14 }} />
+          <div className="gr-skeleton" style={{ height: 13, width: `${w}%`, marginBottom: 8 }} />
+          <div className="gr-skeleton" style={{ height: 13, width: `${w - 15}%`, marginBottom: 8 }} />
+          <div className="gr-skeleton" style={{ height: 13, width: `${w - 25}%` }} />
+        </div>
+      ))}
+    </div>
+  );
+}
 
-  const unit = await unitForDate(date);
-  if (!unit) {
-    return (
-      <>
-        <Header />
-        <main className="wrap narrow" style={{ paddingTop: 48 }}>
-          <div className="panel" style={{ textAlign: "center", padding: "48px 24px" }}>
-            <h2 className="serif" style={{ marginBottom: 12 }}>준비 중입니다</h2>
-            <p style={{ color: "var(--muted)" }}>이 날의 유닛이 아직 없습니다.</p>
-            <Link href="/grammar" className="btn" style={{ marginTop: 20 }}>홈으로</Link>
-          </div>
-          <Footer />
-        </main>
-      </>
-    );
-  }
-
-  const today = todayKey();
-  const [sentences, quiz, expressions, { prev, next }] = await Promise.all([
-    sentencesForUnit(unit.Key),
-    quizForUnit(unit.Key),
-    expressionsForUnit(unit.Key),
-    grammarNeighbors(date),
+async function GrammarDateContent({ unit }) {
+  const SRC_ORDER = { Murphy: 0, MySermon: 1, NKJV: 2, Keller: 3 };
+  const [rawSentences, quiz, expressions] = await Promise.all([
+    sentencesForUnitDirect(unit._pid),
+    quizForUnitDirect(unit._pid),
+    expressionsForUnitDirect(unit._pid),
   ]);
+
+  const sentences = [...rawSentences].sort(
+    (a, b) => (SRC_ORDER[a.Source] ?? 9) - (SRC_ORDER[b.Source] ?? 9) || b.Priority - a.Priority
+  );
 
   const murphySentences = sentences.filter((s) => s.Source === "Murphy");
   const sermonSentences = sentences.filter((s) => s.Source === "MySermon");
@@ -77,6 +74,56 @@ export default async function GrammarDatePage({ params }) {
   const kellerSentences = sentences.filter((s) => s.Source === "Keller");
   const memorizeSentences = sentences.filter((s) => s.Priority === 3);
 
+  return (
+    <>
+      {murphySentences.length > 0 && (
+        <div className="panel"><h3>Examples · EGU</h3><GrammarSentences sentences={murphySentences} /></div>
+      )}
+      {sermonSentences.length > 0 && (
+        <div className="panel t-text"><h3>Pastor Jang</h3><GrammarSentences sentences={sermonSentences} /></div>
+      )}
+      {nkjvSentences.length > 0 && (
+        <div className="panel t-memory"><h3>Bible · NKJV</h3><GrammarSentences sentences={nkjvSentences} /></div>
+      )}
+      {kellerSentences.length > 0 && (
+        <div className="panel"><h3>Keller</h3><GrammarSentences sentences={kellerSentences} /></div>
+      )}
+
+      {memorizeSentences.length > 0 && (
+        <div className="panel t-memory">
+          <h3>Memorize · {memorizeSentences.length}</h3>
+          <GrammarSentences sentences={memorizeSentences} initialLevel={1} />
+        </div>
+      )}
+
+      <div className="panel t-quiz">
+        <details className="quizbox">
+          <summary>Quiz{quiz.length > 0 ? ` · ${quiz.length}` : ""}</summary>
+          <GrammarQuiz items={quiz} />
+        </details>
+      </div>
+
+      {expressions.length > 0 && (
+        <div className="panel">
+          <h3>Expressions · {expressions.length}</h3>
+          <div className="gr-expr-list">
+            {expressions.slice(0, 3).map((ex) => <ExpressionCard key={ex.Key} ex={ex} />)}
+          </div>
+        </div>
+      )}
+
+      <div className="panel">
+        <h3>Speaking</h3>
+        <p style={{ fontSize: 15, lineHeight: 1.7, marginTop: 0 }}>
+          Use <strong>{unit.Title}</strong> in 3 short sentences.
+        </p>
+        <GrammarPromptCopy unit={unit} sentences={sentences} />
+      </div>
+    </>
+  );
+}
+
+async function GrammarDateCalendar({ date, today }) {
   const [y, m] = date.split("-").map(Number);
   const datesInMonth = monthDates(y, m);
   const allUnits = await grUnits();
@@ -88,108 +135,107 @@ export default async function GrammarDatePage({ params }) {
     const diff = daysBetween(GRAMMAR_START, d);
     if (diff >= 0 && pastorUnits.length) unitsByDate[d] = pastorUnits[diff % pastorUnits.length];
   }
-
-  const dayNum = daysBetween(GRAMMAR_START, date) + 1;
-
   return (
-    <>
-      <Header />
-      <main className="wrap narrow sv" data-sec="grow">
-        <div className="sv-ph">
-          <div className="label">Grammar in Use · Day {dayNum}</div>
-          <h1 className="serif page-title">{fmtDate(date)}</h1>
-          <h2 style={{ margin: "4px 0 0", fontSize: 20, fontWeight: 600 }}>{unit.Title}</h2>
-          <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 4 }}>{unit.Category} · {unit.Book} Unit {unit.UnitNo}</div>
-        </div>
-        <div className="sv-body">
+    <section className="block" id="calendar">
+      <div className="label">Calendar</div>
+      <h2>달력</h2>
+      <GrammarCalendar unitsByDate={unitsByDate} today={today} selected={date} />
+    </section>
+  );
+}
 
-          {/* 1-2. 포인트 + 흔한 실수 */}
-          <div className="panel t-read">
-            <h3>오늘의 포인트</h3>
-            <p style={{ lineHeight: 1.75, marginTop: 0 }}>{unit.PointKo}</p>
-            {unit.PitfallKo && (
-              <>
-                <h3 style={{ marginTop: 18 }}>흔한 실수</h3>
-                <div style={{ fontSize: 15, lineHeight: 1.75, whiteSpace: "pre-line" }}>{unit.PitfallKo}</div>
-              </>
-            )}
-          </div>
+export default async function GrammarDatePage({ params }) {
+  const { date } = await params;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) notFound();
 
-          {/* 3. 오디오 */}
-          {unit.AudioUrl && (
-            <div className="panel t-audio">
-              <h3>오디오</h3>
-              <div className="audio-wrap">
-                <iframe className="audio" src={unit.AudioUrl} title="유닛 오디오" allow="autoplay" loading="lazy" />
-              </div>
-            </div>
-          )}
-
-          {/* 4. 용례 — 없으면 패널 자체를 생략 */}
-          {murphySentences.length > 0 && (
-            <div className="panel"><h3>회화 예문 · EGU</h3><GrammarSentences sentences={murphySentences} /></div>
-          )}
-          {sermonSentences.length > 0 && (
-            <div className="panel t-text"><h3>내 설교</h3><GrammarSentences sentences={sermonSentences} /></div>
-          )}
-          {nkjvSentences.length > 0 && (
-            <div className="panel t-memory"><h3>성경 · NKJV</h3><GrammarSentences sentences={nkjvSentences} /></div>
-          )}
-          {kellerSentences.length > 0 && (
-            <div className="panel"><h3>Keller</h3><GrammarSentences sentences={kellerSentences} /></div>
-          )}
-
-          {/* 5. 암송 */}
-          {memorizeSentences.length > 0 && (
-            <div className="panel t-memory">
-              <h3>오늘의 암송 · {memorizeSentences.length}개</h3>
-              <GrammarSentences sentences={memorizeSentences} initialLevel={1} />
-            </div>
-          )}
-
-          {/* 6. 퀴즈 */}
-          <div className="panel t-quiz">
-            <details className="quizbox">
-              <summary>꿀퀴즈{quiz.length > 0 ? ` · ${quiz.length}문항` : ""}</summary>
-              <GrammarQuiz items={quiz} />
-            </details>
-          </div>
-
-          {/* 7. 표현 카드 */}
-          {expressions.length > 0 && (
-            <div className="panel">
-              <h3>오늘의 표현 카드 · {expressions.length}장</h3>
-              <div className="gr-expr-list">
-                {expressions.slice(0, 3).map((ex) => <ExpressionCard key={ex.Key} ex={ex} />)}
-              </div>
-            </div>
-          )}
-
-          {/* 8. 말하기 미션 */}
-          <div className="panel">
-            <h3>말하기 미션</h3>
-            <p style={{ fontSize: 15, lineHeight: 1.7, marginTop: 0 }}>
-              오늘의 문법 <strong>{unit.Title}</strong>을 사용해서 짧은 문장 3개를 말해 보세요.
-            </p>
-            <GrammarPromptCopy unit={unit} sentences={sentences} />
-          </div>
-
-          {/* 9. 앞뒤 이동 + 달력 */}
-          <div className="pn">
-            {prev ? <Link href={`/grammar/${prev}`}>‹ 이전 날</Link> : <span />}
-            <Link href="/grammar">홈</Link>
-            {next ? <Link href={`/grammar/${next}`}>다음 날 ›</Link> : <span />}
-          </div>
-
-          <section className="block" id="calendar">
-            <div className="label">Calendar</div>
-            <h2>달력</h2>
-            <GrammarCalendar unitsByDate={unitsByDate} today={today} selected={date} />
-          </section>
-
+  const unit = await unitForDate(date);
+  if (!unit) {
+    return (
+      <main className="wrap narrow" style={{ paddingTop: 48 }}>
+        <div className="panel" style={{ textAlign: "center", padding: "48px 24px" }}>
+          <h2 className="serif" style={{ marginBottom: 12 }}>준비 중입니다</h2>
+          <p style={{ color: "var(--muted)" }}>이 날의 유닛이 아직 없습니다.</p>
+          <Link href="/grammar" className="btn" style={{ marginTop: 20 }}>홈으로</Link>
         </div>
         <Footer />
       </main>
-    </>
+    );
+  }
+
+  const today = todayKey();
+  const { prev, next } = await grammarNeighbors(date);
+  const dayNum = daysBetween(GRAMMAR_START, date) + 1;
+
+  return (
+    <main className="wrap narrow sv" data-sec="grow">
+      <div className="sv-ph">
+        <div className="label">Grammar in Use · Day {dayNum}</div>
+        <h1 className="serif page-title">{fmtDate(date)}</h1>
+        <h2 style={{ margin: "4px 0 0", fontSize: 20, fontWeight: 600 }}>{unit.Title}</h2>
+        <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 4 }}>{unit.Category} · {unit.Book} Unit {unit.UnitNo}</div>
+      </div>
+      <div className="sv-body">
+
+        {/* Point + Pitfall — available immediately from unit cache */}
+        <div className="panel t-read">
+          <h3>Point</h3>
+          <p style={{ lineHeight: 1.75, marginTop: 0 }}>{unit.PointKo}</p>
+          {unit.PitfallKo && (
+            <>
+              <h3 style={{ marginTop: 18 }}>Watch out</h3>
+              <div style={{ fontSize: 15, lineHeight: 1.75, whiteSpace: "pre-line" }}>{unit.PitfallKo}</div>
+            </>
+          )}
+        </div>
+
+        {/* Pronunciation — available immediately */}
+        {unit.PronKo && (
+          <div className="panel t-read">
+            <h3>발음</h3>
+            <p style={{ lineHeight: 1.75, marginTop: 0 }}>{unit.PronKo}</p>
+            {unit.VideoQuery && (
+              <a
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(unit.VideoQuery)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+                style={{ marginTop: 10, display: "inline-block" }}
+              >
+                쇼츠 보기
+              </a>
+            )}
+          </div>
+        )}
+
+        {/* Audio — available immediately */}
+        {unit.AudioUrl && (
+          <div className="panel t-audio">
+            <h3>Audio</h3>
+            <div className="audio-wrap">
+              <iframe className="audio" src={unit.AudioUrl} title="Unit audio" allow="autoplay" loading="lazy" />
+            </div>
+          </div>
+        )}
+
+        {/* Sentences / Quiz / Expressions — stream in with skeleton */}
+        <Suspense fallback={<ContentSkeleton />}>
+          <GrammarDateContent unit={unit} />
+        </Suspense>
+
+        {/* Navigation */}
+        <div className="pn">
+          {prev ? <Link href={`/grammar/${prev}`}>‹ 이전 날</Link> : <span />}
+          <Link href="/grammar">홈</Link>
+          {next ? <Link href={`/grammar/${next}`} prefetch={true}>다음 날 ›</Link> : <span />}
+        </div>
+
+        {/* Calendar — stream in (uses grUnits cache) */}
+        <Suspense fallback={<div style={{ height: 200 }} />}>
+          <GrammarDateCalendar date={date} today={today} />
+        </Suspense>
+
+      </div>
+      <Footer />
+    </main>
   );
 }

@@ -3,3 +3,4 @@ node_modules
 .env*
 # 구매 교재·설교 원문이 담긴 스냅샷 — 공개 금지
 data/grammar-snap.json
+.vercel

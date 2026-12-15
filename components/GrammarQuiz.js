@@ -31,16 +31,16 @@ function BlankQ({ q, onResult }) {
             </button>
           );
         })}
-        {checked && <div className="fb">{val === q.Answer ? "정답입니다." : `정답: ${q.Answer}`}{q.ExplainKo ? ` ${q.ExplainKo}` : ""}</div>}
+        {checked && <div className="fb">{val === q.Answer ? "Correct!" : `Answer: ${q.Answer}`}{q.ExplainKo ? ` — ${q.ExplainKo}` : ""}</div>}
       </div>
     );
   }
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (!checked) { setChecked(true); onResult(val.trim() === q.Answer.trim()); } }} className="gr-blank-form">
-      <input type="text" value={val} onChange={(e) => setVal(e.target.value)} disabled={checked} placeholder="정답 입력" className="gr-blank-input" />
-      {!checked && <button type="submit" className="btn" disabled={!val.trim()}>확인</button>}
-      {checked && <div className="fb">{val.trim() === q.Answer.trim() ? "정답입니다." : `정답: ${q.Answer}`}{q.ExplainKo ? ` ${q.ExplainKo}` : ""}</div>}
+      <input type="text" value={val} onChange={(e) => setVal(e.target.value)} disabled={checked} placeholder="answer here" className="gr-blank-input" />
+      {!checked && <button type="submit" className="btn" disabled={!val.trim()}>Check</button>}
+      {checked && <div className="fb">{val.trim() === q.Answer.trim() ? "Correct!" : `Answer: ${q.Answer}`}{q.ExplainKo ? ` — ${q.ExplainKo}` : ""}</div>}
     </form>
   );
 }
@@ -61,34 +61,34 @@ function ChoiceQ({ q, onResult }) {
           </button>
         );
       })}
-      {picked !== null && <div className="fb">{picked === q.Answer ? "정답입니다." : `정답: ${q.Answer}`}{q.ExplainKo ? ` ${q.ExplainKo}` : ""}</div>}
+      {picked !== null && <div className="fb">{picked === q.Answer ? "Correct!" : `Answer: ${q.Answer}`}{q.ExplainKo ? ` — ${q.ExplainKo}` : ""}</div>}
     </div>
   );
 }
 
-function TextQ({ q, onResult, placeholder = "입력" }) {
+function TextQ({ q, onResult, placeholder = "type here" }) {
   const [val, setVal] = useState("");
   const [checked, setChecked] = useState(false);
   const correct = val.trim().toLowerCase() === q.Answer.trim().toLowerCase();
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (!checked) { setChecked(true); onResult(correct); } }} className="gr-blank-form">
       <input type="text" value={val} onChange={(e) => setVal(e.target.value)} disabled={checked} placeholder={placeholder} className="gr-blank-input" />
-      {!checked && <button type="submit" className="btn" disabled={!val.trim()}>확인</button>}
-      {checked && <div className="fb">{correct ? "정답입니다." : `정답: ${q.Answer}`}{q.ExplainKo ? ` ${q.ExplainKo}` : ""}</div>}
+      {!checked && <button type="submit" className="btn" disabled={!val.trim()}>Check</button>}
+      {checked && <div className="fb">{correct ? "Correct!" : `Answer: ${q.Answer}`}{q.ExplainKo ? ` — ${q.ExplainKo}` : ""}</div>}
     </form>
   );
 }
 
 function QuizItem({ q, index, onResult }) {
-  const typeLabel = { Blank: "빈칸", Choice: "선택", FindError: "오류 찾기", KoToEn: "한→영", Reorder: "순서" }[q.Type] || q.Type;
+  const typeLabel = { Blank: "Fill-in", Choice: "Choose", FindError: "Find Error", KoToEn: "Korean → English", Reorder: "Reorder" }[q.Type] || q.Type;
   return (
     <div className="q">
       <div className="qn">{index + 1}. <span className="qref">{typeLabel}</span></div>
       <div className="qt">{q.Prompt}</div>
       {q.Type === "Blank" && <BlankQ q={q} onResult={onResult} />}
       {q.Type === "Choice" && <ChoiceQ q={q} onResult={onResult} />}
-      {q.Type === "FindError" && <TextQ q={q} onResult={onResult} placeholder="고친 문장 입력" />}
-      {q.Type === "KoToEn" && <TextQ q={q} onResult={onResult} placeholder="영어로 입력" />}
+      {q.Type === "FindError" && <TextQ q={q} onResult={onResult} placeholder="corrected sentence" />}
+      {q.Type === "KoToEn" && <TextQ q={q} onResult={onResult} placeholder="in English" />}
     </div>
   );
 }
@@ -106,7 +106,7 @@ export default function GrammarQuiz({ items }) {
   }, [results]);
 
   if (!items || items.length === 0) {
-    return <div className="q" style={{ color: "var(--muted)", fontSize: 15, paddingTop: 12 }}>이 유닛의 퀴즈가 아직 없습니다.</div>;
+    return <div className="q" style={{ color: "var(--muted)", fontSize: 15, paddingTop: 12 }}>No quiz yet.</div>;
   }
 
   return (
@@ -115,7 +115,7 @@ export default function GrammarQuiz({ items }) {
         <QuizItem key={q.Key} q={q} index={i} onResult={(ok) => setResults((prev) => ({ ...prev, [i]: ok }))} />
       ))}
       {done === items.length && (
-        <div className="score">{items.length}문항 중 {score}문항 정답</div>
+        <div className="score">{score} of {items.length} correct</div>
       )}
     </div>
   );

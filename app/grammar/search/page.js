@@ -1,4 +1,3 @@
-import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import Link from "next/link";
 import { grUnits, grSentences, grExpressions } from "../../../lib/grammar";
@@ -29,7 +28,6 @@ export default async function GrammarSearchPage({ searchParams }) {
 
   return (
     <>
-      <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
           <div className="label">Grammar in Use</div>
