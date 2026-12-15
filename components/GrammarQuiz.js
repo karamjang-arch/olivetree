@@ -85,6 +85,9 @@ function QuizItem({ q, index, onResult }) {
     <div className="q">
       <div className="qn">{index + 1}. <span className="qref">{typeLabel}</span></div>
       <div className="qt">{q.Prompt}</div>
+      {q.Type === "KoToEn" && q.KoHint && (
+        <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 5, lineHeight: 1.6 }}>{q.KoHint}</div>
+      )}
       {q.Type === "Blank" && <BlankQ q={q} onResult={onResult} />}
       {q.Type === "Choice" && <ChoiceQ q={q} onResult={onResult} />}
       {q.Type === "FindError" && <TextQ q={q} onResult={onResult} placeholder="corrected sentence" />}

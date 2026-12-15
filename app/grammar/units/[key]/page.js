@@ -8,19 +8,33 @@ import { unitByKey, sentencesForUnitDirect, quizForUnitDirect, expressionsForUni
 
 export const revalidate = 3600;
 
+function attachKoHints(quiz, nkjvSentences) {
+  return quiz.map((q) => {
+    if (q.Type !== "KoToEn" || !q.Prompt.includes("NKJV로 외워서")) return q;
+    const ansNorm = q.Answer.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "");
+    const prefix = ansNorm.slice(0, 18);
+    const match = nkjvSentences.find((s) => {
+      const enNorm = s.En.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "");
+      return enNorm.startsWith(prefix) || prefix.startsWith(enNorm.slice(0, 18));
+    });
+    if (!match) return q;
+    return { ...q, KoHint: match.Ko || match.SourceRef || null };
+  });
+}
+
 export default async function GrammarUnitDetailPage({ params }) {
   const { key } = await params;
   const unit = await unitByKey(key);
   if (!unit) notFound();
 
-  const [sentences, quiz, expressions] = await Promise.all([
+  const [rawSentences, rawQuiz, expressions] = await Promise.all([
     sentencesForUnitDirect(unit._pid),
     quizForUnitDirect(unit._pid),
     expressionsForUnitDirect(unit._pid),
   ]);
 
   const SRC_ORDER = { Murphy: 0, MySermon: 1, NKJV: 2, Keller: 3 };
-  const sorted = [...sentences].sort(
+  const sorted = [...rawSentences].sort(
     (a, b) => (SRC_ORDER[a.Source] ?? 9) - (SRC_ORDER[b.Source] ?? 9) || b.Priority - a.Priority
   );
 
@@ -28,6 +42,7 @@ export default async function GrammarUnitDetailPage({ params }) {
   const sermonSentences = sorted.filter((s) => s.Source === "MySermon");
   const nkjvSentences = sorted.filter((s) => s.Source === "NKJV");
   const kellerSentences = sorted.filter((s) => s.Source === "Keller");
+  const quiz = attachKoHints(rawQuiz, nkjvSentences);
 
   return (
     <>

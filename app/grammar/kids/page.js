@@ -1,15 +1,43 @@
 import Link from "next/link";
 import Footer from "../../../components/Footer";
-import { grUnits, todayKey, GRAMMAR_START, daysBetween } from "../../../lib/grammar";
+import { grUnits, grExpressions, todayKey, GRAMMAR_START, daysBetween } from "../../../lib/grammar";
+
+const KIDS_FN_LABELS = {
+  "Greeting": "인사·친구 사귀기",
+  "Question": "질문하기",
+  "Encourage": "응원하기",
+  "Suggestion": "제안하기",
+  "Opinion": "내 생각 말하기",
+  "Topic-Change": "화제 바꾸기",
+  "Apologize": "사과하기",
+  "Request": "부탁하기",
+  "Comfort": "위로하기",
+  "Refusal": "거절하기",
+  "Agree-Disagree": "동의·반대",
+  "Clarify": "다시 묻기",
+  "Thanks": "고마워",
+  "Filler": "말 이을 때",
+  "Faith": "신앙",
+};
+
+const PASTORAL_TERMS = ["심방", "새가족", "설교"];
+function hasPastoralTerm(ex) {
+  const text = [ex.Expression, ex.Ko, ex.NuanceKo, ex.Mistake, ex.Example, ex.Domain, ex.Function].filter(Boolean).join(" ");
+  return PASTORAL_TERMS.some((t) => text.includes(t));
+}
 
 export const revalidate = 3600;
 export const metadata = { title: "아이들 · Grammar in Use" };
 
 export default async function GrammarKidsPage() {
-  const all = await grUnits();
+  const [all, allExprs] = await Promise.all([grUnits(), grExpressions()]);
   const kidsUnits = all
     .filter((u) => u.Track.includes("Kids"))
     .sort((a, b) => (a.Order || 0) - (b.Order || 0));
+
+  const kidsExprs = allExprs
+    .filter((ex) => ex.Track.includes("Kids"))
+    .filter((ex) => !hasPastoralTerm(ex));
 
   const today = todayKey();
 
@@ -74,6 +102,35 @@ export default async function GrammarKidsPage() {
               ))}
             </div>
           </section>
+
+          {kidsExprs.length > 0 && (
+            <section className="block">
+              <div className="label">표현 · {kidsExprs.length}</div>
+              <h2>말하기 표현</h2>
+              {Object.entries(
+                kidsExprs.reduce((acc, ex) => {
+                  const label = KIDS_FN_LABELS[ex.Function] || ex.Function || "기타";
+                  if (!acc[label]) acc[label] = [];
+                  acc[label].push(ex);
+                  return acc;
+                }, {})
+              ).map(([label, items]) => (
+                <div key={label} style={{ marginBottom: 24 }}>
+                  <div className="label" style={{ marginBottom: 10 }}>{label}</div>
+                  <div className="gr-expr-list">
+                    {items.map((ex) => (
+                      <div key={ex.Key} className="card" style={{ padding: "16px 18px" }}>
+                        <div style={{ fontWeight: 700, fontSize: 16 }}>{ex.Expression}</div>
+                        {ex.Ko && <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 3 }}>{ex.Ko}</div>}
+                        {ex.NuanceKo && <div style={{ marginTop: 8, fontSize: 14, color: "#3d4636" }}>{ex.NuanceKo}</div>}
+                        {ex.Example && <div style={{ marginTop: 8, fontSize: 14, fontStyle: "italic", color: "var(--navy)" }}>"{ex.Example}"</div>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </section>
+          )}
         </div>
         <Footer />
       </main>

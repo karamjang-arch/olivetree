@@ -56,9 +56,23 @@ function ContentSkeleton() {
   );
 }
 
+function attachKoHints(quiz, nkjvSentences) {
+  return quiz.map((q) => {
+    if (q.Type !== "KoToEn" || !q.Prompt.includes("NKJV로 외워서")) return q;
+    const ansNorm = q.Answer.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "");
+    const prefix = ansNorm.slice(0, 18);
+    const match = nkjvSentences.find((s) => {
+      const enNorm = s.En.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "");
+      return enNorm.startsWith(prefix) || prefix.startsWith(enNorm.slice(0, 18));
+    });
+    if (!match) return q;
+    return { ...q, KoHint: match.Ko || match.SourceRef || null };
+  });
+}
+
 async function GrammarDateContent({ unit }) {
   const SRC_ORDER = { Murphy: 0, MySermon: 1, NKJV: 2, Keller: 3 };
-  const [rawSentences, quiz, expressions] = await Promise.all([
+  const [rawSentences, rawQuiz, expressions] = await Promise.all([
     sentencesForUnitDirect(unit._pid),
     quizForUnitDirect(unit._pid),
     expressionsForUnitDirect(unit._pid),
@@ -73,6 +87,8 @@ async function GrammarDateContent({ unit }) {
   const nkjvSentences = sentences.filter((s) => s.Source === "NKJV");
   const kellerSentences = sentences.filter((s) => s.Source === "Keller");
   const memorizeSentences = sentences.filter((s) => s.Priority === 3);
+
+  const quiz = attachKoHints(rawQuiz, nkjvSentences);
 
   return (
     <>
