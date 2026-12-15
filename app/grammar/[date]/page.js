@@ -96,8 +96,7 @@ export default async function GrammarDatePage({ params }) {
       <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
-          <small className="church-only">그래마 연습실</small>
-          <div className="label blog-only">Grammar Practice Room · Day {dayNum}</div>
+          <div className="label">Grammar in Use · Day {dayNum}</div>
           <h1 className="serif page-title">{fmtDate(date)}</h1>
           <h2 style={{ margin: "4px 0 0", fontSize: 20, fontWeight: 600 }}>{unit.Title}</h2>
           <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 4 }}>{unit.Category} · {unit.Book} Unit {unit.UnitNo}</div>

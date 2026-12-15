@@ -5,7 +5,7 @@ import GrammarSentences from "../../../components/GrammarSentences";
 import { grSentences, grUnits } from "../../../lib/grammar";
 
 export const revalidate = 300;
-export const metadata = { title: "내 설교 문장 · 그래마 연습실" };
+export const metadata = { title: "내 설교 문장 · Grammar in Use" };
 
 export default async function GrammarMinePage() {
   const [sentences, units] = await Promise.all([grSentences(), grUnits()]);
@@ -23,7 +23,7 @@ export default async function GrammarMinePage() {
       <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
-          <div className="label">Grammar Practice Room</div>
+          <div className="label">Grammar in Use</div>
           <h1 className="serif page-title">내 설교 문장</h1>
           {mine.length > 0 && <p style={{ color: "var(--muted)", fontSize: 15, marginTop: 6 }}>{mine.length}문장</p>}
         </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { grUnits } from "../../../lib/grammar";
 
 export const revalidate = 300;
-export const metadata = { title: "문법 지도 · 그래마 연습실" };
+export const metadata = { title: "문법 지도 · Grammar in Use" };
 
 export default async function GrammarUnitsPage() {
   const units = await grUnits();
@@ -24,7 +24,7 @@ export default async function GrammarUnitsPage() {
       <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
-          <div className="label">Grammar Practice Room</div>
+          <div className="label">Grammar in Use</div>
           <h1 className="serif page-title">문법 지도</h1>
           {pastorUnits.length > 0 && (
             <p style={{ color: "var(--muted)", fontSize: 15, marginTop: 6 }}>{pastorUnits.length}개 유닛</p>

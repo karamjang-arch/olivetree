@@ -4,7 +4,7 @@ import Link from "next/link";
 import { grExpressions } from "../../../lib/grammar";
 
 export const revalidate = 300;
-export const metadata = { title: "표현 은행 · 그래마 연습실" };
+export const metadata = { title: "표현 은행 · Grammar in Use" };
 
 const DOMAIN_LABEL = { Sermon: "설교", Conversation: "회화", Prayer: "기도" };
 
@@ -21,7 +21,7 @@ export default async function GrammarExpressionsPage({ searchParams }) {
         <Header />
         <main className="wrap narrow sv" data-sec="grow">
           <div className="sv-ph">
-            <div className="label">Grammar Practice Room</div>
+            <div className="label">Grammar in Use</div>
             <h1 className="serif page-title">표현 은행</h1>
           </div>
           <div className="sv-body">
@@ -48,7 +48,7 @@ export default async function GrammarExpressionsPage({ searchParams }) {
       <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
-          <div className="label">Grammar Practice Room</div>
+          <div className="label">Grammar in Use</div>
           <h1 className="serif page-title">표현 은행</h1>
           <p style={{ color: "var(--muted)", fontSize: 15, marginTop: 6 }}>{filtered.length}장</p>
         </div>

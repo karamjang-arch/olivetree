@@ -30,8 +30,7 @@ export default function GrammarPasswordGate() {
 
   return (
     <div className="wrap narrow" style={{ paddingTop: 80, minHeight: "60vh", display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
-      <div className="label">Grammar Practice Room</div>
-      <h1 className="serif page-title" style={{ textAlign: "center" }}>그래마 연습실</h1>
+      <h1 className="serif page-title" style={{ textAlign: "center" }}>Grammar in Use</h1>
       <p style={{ color: "var(--muted)", textAlign: "center", fontSize: 15 }}>비공개 페이지입니다. 비밀번호를 입력해 주세요.</p>
       <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", maxWidth: 320 }}>
         <input

@@ -2,7 +2,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import Link from "next/link";
 
-export const metadata = { title: "아이들 · 그래마 연습실" };
+export const metadata = { title: "아이들 · Grammar in Use" };
 
 export default function GrammarKidsPage() {
   return (
@@ -10,7 +10,7 @@ export default function GrammarKidsPage() {
       <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
-          <div className="label">Grammar Practice Room · Kids</div>
+          <div className="label">Grammar in Use · Kids</div>
           <h1 className="serif page-title">아이들 연습실</h1>
         </div>
         <div className="sv-body">

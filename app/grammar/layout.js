@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import GrammarPasswordGate from "../../components/GrammarPasswordGate";
 
 export const metadata = {
-  title: "그래마 연습실",
+  title: "Grammar in Use",
   robots: { index: false, follow: false },
 };
 

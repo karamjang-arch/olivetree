@@ -4,7 +4,7 @@ import Link from "next/link";
 import { grUnits, grSentences, grExpressions } from "../../../lib/grammar";
 
 export const revalidate = 300;
-export const metadata = { title: "검색 · 그래마 연습실" };
+export const metadata = { title: "검색 · Grammar in Use" };
 
 export default async function GrammarSearchPage({ searchParams }) {
   const sp = await searchParams;
@@ -32,7 +32,7 @@ export default async function GrammarSearchPage({ searchParams }) {
       <Header />
       <main className="wrap narrow sv" data-sec="grow">
         <div className="sv-ph">
-          <div className="label">Grammar Practice Room</div>
+          <div className="label">Grammar in Use</div>
           <h1 className="serif page-title">검색</h1>
         </div>
         <div className="sv-body">
