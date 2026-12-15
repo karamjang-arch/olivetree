@@ -1,0 +1,52 @@
+import Header from "../../../components/Header";
+import Footer from "../../../components/Footer";
+import Link from "next/link";
+import { grUnits } from "../../../lib/grammar";
+
+export const revalidate = 300;
+export const metadata = { title: "문법 지도 · 그래마 연습실" };
+
+export default async function GrammarUnitsPage() {
+  const units = await grUnits();
+  const pastorUnits = units.filter((u) => u.Track.includes("Pastor")).sort((a, b) => (a.Order || 0) - (b.Order || 0));
+
+  const byCategory = {};
+  for (const u of pastorUnits) {
+    const cat = u.Category || "기타";
+    if (!byCategory[cat]) byCategory[cat] = [];
+    byCategory[cat].push(u);
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="wrap narrow sv" data-sec="grow">
+        <div className="sv-ph">
+          <div className="label">Grammar Practice Room</div>
+          <h1 className="serif page-title">문법 지도</h1>
+          <p style={{ color: "var(--muted)", fontSize: 15, marginTop: 6 }}>{pastorUnits.length}개 유닛</p>
+        </div>
+        <div className="sv-body">
+          <div className="pn" style={{ marginBottom: 24 }}>
+            <Link href="/grammar">← 홈</Link>
+          </div>
+          {Object.entries(byCategory).map(([cat, list]) => (
+            <section key={cat} className="block">
+              <div className="label">{cat}</div>
+              <div className="gr-unit-grid">
+                {list.map((u) => (
+                  <Link key={u.Key} href={`/grammar/units/${u.Key}`} className="card gr-unit-card">
+                    <div className="gr-unit-no">{u.UnitNo}</div>
+                    <div className="gr-unit-title">{u.Title}</div>
+                    {u.SermonFreq && <div className="gr-unit-freq gr-freq-{u.SermonFreq.toLowerCase()}">{u.SermonFreq}</div>}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <Footer />
+      </main>
+    </>
+  );
+}

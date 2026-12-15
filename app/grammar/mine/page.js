@@ -1,0 +1,56 @@
+import Header from "../../../components/Header";
+import Footer from "../../../components/Footer";
+import Link from "next/link";
+import GrammarSentences from "../../../components/GrammarSentences";
+import { grSentences, grUnits } from "../../../lib/grammar";
+
+export const revalidate = 300;
+export const metadata = { title: "내 설교 문장 · 그래마 연습실" };
+
+export default async function GrammarMinePage() {
+  const [sentences, units] = await Promise.all([grSentences(), grUnits()]);
+  const mine = sentences.filter((s) => s.Source === "MySermon");
+  const unitMap = Object.fromEntries(units.map((u) => [u.Key, u]));
+
+  const byUnit = {};
+  for (const s of mine) {
+    const uk = s.Unit;
+    if (!byUnit[uk]) byUnit[uk] = [];
+    byUnit[uk].push(s);
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="wrap narrow sv" data-sec="grow">
+        <div className="sv-ph">
+          <div className="label">Grammar Practice Room</div>
+          <h1 className="serif page-title">내 설교 문장</h1>
+          <p style={{ color: "var(--muted)", fontSize: 15, marginTop: 6 }}>{mine.length}문장</p>
+        </div>
+        <div className="sv-body">
+          <div className="pn" style={{ marginBottom: 24 }}>
+            <Link href="/grammar">← 홈</Link>
+          </div>
+
+          {Object.entries(byUnit).map(([uk, sents]) => {
+            const unit = unitMap[uk];
+            return (
+              <div key={uk} className="panel t-text">
+                <h3>
+                  <Link href={`/grammar/units/${uk}`} style={{ color: "inherit", textDecoration: "none" }}>
+                    {unit ? `${unit.Title}` : uk}
+                  </Link>
+                </h3>
+                <GrammarSentences sentences={sents} />
+              </div>
+            );
+          })}
+
+          {mine.length === 0 && <div className="card empty">설교 문장이 아직 없습니다.</div>}
+        </div>
+        <Footer />
+      </main>
+    </>
+  );
+}
