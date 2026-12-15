@@ -5,7 +5,6 @@ import SettleArt from "./SettleArt";
 import Footer from "./Footer";
 import { settleGet, settleCat } from "../lib/settle";
 
-const LIFE = { yearly: "매년 바뀔 수 있는 내용입니다", monthly: "자주 바뀌는 내용입니다", evergreen: "", stable: "" };
 
 export default async function SettleDetail({ id, base = "/settle", embed = false }) {
   const x = await settleGet(id);
@@ -18,7 +17,6 @@ export default async function SettleDetail({ id, base = "/settle", embed = false
         <div className="label" style={{ color: c.hue }}>{c.name} · {x.sub}</div>
         <h1 className="serif page-title">{x.title}</h1>
         <p className="lead-sum">{x.summary}</p>
-        <div className="pdate">확인한 날 {x.verified}{LIFE[x.shelf] ? ` · ${LIFE[x.shelf]}` : ""}</div>
 
         <figure className="shero">
           {x.cover ? <img src={`/api/cover/${x.id}`} alt="" /> : <SettleArt cat={x.category} hue={c.hue} tint={c.tint} />}
@@ -44,7 +42,7 @@ export default async function SettleDetail({ id, base = "/settle", embed = false
             </div>
           </div>
         )}
-        <p className="muted tiny" style={{ marginTop: 24 }}>사실 확인을 거쳤지만 제도와 요금은 바뀔 수 있습니다. 중요한 결정 전에는 공식 링크에서 최신 내용을 확인해 주세요.</p>
+        <p className="muted tiny" style={{ marginTop: 24 }}>제도와 요금은 바뀔 수 있습니다. 중요한 결정 전에는 공식 링크에서 최신 내용을 확인해 주세요.</p>
         {!embed && <Footer />}
       </main>
     </>

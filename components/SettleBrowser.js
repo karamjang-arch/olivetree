@@ -34,7 +34,6 @@ export default function SettleBrowser({ items, base = "/settle" }) {
               <div className="sbody">
                 <div className="ptitle">{i.title}</div>
                 <p className="psum">{i.summary}</p>
-                <div className="pdate">확인 {i.verified}</div>
               </div>
             </Link>
           );
