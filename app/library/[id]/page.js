@@ -10,7 +10,7 @@ import { PostCard } from "../../../components/BlogBrowser";
 import { libGet, libAll } from "../../../lib/library";
 import { blogList } from "../../../lib/content";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }) {
   const { id } = await params;

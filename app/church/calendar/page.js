@@ -3,7 +3,7 @@ import Footer from "../../../components/Footer";
 import ChurchCalendar from "../../../components/ChurchCalendar";
 import { churchCalendar } from "../../../lib/content";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 export default async function Cal() {
   const { items, today } = await churchCalendar();
   return (

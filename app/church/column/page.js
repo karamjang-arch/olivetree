@@ -3,7 +3,7 @@ import Footer from "../../../components/Footer";
 import BlogBrowser from "../../../components/BlogBrowser";
 import { churchColumns, cardDecks } from "../../../lib/content";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 export default async function Column() {
   const [all, decks] = await Promise.all([churchColumns(), cardDecks()]);
   const ids = new Set(all.map((x) => x.id));

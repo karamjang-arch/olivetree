@@ -9,7 +9,7 @@ import { familyTrips } from "../../lib/trip";
 import { libAll } from "../../lib/library";
 import { blogList, blogEvents, blogLinks, todayKey, cardDecks } from "../../lib/content";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 export const metadata = { title: "블로그 · Olive Tree" };
 
 export default async function BlogHome() {

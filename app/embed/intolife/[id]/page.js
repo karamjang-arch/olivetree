@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import IntoLife from "../../../../components/IntoLife";
 import { getSermon, intoLifeList } from "../../../../lib/content";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 export const metadata = { title: "인투 라이프", robots: { index: false, follow: false } };
 
 export default async function Page({ params }) {

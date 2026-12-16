@@ -8,5 +8,5 @@ export async function GET(req) {
   if (!u) return new Response(null, { status: 404 });
   const r = await fetch(u, { cache: "no-store" });
   if (!r.ok) return new Response(null, { status: 502 });
-  return new Response(r.body, { headers: { "Content-Type": r.headers.get("content-type") || "image/png", "Cache-Control": "public, max-age=600, s-maxage=600" } });
+  return new Response(r.body, { headers: { "Content-Type": r.headers.get("content-type") || "image/png", "Cache-Control": "public, max-age=600, s-maxage=21600" } });
 }

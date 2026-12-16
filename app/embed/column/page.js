@@ -1,7 +1,7 @@
 import { PostCard } from "../../../components/BlogBrowser";
 import { churchColumns } from "../../../lib/content";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 export const metadata = { title: "칼럼", robots: { index: false, follow: false } };
 
 export default async function Column({ searchParams }) {

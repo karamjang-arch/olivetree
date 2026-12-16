@@ -4,7 +4,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import { getD6 } from "../../../lib/content";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default async function D6Page({ params }) {
   const { id } = await params;

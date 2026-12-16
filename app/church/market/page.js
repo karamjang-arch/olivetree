@@ -2,7 +2,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import { gsMarket } from "../../../lib/gsite";
 
-export const revalidate = 600;
+export const revalidate = 21600;
 const Line = ({ t }) => {
   const parts = t.split(/(\[\[[^\]]+\]\])/g);
   return <p>{parts.map((p, i) => { const m = p.match(/^\[\[([^|]+)\|(.*)\]\]$/); return m ? <a key={i} href={m[1].startsWith("http") ? m[1] : `mailto:${m[1].replace(/^mailto:/, "")}`} target="_blank" rel="noopener">{m[2] || m[1]}</a> : p; })}</p>;

@@ -9,7 +9,7 @@ import { PAGES } from "../../lib/church";
 import { WeekStrip } from "../../components/ChurchCalendar";
 import { churchCalendar } from "../../lib/content";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 
 export default async function Home() {
   const { items, today } = await churchCalendar();

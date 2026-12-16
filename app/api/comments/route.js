@@ -26,7 +26,7 @@ export async function GET(req) {
   const target = new URL(req.url).searchParams.get("target") || "";
   if (!OK.test(target) || !hasNotion()) return json({ comments: [] });
   try {
-    return json({ comments: await notionComments(target) }, 200, { "Cache-Control": "public, s-maxage=20, stale-while-revalidate=60" });
+    return json({ comments: await notionComments(target) }, 200, { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=60" });
   } catch {
     return json({ comments: [] });
   }

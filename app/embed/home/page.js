@@ -1,7 +1,7 @@
 import { intoLifeCurrent, sermonFeatured, upcomingPosters, columnPicks, fmtDate } from "../../../lib/content";
 import { PAGES } from "../../../lib/church";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 export const metadata = { title: "이번 주", robots: { index: false, follow: false } };
 
 const clean = (t = "") => t.replace(/\s*\\?\|\s*/g, " | ");

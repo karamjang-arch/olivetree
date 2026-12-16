@@ -4,7 +4,7 @@ import Footer from "../../../components/Footer";
 import { d6List } from "../../../lib/content";
 import D6Filter from "../../../components/D6Filter";
 
-export const revalidate = 600;
+export const revalidate = 86400;
 export const metadata = { title: "암송 · Olive Tree" };
 
 export default async function Recitation() {

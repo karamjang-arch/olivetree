@@ -4,7 +4,7 @@ import EventCard from "../../components/EventCard";
 import { eventsNow, eventsArchive } from "../../lib/content";
 import EventArchive from "../../components/EventArchive";
 
-export const revalidate = 1800;
+export const revalidate = 86400;
 export const metadata = { title: "행사 갤러리", robots: { index: false, follow: false } };
 
 export default async function Events() {

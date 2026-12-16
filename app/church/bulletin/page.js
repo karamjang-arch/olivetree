@@ -2,7 +2,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import { gsBulletin } from "../../../lib/gsite";
 
-export const revalidate = 600;
+export const revalidate = 21600;
 export default async function Bulletin() {
   const imgs = await gsBulletin();
   const v = Math.floor(Date.now() / 600000);
