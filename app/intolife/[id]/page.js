@@ -4,7 +4,7 @@ import Footer from "../../../components/Footer";
 import IntoLife from "../../../components/IntoLife";
 import { getSermon, intoLifeList } from "../../../lib/content";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export default async function Page({ params }) {
   const { id } = await params;

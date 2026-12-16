@@ -9,7 +9,7 @@ import { blogList } from "../../../../lib/content";
 import { metaOf } from "../../../../lib/blog";
 import { tripMap } from "../../../../lib/trip";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export async function generateMetadata({ params }) {
   const name = decodeURIComponent((await params).name);

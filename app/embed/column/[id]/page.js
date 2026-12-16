@@ -1,7 +1,7 @@
 import { redirect, notFound } from "next/navigation";
 import { churchColumns } from "../../../../lib/content";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 // 교회 홈페이지 칼럼으로 체크된 글만 연다
 export default async function Col({ params }) {
   const { id } = await params;

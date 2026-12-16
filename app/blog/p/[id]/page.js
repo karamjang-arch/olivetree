@@ -13,7 +13,7 @@ import { BookCard } from "../../../../components/LibraryBrowser";
 import { libAll } from "../../../../lib/library";
 import { cardsFromBlocks } from "../../../../lib/cards";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export async function generateMetadata({ params }) {
   const { id } = await params;

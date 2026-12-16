@@ -7,7 +7,7 @@ import { when } from "../../../components/EventCard";
 import { eventGet, todayKey } from "../../../lib/content";
 import { applyOpen } from "../../../lib/apply";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 export const metadata = { robots: { index: false, follow: false } };
 
 export default async function Ev({ params }) {

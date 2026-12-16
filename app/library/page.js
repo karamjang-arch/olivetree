@@ -5,7 +5,7 @@ import BookCover from "../../components/BookCover";
 import LibraryBrowser from "../../components/LibraryBrowser";
 import { libAll } from "../../lib/library";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 export const metadata = { title: "서재 · Olive Tree", description: "함께 읽고 싶은 책과 우리가 쓴 책" };
 
 export default async function Library() {

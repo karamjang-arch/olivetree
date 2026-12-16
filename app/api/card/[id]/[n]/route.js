@@ -26,7 +26,7 @@ export async function GET(req, { params }) {
   if (!/^[0-9a-f]{32}$/.test(id)) return new Response(null, { status: 404 });
   const p = await getBlogPost(id);
   const cards = p ? cardsFromBlocks(p.blocks) : [];
-  const cache = "public, max-age=300, s-maxage=300, stale-while-revalidate=86400";
+  const cache = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
   const day = (p?.created || "").slice(0, 10);
   if (n === "zip") {
     if (!cards.length) return new Response(null, { status: 404 });
