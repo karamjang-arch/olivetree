@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { Suspense } from "react";
 import Link from "next/link";
 import Footer from "../../../components/Footer";
