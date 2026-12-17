@@ -20,7 +20,7 @@ export default async function HoneyPage({ params }) {
   const { date } = await params;
   const day = await getHoneyDay(date);
   if (!day) notFound();
-  const [audio, cards, events, links] = await Promise.all([honeyAudio(date), honeyMemoryCards(date, day.memory), calendarEvents(), honeyCalendarLinks()]);
+  const [audio, cards, events, links] = await Promise.all([honeyAudio(date), honeyMemoryCards(date, day.memory, day.passage), calendarEvents(), honeyCalendarLinks()]);
   const { prev, next } = await honeyNeighbors(date);
   const chapters = chaptersFor(day.passage);
 
