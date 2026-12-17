@@ -2,6 +2,8 @@ import SettleDetail from "../../../../components/SettleDetail";
 
 export const metadata = { robots: { index: false } };
 export const revalidate = 86400;
+// 미리 만들지 않고, 처음 열릴 때 한 번 만들어 보관한다(빈 목록 = 요청 때마다 다시 그리지 않음)
+export async function generateStaticParams() { return []; }
 
 export default async function SettleEmbedItem({ params }) {
   const { id } = await params;

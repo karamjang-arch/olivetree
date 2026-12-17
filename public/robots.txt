@@ -1,7 +1,11 @@
 User-agent: *
 Disallow: /grammar
 Disallow: /grammar/
+Disallow: /api/
+Disallow: /embed/
 
 User-agent: Googlebot
 Disallow: /grammar
 Disallow: /grammar/
+Disallow: /api/
+Disallow: /embed/

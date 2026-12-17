@@ -5,6 +5,8 @@ import Footer from "../../../components/Footer";
 import { getD6 } from "../../../lib/content";
 
 export const revalidate = 86400;
+// 미리 만들지 않고, 처음 열릴 때 한 번 만들어 보관한다(빈 목록 = 요청 때마다 다시 그리지 않음)
+export async function generateStaticParams() { return []; }
 
 export default async function D6Page({ params }) {
   const { id } = await params;
