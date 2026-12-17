@@ -48,11 +48,11 @@ export default async function HoneyPage({ params }) {
           <div className="panel t-text">
             <h3>오늘의 본문 · 개역개정</h3>
             {chapters.map((c) => (
-              <details key={`${c.book}${c.chapter}`} className="chap">
+              <details key={`${c.book}${c.chapter}`} className="chap" id={`ch-${c.book}-${c.chapter}`}>
                 <summary>{c.book} {c.chapter}장</summary>
                 <p className="scripture">
                   {c.verses.map((t, i) => (
-                    <span key={i}><sup>{i + 1}</sup>{t} </span>
+                    <span key={i} id={`v-${c.book}-${c.chapter}-${i + 1}`}><sup>{i + 1}</sup>{t} </span>
                   ))}
                 </p>
               </details>

@@ -1778,3 +1778,4 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 .gr-speak-btn:hover{opacity:.7}
 .gr-speak-btn.playing{color:var(--navy)}
 .gr-slow-btn{font-size:12px;width:auto;padding:0 10px}
+.scripture span.vhl{background:#fff1b8;border-radius:4px;transition:background .6s}

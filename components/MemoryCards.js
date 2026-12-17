@@ -1,4 +1,5 @@
 import Link from "next/link";
+import VerseJump from "./VerseJump";
 
 export default function MemoryCards({ cards }) {
   return (
@@ -8,12 +9,12 @@ export default function MemoryCards({ cards }) {
           <>
             <div className="mref">{c.ref}</div>
             <div className="mtext">{c.text}</div>
-            {c.id && <span className="more">새김D6 자세히 →</span>}
+            <span className="more">{c.id ? "새김D6 자세히 →" : "본문에서 보기 →"}</span>
           </>
         );
         return c.id
           ? <Link key={c.ref} href={`/d6/${c.id}`} className="card mcard">{inner}</Link>
-          : <div key={c.ref} className="card mcard static">{inner}</div>;
+          : <VerseJump key={c.ref} refText={c.ref} className="card mcard">{inner}</VerseJump>;
       })}
     </div>
   );
