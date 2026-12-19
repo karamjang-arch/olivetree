@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
 import Comments from "../../../components/Comments";
 import Footer from "../../../components/Footer";
-import { getSermon, fmtDate } from "../../../lib/content";
+import { getSermon, sermonD6Cards, fmtDate } from "../../../lib/content";
+import QuestionList from "../../../components/QuestionList";
+import MemoryCards from "../../../components/MemoryCards";
 
 export const revalidate = 86400;
 // 미리 만들지 않고, 처음 열릴 때 한 번 만들어 보관한다(빈 목록 = 요청 때마다 다시 그리지 않음)
@@ -13,6 +15,7 @@ export default async function SermonPage({ params }) {
   const { id } = await params;
   const s = await getSermon(id);
   if (!s) notFound();
+  const d6 = await sermonD6Cards(s.d6);
 
   return (
     <>
@@ -28,12 +31,35 @@ export default async function SermonPage({ params }) {
           </div>
         )}
 
+        {s.scripture && (
+          <div className="panel t-read il-bible">
+            <h3>본문 <small>{s.scripture.head || s.passage}</small></h3>
+            <ol className="il-verses">
+              {s.scripture.verses.map((v, i) => v.sub ? <li key={i} className="il-sub">{v.t}</li> : <li key={i}><sup>{v.n}</sup>{v.t}</li>)}
+            </ol>
+          </div>
+        )}
+
         {s.summary && <div className="panel t-read"><h3>설교 요약</h3><p>{s.summary}</p></div>}
 
         {s.questions?.length > 0 && (
           <div className="panel t-memory">
             <h3>적용 질문</h3>
-            <ol>{s.questions.map((q, i) => <li key={i}>{q}</li>)}</ol>
+            <div className="il-q"><QuestionList questions={s.questions} prefix="" /></div>
+          </div>
+        )}
+
+        {s.prayers?.length > 0 && (
+          <div className="panel t-read">
+            <h3>기도제목</h3>
+            <ol className="prayers">{s.prayers.map((p, i) => <li key={i}>{p}</li>)}</ol>
+          </div>
+        )}
+
+        {d6.length > 0 && (
+          <div className="panel t-memory" id="memory">
+            <h3>새김D6 암송</h3>
+            <MemoryCards cards={d6} />
           </div>
         )}
 

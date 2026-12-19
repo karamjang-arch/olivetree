@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TextSize from "./TextSize";
+import QuestionList from "./QuestionList";
 import { fmtDate } from "../lib/content";
 
 // 인투 라이프: 주일설교 노션 페이지(영상·본문·요약·나눔 질문·PDF)를 큰 글씨로
@@ -40,7 +41,7 @@ export default function IntoLife({ s, base = "/intolife", past = [], embed = fal
       {s.questions?.length > 0 && (
         <section className="il-card il-q">
           <h2>함께 나눌 질문</h2>
-          <ol>{s.questions.map((q, i) => <li key={i}><span className="n">Q{i + 1}</span><p>{q}</p></li>)}</ol>
+          <QuestionList questions={s.questions} />
         </section>
       )}
 

@@ -1,3 +1,4 @@
+import { groupQuestions } from "../../../components/QuestionList";
 import { intoLifeCurrent, sermonFeatured, upcomingPosters, columnPicks, fmtDate } from "../../../lib/content";
 import { PAGES } from "../../../lib/church";
 
@@ -19,7 +20,7 @@ export default async function Home() {
           <small>INTO LIFE · 선포된 말씀, 삶이 되다</small>
           <b className="il-brand">인투 라이프</b>
           <b>{il ? clean(il.title) : "이번 주 말씀 나눔"}</b>
-          <em>{il ? `${il.passage} · 나눔 질문 ${il.questions?.length || 0}개` : "소그룹 나눔"}</em>
+          <em>{il ? `${il.passage} · 나눔 질문 ${groupQuestions(il.questions).length}개` : "소그룹 나눔"}</em>
           <span className="go">이번 주 나눔 열기 →</span>
         </a>
         <a href={PAGES.sermon} target="_top" className="ch-card sm" style={sunday?.video ? { backgroundImage: `linear-gradient(180deg,rgba(15,42,71,.55),rgba(15,42,71,.92)),url(https://i.ytimg.com/vi/${sunday.video}/hqdefault.jpg)` } : undefined}>

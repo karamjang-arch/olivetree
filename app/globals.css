@@ -1779,3 +1779,8 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 .gr-speak-btn.playing{color:var(--navy)}
 .gr-slow-btn{font-size:12px;width:auto;padding:0 10px}
 .scripture span.vhl{background:#fff1b8;border-radius:4px;transition:background .6s}
+/* 나눔 질문 묶음(1 도입 / 2 관찰·해석 …) */
+.qlist .qitems{display:flex;flex-direction:column;gap:.45em;flex:1}
+.qlist .qitems p{margin:0}
+.qlist .qlabel{display:inline-block;font-size:.78em;font-weight:800;color:var(--deep2,#4a5a3c);background:rgba(120,140,90,.12);border-radius:6px;padding:0 .45em;margin-right:.45em;vertical-align:.08em}
+.prayers{padding-left:1.3em}.prayers li{margin:.35em 0;line-height:1.7}
