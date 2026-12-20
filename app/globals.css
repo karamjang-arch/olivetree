@@ -1784,3 +1784,7 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 .qlist .qitems p{margin:0}
 .qlist .qlabel{display:inline-block;font-size:.78em;font-weight:800;color:var(--deep2,#4a5a3c);background:rgba(120,140,90,.12);border-radius:6px;padding:0 .45em;margin-right:.45em;vertical-align:.08em}
 .prayers{padding-left:1.3em}.prayers li{margin:.35em 0;line-height:1.7}
+/* 영상이 올라오기 전: 노션 커버(설교 썸네일) */
+.sthumb{margin:0 0 18px}
+.sthumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#1e3a2f}
+.sthumb figcaption{margin-top:6px;font-size:13px;color:#6b7463;text-align:center}

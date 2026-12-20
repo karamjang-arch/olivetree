@@ -15,10 +15,18 @@ export default function IntoLife({ s, base = "/intolife", past = [], embed = fal
         <div className="il-meta">{Number(y)}년 {fmtDate(s.date)} · {s.passage}{s.series ? ` · ${s.series}` : ""}</div>
       </header>
 
-      {s.video && (
+      {s.video ? (
         <section className="il-card">
           <h2>주일설교 영상</h2>
           <div className="video"><iframe src={`https://www.youtube.com/embed/${s.video}`} title={s.title} allowFullScreen loading="lazy" /></div>
+        </section>
+      ) : s.cover && (
+        <section className="il-card">
+          <h2>주일설교</h2>
+          <figure className="sthumb">
+            <img src={`/api/cover/${s.id}`} alt={s.title} />
+            <figcaption>설교 영상은 예배 후에 올라옵니다</figcaption>
+          </figure>
         </section>
       )}
 

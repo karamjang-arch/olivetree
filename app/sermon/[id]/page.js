@@ -25,10 +25,15 @@ export default async function SermonPage({ params }) {
         <h1 className="serif page-title">{s.title}</h1>
         <div className="date">{fmtDate(s.date)} · {s.passage} · {s.preacher}</div>
 
-        {s.video && (
+        {s.video ? (
           <div className="video">
             <iframe src={`https://www.youtube.com/embed/${s.video}`} title={s.title} allowFullScreen loading="lazy" />
           </div>
+        ) : s.cover && (
+          <figure className="sthumb">
+            <img src={`/api/cover/${s.id}`} alt={s.title} />
+            <figcaption>설교 영상은 예배 후에 올라옵니다</figcaption>
+          </figure>
         )}
 
         {s.scripture && (
