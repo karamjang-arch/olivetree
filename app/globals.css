@@ -1794,7 +1794,7 @@ html.church main.wrap:has(.reader,.cnview),html.church .sv-body:has(.reader,.cnv
 
 /* 행사 상세 (교회 홈피 창, 2026-12-26) */
 .album-row{margin:34px 0 6px;text-align:center}
-.album-btn,.post .album-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#24414a;color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:14px 28px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.album-btn,.post.md .album-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#24414a;color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:14px 28px;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .album-btn i{font-style:normal;transition:transform .2s}
 .album-btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(20,40,60,.55)}.album-btn:hover i{transform:translateX(3px)}
 .ev-post .ev-sec{display:flex;align-items:center;justify-content:center;gap:16px;margin:48px 0 20px;padding:0;border:0;font-size:21px;line-height:1.4;color:#0f2a47;text-align:center}
@@ -1814,8 +1814,8 @@ html:not(.church) .ev-detail .sv-ph .album-btn{margin:6px 0 10px}
 .ev-detail.xmas{--sc:#2c4a70;--evc:#2c4a70}
 html.church .ev-detail.xmas .sv-ph{background:
   radial-gradient(circle 1.6px at 46% 24%,#ffe9b8 0 1px,transparent 1.6px),radial-gradient(circle 1.4px at 57% 62%,#fff 0 .8px,transparent 1.4px),
-  radial-gradient(circle 2px at 66% 30%,#ffe9b8 0 1.2px,transparent 2px),radial-gradient(circle 1.4px at 38% 74%,#fff 0 .8px,transparent 1.4px),
-  radial-gradient(circle 1.6px at 73% 78%,#ffe9b8 0 1px,transparent 1.6px),radial-gradient(circle 1.4px at 30% 16%,#fff 0 .8px,transparent 1.4px),
+  radial-gradient(circle 2px at 66% 30%,#ffe9b8 0 1.2px,transparent 2px),
+  radial-gradient(circle 1.6px at 73% 78%,#ffe9b8 0 1px,transparent 1.6px),
   radial-gradient(circle 1.5px at 84% 60%,#fff 0 .9px,transparent 1.5px),
   radial-gradient(60% 130% at 88% 0%,rgba(244,205,130,.34),transparent 60%),linear-gradient(125deg,#101d33 0%,#233f63 58%,#3d6088 100%)}
 @media (max-width:820px){.ev-post .ev-sec{font-size:18px;gap:10px;margin:36px 0 16px}.ev-post .ev-prog{font-size:16.5px;margin-top:30px}}
