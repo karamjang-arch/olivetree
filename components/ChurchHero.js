@@ -1,14 +1,19 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { heroOn } from "../lib/church";
 
-export default function ChurchHero() {
+export default function ChurchHero({ today }) {
   const v = useRef(null);
   const [muted, setMuted] = useState(true);
+  const [day, setDay] = useState(today);
+  // 보관된 화면이 어제 것이어도 날짜가 바뀌면 맞는 영상을 고른다(웨스트라파예트 날짜 기준)
+  useEffect(() => { setDay(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Indianapolis" }).format(new Date())); }, []);
+  const hero = heroOn(day);
   const toggle = () => { const el = v.current; if (!el) return; el.muted = !el.muted; setMuted(el.muted); if (!el.muted) { el.currentTime = 0; el.play(); } };
   return (
     <section className="chh">
-      <div className="chh-v">
-        <video ref={v} src="/media/church-intro.mp4" poster="/media/church-intro.jpg" autoPlay muted loop playsInline preload="auto" onClick={toggle} />
+      <div className={`chh-v${hero.full ? " full" : ""}`}>
+        <video key={hero.src} ref={v} src={hero.src} poster={hero.poster} autoPlay muted loop playsInline preload="auto" onClick={toggle} />
         <button onClick={toggle}>{muted ? "소리 켜기" : "소리 끄기"}</button>
       </div>
       <div className="chh-t">
