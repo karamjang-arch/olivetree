@@ -89,6 +89,8 @@ function One({ b, anchors }) {
           {d.caption?.length > 0 && <figcaption><RT t={d.caption} /></figcaption>}
         </figure>
       );
+      // 구글 포토 앨범 주소는 긴 주소 대신 알아보기 쉬운 말로 보여 준다
+      if (b.type === "bookmark" && /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(url)) return <p><a href={url} target="_blank" rel="noreferrer">사진 전체 보기 (구글 포토) →</a></p>;
       return b.type === "bookmark" && url ? <p><a href={url} target="_blank" rel="noreferrer">{url}</a></p> : null;
     }
     case "table": {
