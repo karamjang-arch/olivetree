@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
-import Blocks from "../../../components/Blocks";
+import Blocks, { AlbumButton, isAlbum } from "../../../components/Blocks";
 import { when } from "../../../components/EventCard";
 import { eventGet, todayKey } from "../../../lib/content";
 import { applyOpen } from "../../../lib/apply";
@@ -16,17 +16,24 @@ export default async function Ev({ params }) {
   const { id } = await params;
   const e = await eventGet(id);
   if (!e) notFound();
+  const album = (e.blocks || []).map((b) => (b.type === "bookmark" ? b.bookmark?.url : "")).find(isAlbum);
+  const xmas = /성탄|크리스마스/.test(e.title); // 성탄 행사는 머리 섹션을 밤하늘 빛으로
   return (
     <>
       <Header />
-      <main className="wrap narrow ev-detail">
-        <Link href="/events" className="back">← 행사 갤러리</Link>
-        <div className="label">{when(e)}{e.cats.length ? ` · ${e.cats.join(" · ")}` : ""}</div>
-        <h1 className="serif page-title">{e.title}</h1>
+      <main className={`wrap narrow sv ev-detail${xmas ? " xmas" : ""}`} data-sec="life">
+        <div className="sv-ph">
+          <Link href="/events" className="back">← 행사 갤러리</Link>
+          <div className="label ev-when">{when(e)}{e.cats.length ? ` · ${e.cats.join(" · ")}` : ""}</div>
+          <h1 className="serif page-title">{e.title}</h1>
+          {album && <AlbumButton url={album} />}
+        </div>
+        <div className="sv-body">
         {e.cover && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={`/api/cover/${e.id}`} alt="" /></figure>}
         {e.apply && <ApplyBar e={e} open={applyOpen(e, todayKey())} />}
-        <article className="post md"><Blocks blocks={e.blocks} /></article>
+        <article className="post md ev-post"><Blocks blocks={e.blocks} ev /></article>
         {e.apply && applyOpen(e, todayKey()) && (e.blocks || []).length > 4 && <ApplyBar e={e} open />}
+        </div>
       </main>
       <Footer />
     </>

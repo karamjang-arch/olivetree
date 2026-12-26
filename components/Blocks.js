@@ -42,8 +42,19 @@ export const RT = ({ t = [] }) =>
     return <span key={i}>{n}</span>;
   });
 
-function One({ b, anchors }) {
+// 구글 포토 앨범 주소인지
+export const isAlbum = (url = "") => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(url);
+export const AlbumButton = ({ url }) => <a className="album-btn" href={url} target="_blank" rel="noreferrer">사진 전체 보기<i aria-hidden="true">→</i></a>;
+
+function One({ b, anchors, ev }) {
   const d = b[b.type];
+  if (ev) {
+    // 행사 화면: 「부서 · 곡 제목」 소제목은 표찰과 제목으로, 한 줄짜리 콜아웃은 구역 제목으로 보여 준다
+    const text = (d?.rich_text || []).map((x) => x.plain_text).join("").trim();
+    const cut = text.indexOf(" · ");
+    if (b.type === "heading_3" && cut > 0) return <h3 className="ev-prog"><em>{text.slice(0, cut)}</em><span>{text.slice(cut + 3)}</span></h3>;
+    if (b.type === "callout" && !b.kids?.length && text && text.length <= 40 && !text.includes("\n")) return <h2 className="ev-sec">{text}</h2>;
+  }
   switch (b.type) {
     case "paragraph": if (sermonIdOf(d.rich_text)) return <div className="scards"><SermonCard id={sermonIdOf(d.rich_text)} rt={d.rich_text} /></div>;
       return d.rich_text.length ? <p><RT t={d.rich_text} /></p> : <div className="gap" />;
@@ -89,8 +100,8 @@ function One({ b, anchors }) {
           {d.caption?.length > 0 && <figcaption><RT t={d.caption} /></figcaption>}
         </figure>
       );
-      // 구글 포토 앨범 주소는 긴 주소 대신 알아보기 쉬운 말로 보여 준다
-      if (b.type === "bookmark" && /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(url)) return <p><a href={url} target="_blank" rel="noreferrer">사진 전체 보기 (구글 포토) →</a></p>;
+      // 구글 포토 앨범 주소는 긴 주소 대신 버튼으로 보여 준다
+      if (b.type === "bookmark" && isAlbum(url)) return <div className="album-row"><AlbumButton url={url} /></div>;
       return b.type === "bookmark" && url ? <p><a href={url} target="_blank" rel="noreferrer">{url}</a></p> : null;
     }
     case "table": {
@@ -111,7 +122,7 @@ function One({ b, anchors }) {
 const imgSrc = (b) => b.image?.external?.url?.replace(/^https?:\/\/o-live-tree\.vercel\.app/, "") || `/api/img/${b.id.replace(/-/g, "")}`;
 
 // 연속된 목록 항목은 하나의 목록으로 묶는다
-export default function Blocks({ blocks, anchors }) {
+export default function Blocks({ blocks, anchors, ev }) {
   const out = [];
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
@@ -143,7 +154,7 @@ export default function Blocks({ blocks, anchors }) {
       }
       const Tag = type === "bulleted_list_item" ? "ul" : "ol";
       out.push(<Tag key={b.id}>{items.map((x) => <li key={x.id}><RT t={x[type].rich_text} />{x.kids && <Blocks blocks={x.kids} />}</li>)}</Tag>);
-    } else out.push(<One key={b.id} b={b} anchors={anchors} />);
+    } else out.push(<One key={b.id} b={b} anchors={anchors} ev={ev} />);
   }
   return <>{out}</>;
 }
