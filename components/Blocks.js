@@ -44,6 +44,8 @@ export const RT = ({ t = [] }) =>
 
 // 구글 포토 앨범 주소인지
 export const isAlbum = (url = "") => /^https:\/\/photos\.(app\.goo\.gl|google\.com)\//.test(url);
+// 구글 신청서 주소인지
+export const isForm = (url = "") => /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(url);
 export const AlbumButton = ({ url }) => <a className="album-btn" href={url} target="_blank" rel="noreferrer">사진 전체 보기<i aria-hidden="true">→</i></a>;
 
 function One({ b, anchors, ev }) {
@@ -101,6 +103,7 @@ function One({ b, anchors, ev }) {
         </figure>
       );
       // 구글 포토 앨범 주소는 긴 주소 대신 버튼으로 보여 준다
+      if (b.type === "bookmark" && ev && isForm(url)) return null; // 행사 화면은 위아래 「신청하기」 띠로 보여 준다
       if (b.type === "bookmark" && isAlbum(url)) return <div className="album-row"><AlbumButton url={url} /></div>;
       return b.type === "bookmark" && url ? <p><a href={url} target="_blank" rel="noreferrer">{url}</a></p> : null;
     }

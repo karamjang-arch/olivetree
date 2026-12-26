@@ -13,7 +13,7 @@ export default function EventCard({ e, today }) {
   return (
     <Link href={`/events/${e.id}`} className={`ev-card${past ? " past" : ""}`}>
       <div className="ev-img">
-        {e.cover ? <img src={`/api/cover/${e.id}`} alt="" loading="lazy" /> : <div className="ev-ph"><span>{e.title.slice(0, 2)}</span></div>}
+        {e.cover ? <img src={`/api/cover/${e.id}`} alt="" loading="lazy" /> : e.poster ? <img src={`/api/poster/${e.id}`} alt="" loading="lazy" /> : <div className="ev-ph"><span>{e.title.slice(0, 2)}</span></div>}
         <em className={`ev-badge${past ? " gray" : ""}`}>{badge}</em>
         {applyOpen(e, today) && <em className="ev-badge ev-open">신청 중</em>}
       </div>
