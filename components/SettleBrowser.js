@@ -26,7 +26,7 @@ export default function SettleBrowser({ items, base = "/settle" }) {
         {list.map((i) => {
           const c = settleCat(i.category);
           return (
-            <Link key={i.id} href={`${base}/${i.id}`} className="card scard" style={{ "--hue": c.hue, "--tint": c.tint }}>
+            <Link key={i.id} href={`${base}/${i.id}`} prefetch={false} className="card scard" style={{ "--hue": c.hue, "--tint": c.tint }}>
               {i.cover
                 ? <img className="sart" src={`/api/cover/${i.id}`} alt="" loading="lazy" />
                 : <SettleArt cat={i.category} hue={c.hue} tint={c.tint} />}

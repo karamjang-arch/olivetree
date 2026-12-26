@@ -13,7 +13,7 @@ export default function MemoryCards({ cards }) {
           </>
         );
         return c.id
-          ? <Link key={c.ref} href={`/d6/${c.id}`} className="card mcard">{inner}</Link>
+          ? <Link key={c.ref} href={`/d6/${c.id}`} prefetch={false} className="card mcard">{inner}</Link>
           : <VerseJump key={c.ref} refText={c.ref} className="card mcard">{inner}</VerseJump>;
       })}
     </div>

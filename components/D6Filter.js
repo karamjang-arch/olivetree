@@ -25,9 +25,10 @@ export default function D6Filter({ cards }) {
         )}
         <div className="d6f-n">{list.length}개의 말씀</div>
       </div>
+      {/* 목록이 수백 개라, 눌렀을 때만 상세를 불러온다(prefetch 끔) */}
       <div className="mcards grid">
         {list.map((c) => (
-          <Link key={c.id} href={`/d6/${c.id}`} className="card mcard">
+          <Link key={c.id} href={`/d6/${c.id}`} prefetch={false} className="card mcard">
             <div className="mref">{c.ref}{c.topics?.[0] && <small> · {c.topics[0]}</small>}</div>
             <div className="mtext">{c.text}</div>
             <span className="more">새김D6 자세히 <em>→</em></span>
