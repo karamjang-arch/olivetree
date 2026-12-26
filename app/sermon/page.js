@@ -6,7 +6,7 @@ import SermonBrowser from "../../components/SermonBrowser";
 import { thumbBg } from "../../lib/thumb";
 import { sermonList, sermonFeatured, sermonCalendarLinks, calendarEvents, todayKey, fmtDate } from "../../lib/content";
 
-export const metadata = { title: "설교 · Olive Tree" };
+export const metadata = { title: "설교" };
 export const revalidate = 86400;
 
 function Feature({ label, s }) {

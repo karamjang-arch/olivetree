@@ -5,7 +5,7 @@ import GospelTabs from "../../components/GospelTabs";
 import { allBooks } from "../../lib/books";
 import { FORMS } from "../../lib/church";
 
-export const metadata = { title: "가스펠 스토리 · Olive Tree" };
+export const metadata = { title: "가스펠 스토리" };
 
 export default function GospelStory() {
   const books = allBooks().filter((b) => b.series === "story");

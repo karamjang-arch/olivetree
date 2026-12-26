@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Suspense } from "react";
 import NavProgress from "../components/NavProgress";
+import BrandTitle from "../components/BrandTitle";
 
 export const metadata = {
   metadataBase: new URL("https://o-live-tree.vercel.app"),
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Suspense fallback={null}><NavProgress /></Suspense>
+        <BrandTitle />
         {children}
       </body>
     </html>

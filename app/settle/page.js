@@ -3,7 +3,7 @@ import Footer from "../../components/Footer";
 import SettleBrowser from "../../components/SettleBrowser";
 import { settleAll } from "../../lib/settle";
 
-export const metadata = { title: "정착 · Olive Tree" };
+export const metadata = { title: "정착" };
 
 export const revalidate = 86400;
 

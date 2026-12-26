@@ -4,7 +4,7 @@ import IntoLife from "../../components/IntoLife";
 import { intoLifeCurrent, intoLifeList } from "../../lib/content";
 
 export const revalidate = 86400;
-export const metadata = { title: "인투 라이프 · Olive Tree" };
+export const metadata = { title: "인투 라이프" };
 
 export default async function Page() {
   const [s, list] = await Promise.all([intoLifeCurrent(), intoLifeList()]);

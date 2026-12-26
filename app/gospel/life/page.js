@@ -4,7 +4,7 @@ import Footer from "../../../components/Footer";
 import GospelTabs from "../../../components/GospelTabs";
 import { allBooks } from "../../../lib/books";
 
-export const metadata = { title: "가스펠 라이프 · Olive Tree" };
+export const metadata = { title: "가스펠 라이프" };
 
 export default function GospelLife() {
   const books = allBooks().filter((b) => b.series === "life");

@@ -1822,3 +1822,19 @@ html.church .ev-detail.xmas .sv-ph{background:
 
 /* 첫 화면 기간 한정 영상: 16:9 그대로 */
 .chh-v.full{aspect-ratio:16/9}
+
+/* 표어 칸: Walk in Him 2027 (2027-01-01부터) */
+.hx-hero.walk{background:#1d2f4c;place-items:center start;text-align:left}
+.hx-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform-origin:72% 45%;animation:hxwalk 24s ease-in-out infinite alternate}
+@keyframes hxwalk{to{transform:scale(1.06)}}
+.hx-hero.walk::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,33,56,.82) 0%,rgba(20,33,56,.55) 42%,transparent 66%)}
+.hx-hero.walk .hx-txt{padding:40px 20px 40px 64px;max-width:640px}
+.hx-hero.walk .hx-kick{letter-spacing:.3em;color:#e8c987}
+.hx-hero.walk .hx-txt p{color:#f1ece0}.hx-hero.walk .hx-ref{color:#e8c987}
+@media (max-width:760px){
+  .hx-hero.walk,.cx-rooted .hx-hero.walk{min-height:500px;place-items:start center;text-align:center}
+  .hx-hero.walk .hx-img{top:auto;bottom:0;height:66%;object-position:76% 100%;transform-origin:50% 40%}
+  .hx-hero.walk::after{background:linear-gradient(180deg,#1d2f4c 34%,rgba(29,47,76,.55) 50%,transparent 66%)}
+  .hx-hero.walk .hx-txt{padding:36px 18px 0}
+}
+@media (max-width:760px){.hx-hero.walk .hx-txt p{max-width:none;font-size:14px}.hx-hero.walk .hx-txt p br{display:inline}.hx-hero.walk::after{background:linear-gradient(180deg,#1d2f4c 40%,rgba(29,47,76,.55) 56%,transparent 72%)}.hx-hero.walk .hx-img{height:60%}}

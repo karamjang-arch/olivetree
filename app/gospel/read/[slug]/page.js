@@ -5,7 +5,7 @@ import { getBook } from "../../../../lib/books";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const b = getBook(slug);
-  return { title: b ? `${b.ko.title} · Olive Tree` : "Olive Tree" };
+  return { title: b ? `${b.ko.title}` : "Olive Tree" };
 }
 
 export default async function Reader({ params, searchParams }) {

@@ -20,7 +20,7 @@ export default async function Home() {
         <ChurchHero today={today} />
         <section className="cx-sec cx-pn"><div className="cx-h"><small>THIS WEEK</small><h2>이번 주 퍼듀교회</h2></div><Week /><div className="cx-wk"><div className="cx-wkh"><b>이번 주 일정</b><Link href={PAGES.calendar}>전체 달력 보기 <span>→</span></Link></div><WeekStrip items={items} today={today} /></div></section>
         <section className="cx-sec cx-pn sand"><div><div className="cx-h"><small>QUICK LINKS</small><h2>바로가기</h2></div><Links /></div></section>
-        <section className="cx-sec cx-rooted"><IntroVideo part="rooted" /></section>
+        <section className="cx-sec cx-rooted"><IntroVideo part="rooted" today={today} /></section>
         <section className="cx-sec">
           <Link href={PAGES.missionfund} className="cx-mf">
             <img src="/church/mf-banner.jpg" alt="" />

@@ -17,7 +17,7 @@ export async function generateStaticParams() { return []; }
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const b = await libGet(id);
-  return b ? { title: `${b.title} · 서재 · Olive Tree`, description: b.line } : { title: "서재 · Olive Tree" };
+  return b ? { title: `${b.title} · 서재`, description: b.line } : { title: "서재" };
 }
 
 const headOf = (blocks) => blocks.filter((x) => x.type === "heading_2" || x.type === "heading_1").map((x) => (x[x.type].rich_text || []).map((t) => t.plain_text).join(""));

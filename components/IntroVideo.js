@@ -1,10 +1,15 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { themeOn } from "../lib/church";
 
 // 교회 첫 화면: 표어(모션) → 소개 → 소개 영상(무음 자동 반복, 누르면 소리)
-export default function IntroVideo({ part = "all" }) {
+export default function IntroVideo({ part = "all", today }) {
   const v = useRef(null);
   const [muted, setMuted] = useState(true);
+  const [day, setDay] = useState(today);
+  // 보관된 화면이 어제 것이어도 오늘 날짜(웨스트라파예트)에 맞는 표어를 보여 준다
+  useEffect(() => { setDay(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Indianapolis" }).format(new Date())); }, []);
+  const th = themeOn(day);
   const toggle = () => {
     const el = v.current; if (!el) return;
     el.muted = !el.muted; setMuted(el.muted);
@@ -12,20 +17,24 @@ export default function IntroVideo({ part = "all" }) {
   };
   return (
     <main className={`hx part-${part}`}>
-      {part !== "video" && <section className="hx-hero">
+      {part !== "video" && <section className={`hx-hero ${th.cls}`}>
+        {th.img ? <img className="hx-img" src={th.img} alt="" loading="lazy" /> : <>
         <svg className="hx-rings" viewBox="0 0 400 400" aria-hidden="true">
           {[60, 110, 160, 200].map((r) => <circle key={r} cx="200" cy="200" r={r} />)}
           <circle className="dot" cx="200" cy="40" r="3" /><circle className="dot" cx="40" cy="200" r="3" /><circle className="dot" cx="320" cy="320" r="3" />
         </svg>
         <div className="hx-glow" aria-hidden="true" />
-        <div className="hx-txt">
-          <div className="hx-kick">믿음에 굳게 서서</div>
-          <h1>Rooted 2026</h1>
-          <p>그 안에 뿌리를 박으며 세움을 받아 교훈을 받은 대로{" "}<br />믿음에 굳게 서서 감사함을 넘치게 하라</p>
-          <div className="hx-ref">골로새서 2:7</div>
+        </>}
+        <div className="hx-txt" key={th.title}>
+          <div className="hx-kick">{th.kick}</div>
+          <h1>{th.title}</h1>
+          <p>{th.lines[0]}{" "}<br />{th.lines[1]}</p>
+          <div className="hx-ref">{th.ref}</div>
         </div>
+        {!th.img && <>
         <svg className="hx-wave a" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 20 400 20 600 55 C800 90 1000 90 1200 50 L1200 120 L0 120Z" /></svg>
         <svg className="hx-wave b" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C250 40 450 95 700 70 C900 50 1050 40 1200 65 L1200 120 L0 120Z" /></svg>
+        </>}
       </section>}
 
       {part === "all" && <section className="hx-intro">
