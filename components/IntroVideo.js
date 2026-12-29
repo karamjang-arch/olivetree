@@ -18,7 +18,7 @@ export default function IntroVideo({ part = "all", today }) {
   return (
     <main className={`hx part-${part}`}>
       {part !== "video" && <section className={`hx-hero ${th.cls}`}>
-        {th.img ? <img className="hx-img" src={th.img} alt="" loading="lazy" /> : <>
+        {th.img ? <WalkArt img={th.img} /> : <>
         <svg className="hx-rings" viewBox="0 0 400 400" aria-hidden="true">
           {[60, 110, 160, 200].map((r) => <circle key={r} cx="200" cy="200" r={r} />)}
           <circle className="dot" cx="200" cy="40" r="3" /><circle className="dot" cx="40" cy="200" r="3" /><circle className="dot" cx="320" cy="320" r="3" />
@@ -27,8 +27,9 @@ export default function IntroVideo({ part = "all", today }) {
         </>}
         <div className="hx-txt" key={th.title}>
           <div className="hx-kick">{th.kick}</div>
-          <h1>{th.title}</h1>
+          <h1>{th.title}{th.year && <span>{th.year}</span>}</h1>
           <p>{th.lines[0]}{" "}<br />{th.lines[1]}</p>
+          {th.en && <p className="hx-en" lang="en">{th.en[0]}{" "}<br />{th.en[1]}</p>}
           <div className="hx-ref">{th.ref}</div>
         </div>
         {!th.img && <>
@@ -55,5 +56,26 @@ export default function IntroVideo({ part = "all", today }) {
         <button onClick={toggle} className="iv-btn">{muted ? "소리 켜기" : "소리 끄기"}</button>
       </section>}
     </main>
+  );
+}
+
+// 2027 표어 그림: 화면에 들어오면 빈 길 위에 샌들과 담요가, 이어서 배낭과 운동화가 놓인다. 그 뒤로는 가운데 빛만 은은하게 숨 쉰다.
+function WalkArt({ img }) {
+  const el = useRef(null);
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) { setGo(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setGo(true); io.disconnect(); } }, { threshold: 0.45 });
+    io.observe(el.current);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <svg ref={el} className={`hx-img${go ? " go" : ""}`} viewBox="0 0 2576 1449" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><radialGradient id="wk-glow"><stop offset="0" stopColor="#fff6d6" stopOpacity=".95" /><stop offset=".45" stopColor="#ffe9b0" stopOpacity=".5" /><stop offset="1" stopColor="#ffe3a0" stopOpacity="0" /></radialGradient></defs>
+      <image href={img} width="2576" height="1449" />
+      <image className="wk-i a" href="/media/walk-in-him-1.webp" x="1735" y="1090" width="480" height="359" />
+      <image className="wk-i b" href="/media/walk-in-him-2.webp" x="2005" y="990" width="345" height="459" />
+      <circle className="wk-glow" cx="1895" cy="780" r="430" fill="url(#wk-glow)" />
+    </svg>
   );
 }
