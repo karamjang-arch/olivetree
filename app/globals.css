@@ -1982,3 +1982,4 @@ html.church .ev-detail.xmas .sv-ph{background:
 .sv-facts div{display:grid;grid-template-columns:72px 1fr;gap:10px}.sv-facts dt{font-weight:700;color:#2f8481}.sv-facts dd{margin:0;color:#24382d}
 .sv-priv{margin:0;color:#8a8f80;font-size:13.5px}
 @media (max-width:700px){.sv-list{grid-template-columns:1fr 1fr}.sv-open{padding:18px}.sv .pf fieldset.n2{grid-template-columns:1fr 1fr}}
+.sv-bap{display:flex;flex-direction:column;gap:8px;color:#1f2f2b}.sv-bap .pf-chk input{width:18px;height:18px;accent-color:#2f8481}

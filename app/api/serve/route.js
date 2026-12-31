@@ -28,7 +28,7 @@ export async function POST(req) {
   if (!f.name) return json({ error: "이름을 적어 주세요." }, 400);
   if (!f.phone) return json({ error: "연락처를 적어 주세요." }, 400);
   if (!SERVE_DEPTS.includes(f.dept)) return json({ error: "소속부서를 골라 주세요." }, 400);
-  if (!SERVE_BAPTISM.includes(f.baptism)) return json({ error: "세례 유무를 골라 주세요." }, 400);
+  if (!SERVE_BAPTISM.includes(f.baptism)) return json({ error: "세례교인만 신청하실 수 있습니다." }, 400);
   if (!SERVE_INSTR.includes(f.kind)) return json({ error: "관악기와 현악기 가운데 골라 주세요." }, 400);
   if (!f.instrument) return json({ error: "악기 이름을 적어 주세요." }, 400);
   try { await notionAddServe(f); hits.set(ip, now); await notify(f.ministry, f.name); return json({ ok: true }); }
