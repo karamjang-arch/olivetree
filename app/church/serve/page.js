@@ -17,11 +17,16 @@ export default function Serve() {
           <h2>2027 섬김의 자리</h2>
           <ul className="sv-list">
             {SERVE_LIST.map((x) => {
-              const body = (<><b>{x.t}{x.isNew && <i>NEW</i>}</b>{x.d && <span>{x.d}</span>}{x.href && <em>신청하기 ↓</em>}</>);
+              const body = (<><b>{x.t}{x.isNew && <i>NEW</i>}</b>{x.d && <span>{x.d}</span>}<em>신청하기 ↓</em></>);
               return <li key={x.t} className={x.href ? "go" : ""}>{x.href ? <a href={x.href}>{body}</a> : <div>{body}</div>}</li>;
             })}
           </ul>
-          <p className="sv-ask">지금 홈페이지에서 신청을 받는 사역은 블리스 앙상블입니다. 다른 사역은 각 부서 담당자나 목회자에게 말씀해 주세요.</p>
+          <p className="sv-ask">블리스 앙상블은 맨 아래에서 따로 신청하시고, 나머지 사역은 바로 아래 폼 하나로 신청하시면 됩니다.</p>
+        </section>
+        <section className="sv sv-open" id="apply">
+          <div className="sv-head"><i>신청</i><h2>1인 1사역 신청</h2><span>한 분이 한 사역 이상!</span></div>
+          <p className="sv-lede">섬기실 사역을 고르고 이름과 연락처를 남겨 주세요. 담당자가 연락을 드립니다.</p>
+          <ServeForm ministry="general" />
         </section>
         <section className="sv sv-open" id="bliss">
           <div className="sv-head"><i>모집 중</i><h2>{b.title}</h2><span>{b.sub}</span></div>
