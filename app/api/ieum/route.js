@@ -30,7 +30,7 @@ export async function POST(req) {
     name: s("name", 80), from: year(b.get("from")), to: year(b.get("to")), group: s("group", 200),
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "", phone: s("phone", 40),
     news: s("news", 4000), prayer: s("prayer", 4000), story: s("story", 8000), praise: s("praise", 4000),
-    scope: IEUM_SCOPES.includes(b.get("scope")) ? b.get("scope") : "목사님만",
+    scope: IEUM_SCOPES.includes(b.get("scope")) ? b.get("scope") : "목회자만",
     subscribe: b.get("subscribe") === "1",
   };
   if (!f.name) return json({ error: "성함을 적어 주세요." }, 400);

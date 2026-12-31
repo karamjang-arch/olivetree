@@ -2,11 +2,12 @@
 import { useState } from "react";
 
 const SCOPES = [
-  ["목사님만", "목사님만 읽고 함께 기도합니다"],
+  ["목회자만", "목회자만 읽고 함께 기도합니다"],
   ["소식지까지", "[이음] 소식지에 실어도 좋습니다"],
   ["홈페이지까지", "소식지와 교회 홈페이지에 실어도 좋습니다"],
 ];
 const MAX = 3;
+const NAS = "https://hushome2.quickconnect.to/sharing/R2x9asKK1"; // 사진이 많을 때 올리는 NAS 제보함
 
 // 휴대폰 원본 사진은 한 장이 5MB를 넘기도 하므로 보내기 전에 긴 변 1600px로 줄인다
 async function small(file) {
@@ -22,7 +23,7 @@ async function small(file) {
 }
 
 export default function IeumForm() {
-  const [f, setF] = useState({ name: "", from: "", to: "", group: "", email: "", subscribe: true, phone: "", news: "", prayer: "", story: "", praise: "", scope: "목사님만", agree: false, website: "" });
+  const [f, setF] = useState({ name: "", from: "", to: "", group: "", email: "", subscribe: true, phone: "", news: "", prayer: "", story: "", praise: "", scope: "목회자만", agree: false, website: "" });
   const [photos, setPhotos] = useState([]);
   const [st, setSt] = useState("");
   const set = (k, v) => setF({ ...f, [k]: v });
@@ -63,6 +64,7 @@ export default function IeumForm() {
         <b>사진 <small>가족사진이나 퍼듀 시절 사진, {MAX}장까지</small></b>
         {photos.map((p, i) => <span key={i} className="ie-chip">{p.name}<button type="button" onClick={() => setPhotos(photos.filter((_, j) => j !== i))} aria-label="사진 빼기">×</button></span>)}
         {photos.length < MAX && <label className="ie-add">사진 고르기<input type="file" accept="image/*" multiple onChange={pick} /></label>}
+        <small className="ie-nas">4장 이상이거나 옛 앨범처럼 자료가 많으시면 <a href={NAS} target="_blank" rel="noopener">이음 아카이브</a>에 올려 주세요. 올리신 뒤 어떤 사진인지 위 칸에 한 줄 적어 주시면 도움이 됩니다.</small>
       </div>
 
       <h3>기도 제목</h3>
@@ -75,7 +77,7 @@ export default function IeumForm() {
       <fieldset className="n3"><legend>보내 주신 글과 사진을 어디까지 나눌까요?</legend>
         {SCOPES.map(([v, d]) => <label key={v} className={`pf-opt${f.scope === v ? " on" : ""}`}><input type="radio" name="scope" checked={f.scope === v} onChange={() => set("scope", v)} /><b>{v}</b><span>{d}</span></label>)}
       </fieldset>
-      <label className="pf-chk"><input type="checkbox" checked={f.agree} onChange={(e) => set("agree", e.target.checked)} />보내는 내용이 위에서 고른 범위 안에서 퍼듀교회의 기록으로 쓰이는 데 동의합니다. 실리기 전에 목사님이 먼저 읽습니다.</label>
+      <label className="pf-chk"><input type="checkbox" checked={f.agree} onChange={(e) => set("agree", e.target.checked)} />보내는 내용이 위에서 고른 범위 안에서 퍼듀교회의 기록으로 쓰이는 데 동의합니다. 실리기 전에 목회자가 먼저 읽습니다.</label>
       <input className="pf-hp" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set("website", e.target.value)} aria-hidden="true" />
       <button type="submit" disabled={st === "sending"}>{st === "sending" ? "보내는 중…" : "소식 보내기"}</button>
       {st && st !== "sending" && <p className="pf-err">{st}</p>}

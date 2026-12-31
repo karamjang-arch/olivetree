@@ -1886,3 +1886,4 @@ html.church .ev-detail.xmas .sv-ph{background:
 .ie-card p{white-space:pre-wrap;line-height:1.8;color:#3d463f;margin:10px 0 0}
 .ie-pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.ie-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
 .ie-praise em{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;color:#c25a3b}
+.ie-nas{flex-basis:100%;line-height:1.6}.ie-nas a{color:#c25a3b;text-decoration:underline}
