@@ -1961,3 +1961,24 @@ html.church .ev-detail.xmas .sv-ph{background:
 @media (max-width:980px){.gw-group.has-poster{grid-template-columns:1fr;gap:16px;padding:12px}.gw-group.has-poster .gw-body{padding:0 6px 6px}}
 .gw-art.top figcaption{justify-content:flex-start;padding-top:8cqw}
 .gw-art small,.gw-art em{white-space:nowrap}
+
+/* 사역 신청(1인 1사역) */
+.sv{margin-top:8px}.sv+.sv{margin-top:34px}
+.sv-poster{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 36px -22px rgba(29,53,61,.6)}
+.cx-page .sv h2{margin:28px 0 14px}
+.sv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sv-list li>*{display:flex;flex-direction:column;gap:3px;height:100%;padding:16px 18px;border-radius:16px;background:#f8faf9;border:1px solid rgba(60,52,30,.08);color:#1f2f2b;text-decoration:none}
+.sv-list b{font-size:17px}.sv-list b i{margin-left:8px;padding:2px 8px;border-radius:999px;background:#f4e3b5;color:#6a4d12;font-style:normal;font-size:11px;letter-spacing:.06em;vertical-align:2px}
+.sv-list span{font-size:14px;color:#6b7463}
+.sv-list li.go>a{background:#eaf4f2;border-color:#9fcbc6}.sv-list li.go em{margin-top:6px;font-style:normal;font-weight:700;font-size:14px;color:#2f8481}
+.sv-ask{margin:14px 2px 0;color:#6b7463;font-size:15px;line-height:1.7;word-break:keep-all}
+.sv-open{padding:26px;border-radius:24px;background:#fff;border:1px solid #cfe3df;box-shadow:0 14px 30px -24px rgba(47,132,129,.7);scroll-margin-top:90px}
+.sv-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.sv-head i{align-self:center;padding:4px 12px;border-radius:999px;background:#2f8481;color:#fff;font-style:normal;font-size:13px;font-weight:700}
+.cx-page .sv-head h2{margin:0;padding:0;border:0}.cx-page .sv-head h2::before{content:none}
+.sv-head span{color:#6b7463}
+.sv-lede{margin:12px 0 0;font-size:17px;line-height:1.75;color:#3d463f;word-break:keep-all}
+.sv-facts{margin:16px 0 22px;padding:14px 18px;border-radius:16px;background:#f1f7f6;display:grid;gap:8px}
+.sv-facts div{display:grid;grid-template-columns:72px 1fr;gap:10px}.sv-facts dt{font-weight:700;color:#2f8481}.sv-facts dd{margin:0;color:#24382d}
+.sv-priv{margin:0;color:#8a8f80;font-size:13.5px}
+@media (max-width:700px){.sv-list{grid-template-columns:1fr 1fr}.sv-open{padding:18px}.sv .pf fieldset.n2{grid-template-columns:1fr 1fr}}
