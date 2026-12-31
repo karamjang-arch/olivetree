@@ -43,7 +43,9 @@ export default async function Home() {
           <div className={`ch-posters n${Math.min(posters.length, 3)}`}>
             {posters.slice(0, 3).map((p) => (
               <a key={p.id} href={`/events/${p.id}`} target="_top" className="ch-poster"><figure>
-                <img src={`/api/poster/${p.id}`} alt={p.title} loading="lazy" />
+                {p.wide
+                  ? <div className="ch-wide"><img src={`/api/cover/${p.id}`} alt={p.title} loading="lazy" /><div>{p.lead.map((t, i) => <p key={i}>{t}</p>)}</div></div>
+                  : <img src={`/api/poster/${p.id}`} alt={p.title} loading="lazy" />}
                 <figcaption><b>{p.title}</b><span>{p.start.slice(5).replace("-", ".")}{p.end && p.end !== p.start ? ` – ${p.end.slice(5).replace("-", ".")}` : ""} · 자세히 →</span></figcaption>
               </figure></a>
             ))}
