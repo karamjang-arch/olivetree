@@ -1,5 +1,5 @@
 import { hasNotion, notionAddServe, SERVE_DB } from "../../../lib/notion";
-import { SERVE_OPEN, SERVE_DEPTS, SERVE_BAPTISM, SERVE_INSTR, SERVE_PICKS } from "../../../lib/serve";
+import { SERVE_OPEN, SERVE_DEPTS, SERVE_BAPTISM, SERVE_INSTR, SERVE_PICKS, SERVE_OTHER } from "../../../lib/serve";
 
 const hits = new Map();
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
@@ -33,6 +33,8 @@ export async function POST(req) {
     f.picks = Array.isArray(b.picks) ? SERVE_PICKS.filter((x) => b.picks.includes(x)) : [];
     if (!f.picks.length) return json({ error: "섬기실 사역을 하나 이상 골라 주세요." }, 400);
     if (!SERVE_BAPTISM.includes(f.baptism)) return json({ error: "세례 여부를 골라 주세요." }, 400);
+    f.other = f.picks.includes(SERVE_OTHER) ? s(b.other, 200) : "";
+    if (f.picks.includes(SERVE_OTHER) && !f.other) return json({ error: "기타 희망 사역을 적어 주세요." }, 400);
     f.memo = s(b.memo, 1000);
   } else {
     // 블리스 앙상블은 세례교인만
