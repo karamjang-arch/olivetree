@@ -1897,3 +1897,7 @@ html.church .ev-detail.xmas .sv-ph{background:
 .ie-card footer{margin:0;border:0;background:none;padding:4px 34px 26px;font-size:13px;color:#7d8275}
 @media (max-width:700px){.ie-card header{padding:22px 20px 0}.ie-card blockquote{margin:20px 20px 0;padding-left:16px}.ie-gal{margin:22px 20px 0}.ie-card dl{margin:4px 20px 0}.ie-card footer{padding:4px 20px 22px}}
 .ie-nas{flex-basis:100%;line-height:1.6}.ie-nas a{color:#c25a3b;text-decoration:underline}
+.ie-cta p{margin:0 0 18px;color:#59645a;line-height:1.75;word-break:keep-all}
+.ie-go{display:inline-block;padding:14px 30px;border-radius:999px;background:#e0704f;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.ie-back{margin:22px 4px 0;text-align:center}.ie-back a{color:#c25a3b;font-weight:600;text-decoration:none}
+.ie-top{position:relative;z-index:1;display:inline-block;margin-top:16px;padding:11px 24px;border-radius:999px;background:#fff;color:#c25a3b;font-weight:700;text-decoration:none}

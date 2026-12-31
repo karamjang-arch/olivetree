@@ -1,6 +1,6 @@
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
-import IeumForm from "../../../components/IeumForm";
+import Link from "next/link";
 import IeumPhotos from "../../../components/IeumPhotos";
 import { hasNotion, notionIeumStories } from "../../../lib/notion";
 
@@ -16,7 +16,7 @@ export default async function Ieum() {
     <>
       <Header />
       <main className="cx cx-page cx-narrow" data-sec="life">
-        <div className="cx-ph"><small>IEUM · ALUMNI</small><h1>이음</h1><p>퍼듀교회를 거쳐 가신 모든 분은 지금도 퍼듀의 가족입니다. 어디에 계시든 소식을 들려주세요. 함께 기뻐하고 함께 기도하겠습니다.</p></div>
+        <div className="cx-ph"><small>IEUM · ALUMNI</small><h1>이음</h1><p>퍼듀교회를 거쳐 가신 모든 분은 지금도 퍼듀의 가족입니다. 어디에 계시든 소식을 들려주세요. 함께 기뻐하고 함께 기도하겠습니다.</p><Link className="ie-top" href="/church/ieum/write">소식 전하러 가기</Link></div>
         {stories.length > 0 && (
           <section>
             <h2>퍼듀 가족을 소개합니다</h2>
@@ -46,9 +46,10 @@ export default async function Ieum() {
             </div>
           </section>
         )}
-        <section>
+        <section className="ie-cta">
           <h2>소식 전하기</h2>
-          <IeumForm />
+          <p>근황과 가족사진, 기도 제목, 퍼듀교회에서의 이야기를 들려주세요. 소식지 [이음]을 받으실 주소도 여기서 알려 주실 수 있습니다.</p>
+          <Link className="ie-go" href="/church/ieum/write">소식 전하러 가기</Link>
         </section>
       </main>
       <Footer />
