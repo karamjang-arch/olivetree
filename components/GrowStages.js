@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GROW_STAGES as S } from "../lib/grow";
 
@@ -57,10 +57,22 @@ export default function GrowStages() {
   const [on, setOn] = useState("all");
   // 주소 끝에 #gospel 처럼 단계 이름을 붙이면 그 단계만 열린다
   useEffect(() => { const h = location.hash.slice(1); if (S.some((s) => s.id === h)) setOn(h); }, []);
-  const pick = (id) => { setOn(id); history.replaceState(null, "", id === "all" ? location.pathname : `#${id}`); };
+  const ref = useRef(null);
+  // 탭 줄은 스크롤해도 사이트 머리줄 바로 아래에 붙어 따라온다
+  useEffect(() => {
+    const fit = () => { const h = document.querySelector(".cx-top, header.top"); if (h && ref.current) ref.current.style.setProperty("--gw-top", `${Math.max(0, Math.round(h.getBoundingClientRect().bottom > 0 && getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0))}px`); };
+    fit(); addEventListener("resize", fit); return () => removeEventListener("resize", fit);
+  }, []);
+  const pick = (id) => {
+    setOn(id); history.replaceState(null, "", id === "all" ? location.pathname : `#${id}`);
+    // 아래쪽을 보다가 탭을 누르면 그 단계의 처음부터 보이게 한다
+    const top = ref.current?.getBoundingClientRect().top ?? 0;
+    const head = parseInt(ref.current?.style.getPropertyValue("--gw-top") || "64", 10);
+    if (top < head) scrollTo({ top: scrollY + top - head - 8, behavior: "instant" });
+  };
   const list = on === "all" ? S : S.filter((x) => x.id === on);
   return (
-    <section className="gw">
+    <section className="gw" ref={ref}>
       <div className="gw-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={on === "all"} className={`all${on === "all" ? " on" : ""}`} onClick={() => pick("all")}>전체 보기</button>
         {S.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === on} className={x.id === on ? "on" : ""} style={{ "--gc": x.color }} onClick={() => pick(x.id)}><i />{x.name}</button>)}
