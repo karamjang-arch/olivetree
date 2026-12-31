@@ -1,6 +1,7 @@
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import IeumForm from "../../../components/IeumForm";
+import IeumPhotos from "../../../components/IeumPhotos";
 import { hasNotion, notionIeumStories } from "../../../lib/notion";
 
 export const revalidate = 3600;
@@ -18,17 +19,30 @@ export default async function Ieum() {
         <div className="cx-ph"><small>IEUM · ALUMNI</small><h1>이음</h1><p>퍼듀교회를 거쳐 가신 모든 분은 지금도 퍼듀의 가족입니다. 어디에 계시든 소식을 들려주세요. 함께 기뻐하고 함께 기도하겠습니다.</p></div>
         {stories.length > 0 && (
           <section>
-            <h2>퍼듀 가족 이야기</h2>
+            <h2>퍼듀 가족을 소개합니다</h2>
             <div className="ie-list">
-              {stories.map((s) => (
-                <article key={s.id} className="ie-card">
-                  <header><b>{s.name}</b><small>{[years(s), s.group].filter(Boolean).join(" · ")}</small></header>
-                  {s.photos > 0 && <div className="ie-pics">{Array.from({ length: Math.min(s.photos, 3) }, (_, i) => <img key={i} src={`/api/ieum/photo/${s.id}/${i}`} alt={`${s.name} 가족이 보내 주신 사진`} loading="lazy" />)}</div>}
-                  {s.news && <p>{s.news}</p>}
-                  {s.story && <p>{s.story}</p>}
-                  {s.praise && <p className="ie-praise"><em>칭찬합니다</em>{s.praise}</p>}
-                </article>
-              ))}
+              {stories.map((s) => {
+                const pic = Array.from({ length: s.photos }, (_, i) => `/api/ieum/photo/${s.id}/${i}`);
+                const alt = `${s.name} 가족이 나눠 주신 사진`;
+                return (
+                  <article key={s.id} className="ie-card">
+                    {pic[0] && <img className="ie-hero" src={pic[0]} alt={alt} />}
+                    <header>
+                      {years(s) && <small>{years(s)}</small>}
+                      <h3>{s.name}</h3>
+                      {s.group && <ul>{s.group.split(/[,·\/]/).map((g) => g.trim()).filter(Boolean).map((g) => <li key={g}>{g}</li>)}</ul>}
+                    </header>
+                    {s.story && <blockquote>{s.story}</blockquote>}
+                    {pic.length > 1 && <IeumPhotos srcs={pic.slice(1)} alt={alt} />}
+                    <dl>
+                      {s.news && <div><dt>요즘은</dt><dd>{s.news}</dd></div>}
+                      {s.church && <div><dt>퍼듀교회를 칭찬합니다</dt><dd>{s.church}</dd></div>}
+                      {s.praise && <div><dt>이분을 칭찬합니다</dt><dd>{s.praise}</dd></div>}
+                    </dl>
+                    {s.sent && <footer>{s.sent}에 보내 주신 글입니다</footer>}
+                  </article>
+                );
+              })}
             </div>
           </section>
         )}
