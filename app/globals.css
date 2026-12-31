@@ -1907,6 +1907,8 @@ html.church .ev-detail.xmas .sv-ph{background:
 .gw-tabs button{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid #dfe5df;background:#fff;color:#4a554d;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:.15s}
 .gw-tabs button i{width:9px;height:9px;border-radius:50%;background:var(--gc)}
 .gw-tabs button.on{background:var(--gc);border-color:var(--gc);color:#fff}.gw-tabs button.on i{background:#fff}
+.gw-tabs button.all{--gc:#2f4a3c}
+.gw-stage.in-all+.gw-stage.in-all{margin-top:56px;padding-top:48px;border-top:1px solid #e3e8e2}
 .gw-head{padding-left:18px;border-left:4px solid var(--gc)}
 .cx-page .gw-head h2{display:inline;margin:0;padding:0;border:0;font-size:clamp(24px,3vw,30px);color:#1f2f2b}.cx-page .gw-head h2::before{content:none}
 .gw-head>span{margin-left:10px;color:#6b7463;font-size:16px}
