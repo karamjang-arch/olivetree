@@ -3,7 +3,7 @@ import { shrink } from "../../../../../../lib/shrink";
 export const dynamic = "force-dynamic";
 export async function GET(_r, { params }) {
   const { id, n } = await params;
-  if (!/^[0-9a-f]{32}$/.test(id) || !/^[0-2]$/.test(n)) return new Response("not found", { status: 404 });
+  if (!/^[0-9a-f]{32}$/.test(id) || !/^[0-5]$/.test(n)) return new Response("not found", { status: 404 });
   try {
     const url = await notionIeumPhotoUrl(id, Number(n));
     if (!url) return new Response("not found", { status: 404 });

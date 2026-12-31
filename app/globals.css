@@ -1881,10 +1881,19 @@ html.church .ev-detail.xmas .sv-ph{background:
 .ie-add{flex-direction:row!important;padding:10px 18px;border:1px dashed #e0704f;border-radius:999px;color:#c25a3b;cursor:pointer}.ie-add input{display:none}
 .ie-chip{display:inline-flex;align-items:center;gap:6px;max-width:220px;padding:8px 6px 8px 14px;border-radius:999px;background:#fdf0ea;font-size:14px;overflow:hidden;white-space:nowrap}
 .pf .ie-chip button{padding:0 8px;background:none;color:#c25a3b;font-size:18px;box-shadow:none;transform:none}
-.ie-list{display:grid;gap:18px}
-.ie-card{padding:22px;border-radius:20px;background:#f8faf9;border:1px solid rgba(60,52,30,.07)}
-.ie-card header{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:10px}.ie-card header b{font-size:19px;color:#1f2f2b}.ie-card header small{color:#8a8f80}
-.ie-card p{white-space:pre-wrap;line-height:1.8;color:#3d463f;margin:10px 0 0}
-.ie-pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.ie-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
-.ie-praise em{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;color:#c25a3b}
+.ie-list{display:grid;gap:28px}
+.ie-card{overflow:hidden;border-radius:24px;background:#fffdf9;border:1px solid rgba(60,52,30,.08);box-shadow:0 18px 40px -28px rgba(70,45,30,.45)}
+.ie-hero{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%}
+.ie-card header{padding:30px 34px 0}
+.ie-card header small{display:block;font-size:14px;font-weight:700;letter-spacing:.08em;color:#c25a3b}
+.ie-card header h3{margin:4px 0 0;padding:0;border:0;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.02em;color:#1f2f2b}
+.ie-card header ul{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.ie-card header li{padding:5px 13px;border-radius:999px;background:#fbeee7;color:#9c4a30;font-size:14px;font-weight:600}
+.ie-card blockquote{margin:26px 34px 0;padding:0 0 0 20px;border:0;border-left:3px solid #e0704f;background:none;font-family:"Gowun Batang","Noto Serif KR",serif;font-size:clamp(19px,2.3vw,23px);line-height:1.85;color:#2b3733;word-break:keep-all;white-space:pre-wrap}
+.ie-gal{display:flex;flex-wrap:wrap;gap:8px;margin:28px 34px 0}
+.ie-gal span{flex:1 1 150px;overflow:hidden;border-radius:14px;background:#f1ece2}.ie-gal img{display:block;width:100%;height:100%;object-fit:cover}
+.ie-card dl{margin:8px 34px 0}.ie-card dl>div{padding:20px 0;border-top:1px solid #efe7da}.ie-card dl>div:first-child{border-top:0}
+.ie-card dt{font-size:14px;font-weight:700;color:#c25a3b}.ie-card dd{margin:6px 0 0;font-size:17px;line-height:1.8;color:#3d463f;word-break:keep-all;white-space:pre-wrap}
+.ie-card footer{margin:0;border:0;background:none;padding:4px 34px 26px;font-size:13px;color:#7d8275}
+@media (max-width:700px){.ie-card header{padding:22px 20px 0}.ie-card blockquote{margin:20px 20px 0;padding-left:16px}.ie-gal{margin:22px 20px 0}.ie-card dl{margin:4px 20px 0}.ie-card footer{padding:4px 20px 22px}}
 .ie-nas{flex-basis:100%;line-height:1.6}.ie-nas a{color:#c25a3b;text-decoration:underline}
