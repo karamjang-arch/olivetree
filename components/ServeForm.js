@@ -1,17 +1,18 @@
 "use client";
 import { useState } from "react";
-import { SERVE_DEPTS, SERVE_BAPTISM, SERVE_INSTR } from "../lib/serve";
+import { SERVE_DEPTS, SERVE_INSTR } from "../lib/serve";
 
 // 사역 신청 폼(지금은 블리스 앙상블). 접수 내용은 공개 화면에 나오지 않는다.
 export default function ServeForm({ ministry, name }) {
-  const [f, setF] = useState({ name: "", phone: "", dept: "", baptism: "", kind: "", instrument: "", website: "" });
+  const [f, setF] = useState({ name: "", phone: "", dept: "", baptism: false, kind: "", instrument: "", website: "" });
   const [st, setSt] = useState("");
   const set = (k, v) => setF({ ...f, [k]: v });
   const send = async (e) => {
     e.preventDefault();
-    if (!f.dept || !f.baptism || !f.kind) { setSt("소속부서·세례 유무·악기 분류를 골라 주세요."); return; }
+    if (!f.dept || !f.kind) { setSt("소속부서와 악기 분류를 골라 주세요."); return; }
+    if (!f.baptism) { setSt("세례교인만 신청하실 수 있습니다. 세례 확인에 체크해 주세요."); return; }
     setSt("sending");
-    const r = await fetch("/api/serve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, ministry }) }).catch(() => null);
+    const r = await fetch("/api/serve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, baptism: "세례 받음", ministry }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     setSt(r?.ok ? "done" : j.error || "보내지 못했습니다.");
   };
@@ -28,7 +29,9 @@ export default function ServeForm({ ministry, name }) {
         <label>연락처 <small>(필수) 전화번호 또는 카톡 연결 번호</small><input value={f.phone} onChange={(e) => set("phone", e.target.value)} inputMode="tel" required maxLength={40} autoComplete="tel" /></label>
       </div>
       {Pick({ k: "dept", t: "소속부서", opts: SERVE_DEPTS })}
-      {Pick({ k: "baptism", t: "세례 유무", opts: SERVE_BAPTISM })}
+      <div className="sv-bap"><b>세례 <small>(필수) 세례교인만 신청하실 수 있습니다</small></b>
+        <label className="pf-chk"><input type="checkbox" checked={f.baptism} onChange={(e) => set("baptism", e.target.checked)} />세례를 받았습니다</label>
+      </div>
       {Pick({ k: "kind", t: "클래식 악기", opts: SERVE_INSTR })}
       <label>악기명 <small>(필수) 예: 플루트, 바이올린, 첼로</small><input value={f.instrument} onChange={(e) => set("instrument", e.target.value)} required maxLength={60} /></label>
       <input className="pf-hp" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set("website", e.target.value)} aria-hidden="true" />
