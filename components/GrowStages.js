@@ -35,7 +35,12 @@ export default function GrowStages() {
       </header>
       {s.groups.map((g) => (
         <div key={g.label} className={`gw-group${g.poster ? " has-poster" : ""}`}>
-          {g.poster && <img className="gw-poster" src={g.poster} alt={g.alt || g.label} width="1600" height="900" loading="lazy" />}
+          {g.poster && (
+            <figure className={`gw-art ${g.art.tone}${g.art.top ? " top" : ""}`}>
+              <img src={g.poster} alt="" width="1600" height="900" loading="lazy" />
+              <figcaption><small>{g.art.eyebrow}</small><strong>{g.art.title.split("|").map((t) => <span key={t}>{t}</span>)}</strong><em>{g.art.sub}</em></figcaption>
+            </figure>
+          )}
           <div className="gw-body">
             <div className="gw-lbl"><h3>{g.label}</h3>{g.meta && <span>{g.meta}</span>}{g.status && <b className={`gw-st ${g.status}`}>{STATUS[g.status]}</b>}</div>
             {g.note && <p className="gw-note">{g.note}</p>}
