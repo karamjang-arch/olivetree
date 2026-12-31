@@ -1901,3 +1901,40 @@ html.church .ev-detail.xmas .sv-ph{background:
 .ie-go{display:inline-block;padding:14px 30px;border-radius:999px;background:#e0704f;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .ie-back{margin:22px 4px 0;text-align:center}.ie-back a{color:#c25a3b;font-weight:600;text-decoration:none}
 .ie-top{position:relative;z-index:1;display:inline-block;margin-top:16px;padding:11px 24px;border-radius:999px;background:#fff;color:#c25a3b;font-weight:700;text-decoration:none}
+/* 양육 신청: 단계 탭과 과정 카드 */
+.cx-page section.gw{--ga:#2f7a4c}
+.gw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.gw-tabs button{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid #dfe5df;background:#fff;color:#4a554d;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:.15s}
+.gw-tabs button i{width:9px;height:9px;border-radius:50%;background:var(--gc)}
+.gw-tabs button.on{background:var(--gc);border-color:var(--gc);color:#fff}.gw-tabs button.on i{background:#fff}
+.gw-head{padding-left:18px;border-left:4px solid var(--gc)}
+.cx-page .gw-head h2{display:inline;margin:0;padding:0;border:0;font-size:clamp(24px,3vw,30px);color:#1f2f2b}.cx-page .gw-head h2::before{content:none}
+.gw-head>span{margin-left:10px;color:#6b7463;font-size:16px}
+.gw-head p{margin:10px 0 0;color:#3d463f;font-size:17px;line-height:1.75;word-break:keep-all}
+.gw-head .gw-who{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--gc) 12%,#fff);color:color-mix(in srgb,var(--gc) 70%,#1f2f2b);font-size:14.5px;font-weight:700}
+.gw-head blockquote{margin:12px 0 0;padding:0;border:0;background:none;font-family:"Gowun Batang","Noto Serif KR",serif;font-size:18px;line-height:1.8;color:#2b3733;word-break:keep-all}.gw-head cite{font-style:normal;font-size:14px;color:#7d8275;white-space:nowrap}
+.gw-group{margin-top:34px}
+.gw-lbl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:12px}
+.cx-page .gw-lbl h3{margin:0;font-size:19px;color:#1f2f2b}.gw-lbl>span{color:#6b7463;font-size:15px}
+.gw-st{padding:4px 12px;border-radius:999px;font-size:13.5px;font-weight:700}
+.gw-st.apply{background:var(--ga);color:#fff}.gw-st.open{background:#fff;border:1px solid #b9cdbf;color:#2f6a45}.gw-st.ask{background:#eef0ec;color:#5a6459}
+.gw-note{margin:0 0 14px;color:#4a554d;font-size:16px;line-height:1.75;word-break:keep-all}
+.gw-grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.gw-grid.n1{grid-template-columns:1fr}.gw-grid.n2{grid-template-columns:repeat(2,1fr)}
+.gw-card{display:flex;flex-direction:column;align-items:flex-start;padding:20px 22px;border-radius:18px;background:#f8faf8;border:1px solid rgba(60,52,30,.08)}
+.gw-card.go{background:#fff;border-color:color-mix(in srgb,var(--gc) 35%,#fff);box-shadow:0 10px 24px -20px rgba(30,60,40,.5)}
+.gw-card h4{margin:0;font-size:18px;line-height:1.4;color:#1f2f2b;word-break:keep-all}
+.gw-card h4 small{margin-left:8px;font-size:14px;font-weight:500;color:#6b7463}
+.gw-card h4 em{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--gc);color:#fff;font-style:normal;font-size:14px;vertical-align:2px}
+.gw-k{margin-top:8px;color:color-mix(in srgb,var(--gc) 70%,#1f2f2b);font-size:15.5px}
+.gw-card p{margin:6px 0 0;color:#4a554d;font-size:16px;line-height:1.7;word-break:keep-all}
+.gw-card .gw-when{margin-top:10px;font-weight:700;color:#24382d}
+.gw-btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:999px;background:var(--ga,#2f7a4c);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.gw-card .gw-btn{margin-top:auto;transform:translateY(0)}.gw-card .gw-when+.gw-btn,.gw-card p+.gw-btn{margin-top:16px}
+.gw-btn.line{background:#fff;border:1px solid #b9cdbf;color:#2f6a45}
+.gw-apply{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 0}.gw-apply .gw-btn{margin:0}.gw-apply span{color:#4a554d;font-size:15.5px}
+.gw-topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.gw-topics li{display:grid;grid-template-columns:26px 44px 1fr;gap:8px;align-items:baseline;padding:13px 0;border-bottom:1px solid #ebeee9;font-size:16px;line-height:1.6}
+.gw-topics em{font-style:normal;font-weight:700;color:#9aa39a;text-align:right}.gw-topics b{color:#1f2f2b}.gw-topics span{color:#4a554d;word-break:keep-all}
+.gw-topics li.now em{color:var(--gc)}.gw-topics li.now b{color:color-mix(in srgb,var(--gc) 75%,#1f2f2b)}
+.gw-foot{margin:22px 6px 0;text-align:center;color:#4a554d;font-size:16px;line-height:1.8;word-break:keep-all}.gw-foot b{display:block;margin-top:4px;color:#1f2f2b}
+@media (max-width:820px){.gw-grid,.gw-grid.n2,.gw-topics{grid-template-columns:1fr}.gw-tabs button{padding:10px 14px;font-size:15px}.gw-head>span{display:block;margin:4px 0 0}.gw-card{padding:18px}}

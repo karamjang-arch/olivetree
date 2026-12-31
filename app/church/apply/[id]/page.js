@@ -29,7 +29,7 @@ export default async function Apply({ params }) {
         <section>
           {open ? <ApplyForm id={e.id} form={e.form} title={e.title} />
                 : <p className="ap-closed">신청 기간이 지났습니다. 문의는 담당 팀이나 교회 사무실로 해 주세요.</p>}
-          <p><Link href={`/events/${e.id}`} className="back">← 행사 안내로 돌아가기</Link></p>
+          <p>{e.news || e.cal ? <Link href={`/events/${e.id}`} className="back">← 행사 안내로 돌아가기</Link> : <Link href="/church/grow" className="back">← 양육 안내로 돌아가기</Link>}</p>
         </section>
       </main>
       <Footer />
