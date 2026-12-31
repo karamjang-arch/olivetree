@@ -2,9 +2,9 @@
 import { useState } from "react";
 
 const SCOPES = [
-  ["목회자만", "목회자만 읽고 함께 기도합니다"],
-  ["소식지까지", "[이음] 소식지에 실어도 좋습니다"],
   ["홈페이지까지", "소식지와 교회 홈페이지에 실어도 좋습니다"],
+  ["소식지까지", "[이음] 소식지에만 실어 주세요"],
+  ["목회자만", "목회자만 읽고 함께 기도합니다"],
 ];
 const MAX = 3;
 const NAS = "https://hushome2.quickconnect.to/sharing/R2x9asKK1"; // 사진이 많을 때 올리는 NAS 제보함
@@ -23,7 +23,7 @@ async function small(file) {
 }
 
 export default function IeumForm() {
-  const [f, setF] = useState({ name: "", from: "", to: "", group: "", email: "", subscribe: true, phone: "", news: "", prayer: "", story: "", praise: "", scope: "목회자만", agree: false, website: "" });
+  const [f, setF] = useState({ name: "", from: "", to: "", group: "", email: "", subscribe: true, phone: "", news: "", prayer: "", story: "", praise: "", scope: "홈페이지까지", agree: false, website: "" });
   const [photos, setPhotos] = useState([]);
   const [st, setSt] = useState("");
   const set = (k, v) => setF({ ...f, [k]: v });
