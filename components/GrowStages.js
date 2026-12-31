@@ -34,11 +34,14 @@ export default function GrowStages() {
         {s.who && <p className="gw-who">{s.who}</p>}
       </header>
       {s.groups.map((g) => (
-        <div key={g.label} className="gw-group">
-          <div className="gw-lbl"><h3>{g.label}</h3>{g.meta && <span>{g.meta}</span>}{g.status && <b className={`gw-st ${g.status}`}>{STATUS[g.status]}</b>}</div>
-          {g.note && <p className="gw-note">{g.note}</p>}
-          <div className={`gw-grid n${Math.min(g.cards.length, 3)}`}>{g.cards.map((c, i) => <Card key={c.t} c={c} n={g.numbered ? i + 1 : 0} />)}</div>
-          {g.apply && <p className="gw-apply"><Link className="gw-btn" href={g.apply.href}>신청하기</Link><span>{g.apply.hint}</span></p>}
+        <div key={g.label} className={`gw-group${g.poster ? " has-poster" : ""}`}>
+          {g.poster && <img className="gw-poster" src={g.poster} alt={g.alt || g.label} width="1600" height="900" loading="lazy" />}
+          <div className="gw-body">
+            <div className="gw-lbl"><h3>{g.label}</h3>{g.meta && <span>{g.meta}</span>}{g.status && <b className={`gw-st ${g.status}`}>{STATUS[g.status]}</b>}</div>
+            {g.note && <p className="gw-note">{g.note}</p>}
+            <div className={`gw-grid n${Math.min(g.cards.length, 3)}`}>{g.cards.map((c, i) => <Card key={c.t} c={c} n={g.numbered ? i + 1 : 0} />)}</div>
+            {g.apply && <p className="gw-apply"><Link className="gw-btn" href={g.apply.href}>신청하기</Link><span>{g.apply.hint}</span></p>}
+          </div>
         </div>
       ))}
       {s.topics && (
