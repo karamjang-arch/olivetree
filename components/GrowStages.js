@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GROW_STAGES as S } from "../lib/grow";
 
@@ -17,16 +17,9 @@ function Card({ c, n }) {
   );
 }
 
-export default function GrowStages() {
-  const [on, setOn] = useState(S[0].id);
-  // 주소 끝에 #gospel 처럼 단계 이름을 붙이면 그 단계가 먼저 열린다
-  useEffect(() => { const h = location.hash.slice(1); if (S.some((s) => s.id === h)) setOn(h); }, []);
-  const s = S.find((x) => x.id === on);
+function Stage({ s, all }) {
   return (
-    <section className="gw" style={{ "--gc": s.color }}>
-      <div className="gw-tabs" role="tablist">
-        {S.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === on} className={x.id === on ? "on" : ""} style={{ "--gc": x.color }} onClick={() => { setOn(x.id); history.replaceState(null, "", `#${x.id}`); }}><i />{x.name}</button>)}
-      </div>
+    <div className={`gw-stage${all ? " in-all" : ""}`} id={all ? `gw-${s.id}` : undefined} style={{ "--gc": s.color }}>
       <header className="gw-head">
         <h2>{s.full || s.name}</h2><span>{s.sub}</span>
         {s.verse && <blockquote>{s.verse[0]} <cite>{s.verse[1]}</cite></blockquote>}
@@ -55,6 +48,36 @@ export default function GrowStages() {
           <ol className="gw-topics">{s.topics.map(([t, d], i) => <li key={t} className={s.now?.includes(t) ? "now" : ""}><em>{i + 1}</em><b>{t}</b><span>{d}</span></li>)}</ol>
         </div>
       )}
+    </div>
+  );
+}
+
+export default function GrowStages() {
+  // 처음에는 모든 단계를 아래로 쭉 이어서 보여 주고, 탭을 누르면 그 단계만 보여 준다
+  const [on, setOn] = useState("all");
+  // 주소 끝에 #gospel 처럼 단계 이름을 붙이면 그 단계만 열린다
+  useEffect(() => { const h = location.hash.slice(1); if (S.some((s) => s.id === h)) setOn(h); }, []);
+  const ref = useRef(null);
+  // 탭 줄은 스크롤해도 사이트 머리줄 바로 아래에 붙어 따라온다
+  useEffect(() => {
+    const fit = () => { const h = document.querySelector(".cx-top, header.top"); if (h && ref.current) ref.current.style.setProperty("--gw-top", `${Math.max(0, Math.round(h.getBoundingClientRect().bottom > 0 && getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0))}px`); };
+    fit(); addEventListener("resize", fit); return () => removeEventListener("resize", fit);
+  }, []);
+  const pick = (id) => {
+    setOn(id); history.replaceState(null, "", id === "all" ? location.pathname : `#${id}`);
+    // 아래쪽을 보다가 탭을 누르면 그 단계의 처음부터 보이게 한다
+    const top = ref.current?.getBoundingClientRect().top ?? 0;
+    const head = parseInt(ref.current?.style.getPropertyValue("--gw-top") || "64", 10);
+    if (top < head) scrollTo({ top: scrollY + top - head - 8, behavior: "instant" });
+  };
+  const list = on === "all" ? S : S.filter((x) => x.id === on);
+  return (
+    <section className="gw" ref={ref}>
+      <div className="gw-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={on === "all"} className={`all${on === "all" ? " on" : ""}`} onClick={() => pick("all")}>전체 보기</button>
+        {S.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === on} className={x.id === on ? "on" : ""} style={{ "--gc": x.color }} onClick={() => pick(x.id)}><i />{x.name}</button>)}
+      </div>
+      {list.map((s) => <Stage key={s.id} s={s} all={on === "all"} />)}
     </section>
   );
 }
