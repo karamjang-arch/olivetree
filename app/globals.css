@@ -1875,7 +1875,8 @@ html.church .ev-detail.xmas .sv-ph{background:
 .ie-note{margin:0;color:#6b7463}
 .ie .pf-opt.on{border-color:#e0704f;background:#fdf0ea;box-shadow:0 0 0 2px rgba(224,112,79,.18)}
 .ie button[type=submit]{background:#e0704f}.pf-done.ie{background:#fdf0ea}.pf-done.ie b{color:#c25a3b}
-.ie .pf-chk{align-items:flex-start;flex-wrap:wrap;line-height:1.5}.ie .pf-chk input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#e0704f}
+.ie .pf-chk{display:block;position:relative;padding-left:28px;line-height:1.5}.ie .pf-chk input{position:absolute;left:0;top:3px;width:18px;height:18px;margin:0;accent-color:#e0704f}
+@media (max-width:700px){.pf.ie fieldset.n3{grid-template-columns:1fr}}
 .ie-ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ie-ph>b{flex-basis:100%;color:#1f2f2b}
 .ie-add{flex-direction:row!important;padding:10px 18px;border:1px dashed #e0704f;border-radius:999px;color:#c25a3b;cursor:pointer}.ie-add input{display:none}
 .ie-chip{display:inline-flex;align-items:center;gap:6px;max-width:220px;padding:8px 6px 8px 14px;border-radius:999px;background:#fdf0ea;font-size:14px;overflow:hidden;white-space:nowrap}
