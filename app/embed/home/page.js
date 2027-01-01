@@ -66,7 +66,7 @@ export default async function Home() {
               <a key={p.id} href={`/events/${p.id}`} target="_top" className="ch-poster"><figure>
                 {p.wide
                   ? <div className="ch-wide"><img src={`/api/cover/${p.id}`} alt={p.title} loading="lazy" /><div>{p.lead.map((t, i) => <p key={i}>{t}</p>)}</div></div>
-                  : <img src={`/api/poster/${p.id}`} alt={p.title} loading="lazy" />}
+                  : <img src={`/api/poster/${p.id}?v=${p.v}`} alt={p.title} loading="lazy" />}
                 <figcaption><b>{p.title}</b><span>{p.start.slice(5).replace("-", ".")}{p.end && p.end !== p.start ? ` – ${p.end.slice(5).replace("-", ".")}` : ""} · 자세히 →</span></figcaption>
               </figure></a>
             ))}
