@@ -4,9 +4,11 @@ import sharp from "sharp";
 export const dynamic = "force-dynamic";
 export async function GET(req, { params }) {
   const { id } = await params;
-  const full = new URL(req.url).searchParams.has("full"); // 행사 상세: 세로판에 얹지 않은 원래 비율
+  const q = new URL(req.url).searchParams;
+  const ver = /^\d{1,15}$/.test(q.get("v") || "") ? q.get("v") : "";
+  const full = q.has("full"); // 행사 상세: 세로판에 얹지 않은 원래 비율
   try {
-    const url = await notionPosterUrl(id);
+    const url = await notionPosterUrl(id, ver);
     if (!url) return new Response("not found", { status: 404 });
     const img = await fetch(url);
     if (!img.ok) return new Response("not found", { status: 404 });
