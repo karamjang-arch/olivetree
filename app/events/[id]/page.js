@@ -4,7 +4,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import Blocks, { AlbumButton, isAlbum, isForm } from "../../../components/Blocks";
 import { when } from "../../../components/EventCard";
-import { eventGet, todayKey } from "../../../lib/content";
+import { eventGet, todayKey, worshipSermon } from "../../../lib/content";
 import { applyOpen } from "../../../lib/apply";
 
 export const revalidate = 86400;
@@ -23,6 +23,7 @@ export default async function Ev({ params }) {
   // 신청: 노션 「신청 받기」면 홈페이지 신청서, 본문에 구글 신청서 북마크가 있으면 그 신청서로 잇는다(「신청 마감」까지)
   const form = (e.blocks || []).map((b) => (b.type === "bookmark" ? b.bookmark?.url : "")).find(isForm);
   const hasApply = e.apply || Boolean(form);
+  const sermon = await worshipSermon(e);
   const open = applyOpen({ ...e, apply: hasApply }, todayKey());
   const xmas = /성탄|크리스마스/.test(e.title); // 성탄 행사는 머리 섹션을 밤하늘 빛으로
   return (
@@ -36,6 +37,7 @@ export default async function Ev({ params }) {
           {album && <AlbumButton url={album} />}
         </div>
         <div className="sv-body">
+        {sermon && <div className="ev-apply"><span>이 예배의 설교 영상과 요약이 있습니다</span><Link href={`/sermon/${sermon.id}`}>설교 보기</Link></div>}
         {(e.cover || e.poster) && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={e.cover ? `/api/cover/${e.id}` : `/api/poster/${e.id}?full=1`} alt={e.cover ? "" : `${e.title} 포스터`} /></figure>}
         {hasApply && <ApplyBar e={e} open={open} form={e.apply ? "" : form} />}
         <article className="post md ev-post"><Blocks blocks={e.blocks} ev /></article>

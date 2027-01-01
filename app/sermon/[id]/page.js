@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
 import Comments from "../../../components/Comments";
 import Footer from "../../../components/Footer";
-import { getSermon, sermonD6Cards, fmtDate } from "../../../lib/content";
+import { getSermon, sermonWorship, sermonD6Cards, fmtDate } from "../../../lib/content";
 import QuestionList from "../../../components/QuestionList";
 import MemoryCards from "../../../components/MemoryCards";
 
@@ -20,7 +20,7 @@ export default async function SermonPage({ params }) {
   const { id } = await params;
   const s = await getSermon(id);
   if (!s) notFound();
-  const d6 = await sermonD6Cards(s.d6);
+  const [d6, worship] = await Promise.all([sermonD6Cards(s.d6), sermonWorship(s)]);
 
   return (
     <>
@@ -29,6 +29,7 @@ export default async function SermonPage({ params }) {
         <div className="label">{s.kind} · {s.series}</div>
         <h1 className="serif page-title">{s.title}</h1>
         <div className="date">{fmtDate(s.date)} · {s.passage} · {s.preacher}</div>
+        {worship && <p><Link href={`/events/${worship.id}`} className="back">{worship.title} 안내와 포스터 →</Link></p>}
 
         {s.video ? (
           <div className="video">
