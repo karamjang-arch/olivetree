@@ -102,11 +102,11 @@ export default function FamilyWorship({ days, today: built }) {
 
             <section className="fw-word">
               <h3><span>1</span>{t.word}</h3>
-              {lang === "ko" && d.verses.length > 0
-                ? <p className="fw-vs">{d.verses.map((v) => <span key={v.n}><sup>{v.n}</sup>{v.t} </span>)}</p>
+              {d.verses[lang].length > 0
+                ? <p className="fw-vs">{d.verses[lang].map((v) => <span key={v.n}><sup>{v.n}</sup>{v.t} </span>)}</p>
                 : d.text[lang] ? paras(d.text[lang]).map((p, i) => <p key={i} className="fw-vs">{p}</p>)
                 : <p className="fw-open">{t.noText}</p>}
-              <cite>{pick(d.ref)}{(lang === "ko" ? d.verses.length > 0 || d.text.ko : d.text.en) ? <i>{t.ver}</i> : null}</cite>
+              <cite>{pick(d.ref)}{(d.verses[lang].length > 0 || d.text[lang]) ? <i>{t.ver}</i> : null}</cite>
             </section>
 
             <section className="fw-share">
@@ -121,7 +121,7 @@ export default function FamilyWorship({ days, today: built }) {
               {paras(pick(d.prayer)).map((p, i) => <p key={i}>{p}</p>)}
               {pick(d.source) && <cite>{pick(d.source)}</cite>}
             </section>
-            {lang === "en" && d.text.en && <p className="fw-copy">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>}
+            {lang === "en" && (d.verses.en.length > 0 || d.text.en) && <p className="fw-copy">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>}
           </>
         )}
       </article>
