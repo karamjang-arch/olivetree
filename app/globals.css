@@ -2036,3 +2036,4 @@ html.church .ev-detail.xmas .sv-ph{background:
 .ch-week.n4{grid-template-columns:1.2fr 1fr 1fr 1fr}
 .ch-card.bk{background:linear-gradient(140deg,#2f5d46,#3f7f5a)}
 @media (max-width:1100px) and (min-width:821px){.ch-week.n4{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.ch-week.n4{grid-template-columns:1fr}}
