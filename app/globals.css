@@ -2108,3 +2108,8 @@ html.church .ev-detail.xmas .sv-ph{background:
 .ch-card.fam .ot{font-family:"Great Vibes",cursive;font-weight:400;font-size:30px;line-height:1.1;color:#e6ecc0;margin:4px 0 0}
 @media(max-width:700px){.fw-hero h1 span{margin-left:10px}}
 .ch-card b,.ch-card em{word-break:keep-all}
+/* 올리브 테이블 상단 배너 그림 */
+.fw-hero{display:block;min-height:0;padding:0;background:#47492a}
+.fw-hero picture,.fw-hero img{display:block;width:100%;height:auto}
+.fw-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){.fw-hero{padding:0}}

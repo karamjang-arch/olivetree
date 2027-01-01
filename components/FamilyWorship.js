@@ -20,28 +20,6 @@ const ICON = [
   <><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 5v3M4.6 9.6l2 1.8M19.4 9.6l-2 1.8" /></>,
 ];
 
-// 올리브 테이블: 등불 아래 펼친 성경과 올리브 가지
-function Lamp() {
-  return (
-    <svg className="fw-art" viewBox="0 0 320 240" aria-hidden="true">
-      <defs>
-        <radialGradient id="fwg" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ffe3a6" stopOpacity=".95" /><stop offset=".45" stopColor="#f7c878" stopOpacity=".35" /><stop offset="1" stopColor="#f7c878" stopOpacity="0" /></radialGradient>
-      </defs>
-      <circle className="fw-glow" cx="176" cy="104" r="104" fill="url(#fwg)" />
-      <path d="M176 0v58" stroke="#e9d9b6" strokeWidth="2.5" />
-      <path d="M136 92c2-22 18-36 40-36s38 14 40 36z" fill="#e5b866" /><path d="M136 92h80" stroke="#fff1cf" strokeWidth="5" strokeLinecap="round" />
-      <path d="M40 196h272" stroke="#c99a63" strokeWidth="9" strokeLinecap="round" />
-      <path d="M70 200v40M282 200v40" stroke="#a97a49" strokeWidth="8" />
-      <path d="M176 186c-16-12-38-14-58-9v-32c20-5 42-3 58 9 16-12 38-14 58-9v32c-20-5-42-3-58 9z" fill="#fffaf0" /><path d="M176 154v32M132 156c11-1 22 1 32 6M132 167c11-1 22 1 32 6M188 162c10-5 21-7 32-6M188 173c10-5 21-7 32-6" stroke="#d9c49a" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      <path d="M252 190v-20h24v20zM276 174c9 0 9 12 0 12" fill="#8fb29b" stroke="#8fb29b" strokeWidth="3" /><path d="M70 191c-5-10-3-20 3-25v-8h12v8c6 5 8 15 3 25z" fill="#e7dcc4" />
-      <path d="M79 158C78 138 70 120 54 106M79 158c2-20 10-34 24-44" stroke="#8fa86a" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-      <g fill="#a9c07e"><path d="M54 106c-12 0-17-7-18-15 11 0 18 6 18 15z" /><path d="M61 114c1-12 8-17 16-18 0 11-6 18-16 18z" /><path d="M68 125c-12 3-19-2-23-9 11-3 19 0 23 9z" /><path d="M75 139c-11 4-19 0-23-7 10-4 19-1 23 7z" /><path d="M103 114c1-12 8-16 16-17 0 11-6 17-16 17z" /><path d="M94 123c-5-10-1-18 6-23 5 9 3 18-6 23z" /><path d="M87 136c9-7 18-5 24 1-8 7-18 7-24-1z" /></g>
-      <g fill="#5f7540"><ellipse cx="66" cy="134" rx="4.6" ry="6.2" /><ellipse cx="97" cy="131" rx="4.6" ry="6.2" /><ellipse cx="58" cy="121" rx="4.2" ry="5.6" /></g>
-      <path className="fw-st" d="M259 160c-4-6 4-8 0-14M269 160c-4-6 4-8 0-14" stroke="#e9d9b6" strokeWidth="2" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export default function FamilyWorship({ days, today: built }) {
   const [today, setToday] = useState(built);
   const start = (d) => (days[0] && d < days[0].date ? days[0].date : d); // 첫 자료가 시작되기 전이면 첫날을 연다
@@ -87,8 +65,11 @@ export default function FamilyWorship({ days, today: built }) {
   return (
     <div className="fw" lang={lang} style={{ "--fw": SIZES[size] + "px" }}>
       <header className="fw-hero">
-        <div className="fw-ht"><small>{t.kicker}</small><h1>{t.h}{lang === "ko" && <span lang="en">Olive Table</span>}</h1><p>{t.lede}</p></div>
-        <Lamp />
+        <h1 className="fw-sr">{t.h}. {t.lede}</h1>
+        <picture key={lang}>
+          <source media="(max-width:700px)" srcSet={`/church/family/banner-${lang}-m.jpg`} width="900" height="900" />
+          <img src={`/church/family/banner-${lang}.jpg`} alt="" width="1800" height="600" />
+        </picture>
       </header>
 
       <div className="fw-tools">
