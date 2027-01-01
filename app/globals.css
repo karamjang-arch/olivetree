@@ -2032,3 +2032,7 @@ html.church .ev-detail.xmas .sv-ph{background:
   .btoc-m .bk-size button{width:36px;height:36px}
   .bookbody .article-body h2.bh{scroll-margin-top:calc(var(--bk-top) + 70px)}
 }
+/* 첫 화면 「이번 주 퍼듀교회」: 이달의 책 카드 */
+.ch-week.n4{grid-template-columns:1.2fr 1fr 1fr 1fr}
+.ch-card.bk{background:linear-gradient(140deg,#2f5d46,#3f7f5a)}
+@media (max-width:1100px) and (min-width:821px){.ch-week.n4{grid-template-columns:1fr 1fr}}

@@ -4,7 +4,9 @@ import { gsBulletin } from "../../../lib/gsite";
 export async function GET(req) {
   const i = parseInt(new URL(req.url).searchParams.get("i") || "0", 10);
   const imgs = await gsBulletin(60);
-  const u = imgs[i];
+  const w = parseInt(new URL(req.url).searchParams.get("w") || "0", 10);
+  // 화면에는 가벼운 크기로, 눌러서 크게 볼 때만 원래 크기로
+  const u = w >= 400 && w <= 1600 && imgs[i] ? imgs[i].replace(/=w1600$/, `=w${w}`) : imgs[i];
   if (!u) return new Response(null, { status: 404 });
   const r = await fetch(u, { cache: "no-store" });
   if (!r.ok) return new Response(null, { status: 502 });
