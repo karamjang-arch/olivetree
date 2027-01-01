@@ -38,7 +38,7 @@ export default async function Book({ params }) {
   const related = posts.filter((p) => b.posts.includes(p.id) || p.books?.includes(b.id));
   const facts = [
     [en ? "Author" : "저자", b.author], [en ? "Translator" : "옮긴이", b.translator], [en ? "Publisher" : "출판사", b.publisher], [en ? "Published" : "출간", b.year],
-    [en ? "Pages" : "쪽수", b.pages ? (en ? `${b.pages} pp.` : `${b.pages}쪽`) : ""], [en ? "Notes written" : "정리한 날", b.noted ? b.noted.replaceAll("-", ". ") : ""],
+    [en ? "Pages" : "쪽수", b.pages ? (en ? `${b.pages} pp.` : `${b.pages}쪽`) : ""],
   ].filter(([, v]) => v);
   return (
     <>
