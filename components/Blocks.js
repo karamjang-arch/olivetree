@@ -48,7 +48,7 @@ export const isAlbum = (url = "") => /^https:\/\/photos\.(app\.goo\.gl|google\.c
 export const isForm = (url = "") => /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(url);
 export const AlbumButton = ({ url }) => <a className="album-btn" href={url} target="_blank" rel="noreferrer">사진 전체 보기<i aria-hidden="true">→</i></a>;
 
-function One({ b, anchors, ev }) {
+function One({ b, anchors, ev, open }) {
   const d = b[b.type];
   if (ev) {
     // 행사 화면: 「부서 · 곡 제목」 소제목은 표찰과 제목으로, 한 줄짜리 콜아웃은 구역 제목으로 보여 준다
@@ -83,7 +83,7 @@ function One({ b, anchors, ev }) {
       );
     }
     case "toggle": if (isCardToggle(b)) return null; // 카드뉴스 원고는 본문에서 숨김
-      return <details className="btoggle"><summary><RT t={d.rich_text} /></summary>{b.kids && <Blocks blocks={b.kids} />}</details>;
+      return <details className="btoggle" open={open || undefined}><summary><RT t={d.rich_text} /></summary>{b.kids && <Blocks blocks={b.kids} open={open} />}</details>;
     case "divider": return <hr />;
     case "image": return (
       <figure>
@@ -125,7 +125,7 @@ function One({ b, anchors, ev }) {
 const imgSrc = (b) => b.image?.external?.url?.replace(/^https?:\/\/o-live-tree\.vercel\.app/, "") || `/api/img/${b.id.replace(/-/g, "")}`;
 
 // 연속된 목록 항목은 하나의 목록으로 묶는다
-export default function Blocks({ blocks, anchors, ev }) {
+export default function Blocks({ blocks, anchors, ev, open }) {
   const out = [];
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
@@ -157,7 +157,7 @@ export default function Blocks({ blocks, anchors, ev }) {
       }
       const Tag = type === "bulleted_list_item" ? "ul" : "ol";
       out.push(<Tag key={b.id}>{items.map((x) => <li key={x.id}><RT t={x[type].rich_text} />{x.kids && <Blocks blocks={x.kids} />}</li>)}</Tag>);
-    } else out.push(<One key={b.id} b={b} anchors={anchors} ev={ev} />);
+    } else out.push(<One key={b.id} b={b} anchors={anchors} ev={ev} open={open} />);
   }
   return <>{out}</>;
 }

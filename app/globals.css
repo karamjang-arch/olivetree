@@ -1984,3 +1984,51 @@ html.church .ev-detail.xmas .sv-ph{background:
 @media (max-width:700px){.sv-list{grid-template-columns:1fr 1fr}.sv-open{padding:18px}.sv .pf fieldset.n2{grid-template-columns:1fr 1fr}}
 .sv-bap{display:flex;flex-direction:column;gap:8px;color:#1f2f2b}.sv-bap .pf-chk input{width:18px;height:18px;accent-color:#2f8481}
 .sv-open+.sv-open{margin-top:22px}.sv .pf-opt input[type=checkbox]{display:none}.sv-lede+.pf{margin-top:20px}
+
+/* 서재: 이달의 책 */
+.mb-lede{margin:-4px 0 18px}
+.mshelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.mbook{display:flex;gap:26px;align-items:center;padding:26px;border-radius:22px;background:#f3f6f1;border:1px solid #e3e9e0}
+.mbook.cur{background:linear-gradient(135deg,#fbf7ee,#f1eadb);border-color:#e6dcc3;box-shadow:var(--shadow)}
+.mb-cover{flex:none;text-decoration:none;transition:transform .25s}.mb-cover:hover{transform:translateY(-4px)}
+.mb-info{min-width:0}
+.mb-info a.bk-title{display:block;color:inherit;text-decoration:none;margin-top:8px}
+.mb-month{display:flex;align-items:center;gap:8px}
+.mb-month b{display:inline-block;padding:4px 14px;border-radius:999px;background:#2f4a3c;color:#fff;font-size:14px;letter-spacing:.04em}
+.mb-month span{font-size:12.5px;font-weight:700;color:#8a6a2d;letter-spacing:.06em}
+.mb-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media(max-width:700px){.mbook{flex-direction:column;align-items:flex-start;padding:22px}}
+
+/* 서재 책 화면: 언어 전환, 따라오는 차례, 글자 크기, 모두 펼친 장별 읽기 */
+.bk-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.langsw{display:inline-flex;padding:4px;border-radius:999px;background:#eef1ec;border:1px solid #dfe5df}
+.langsw a{padding:8px 18px;border-radius:999px;font-size:14.5px;font-weight:700;color:#4a554d;text-decoration:none;line-height:1.2}
+.langsw a.on{background:#2f4a3c;color:#fff}
+.bookpage{--bk-top:64px}
+.bookbody{--bfs:17.5px}
+.bookbody .article-body{font-size:var(--bfs)}
+.bookbody .article-body blockquote.verse p{font-size:1.03em}
+.bookbody .article-body .bcallout.tone-blue{font-size:1.08em}
+.bookbody .article-body h2.bh{font-size:calc(var(--bfs) * 1.45);margin-top:64px;padding-top:34px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bk-top) + 76px)}
+.bookbody .article-body h2.bh:first-child{margin-top:0;padding-top:0;border-top:0}
+.bookbody .article-body h3.bh{font-size:calc(var(--bfs) * 1.12);margin-top:34px;color:#2f4a3c}
+.bookbody .article-body li{margin:4px 0}
+.bookbody .btoggle{margin:14px 0;padding:6px 22px 14px;border-radius:16px;background:#f6f4ee;border:1px solid #ebe6d9}
+.bookbody .btoggle summary{padding:12px 0 8px;font-family:"Noto Serif KR",Fraunces,serif;font-size:1.06em;font-weight:700;color:#2f4a3c}
+.bookbody .btoggle[open] summary{border-bottom:1px solid #e4decf;margin-bottom:10px}
+.btoc{top:calc(var(--bk-top) + 26px);max-height:calc(100vh - var(--bk-top) - 50px);overflow:auto}
+.btoc li a.on{color:var(--deep);border-left-color:#c9b27a;font-weight:700}
+.bk-size{display:inline-flex;gap:6px;align-items:center}
+.bk-size button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:700;color:var(--deep);cursor:pointer}
+.bk-size button.big{font-size:19px}.bk-size button:disabled{opacity:.35;cursor:default}.bk-size sup{font-size:.6em}
+.btoc .bk-size{margin:16px 0 0 14px}
+.btoc-m{display:none}
+@media(max-width:980px){
+  .btoc-m{display:flex;align-items:center;gap:8px;position:sticky;top:var(--bk-top);z-index:14;margin:0 -10px 18px;padding:8px 10px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:0 0 16px 16px;box-shadow:0 10px 18px -16px rgba(30,40,30,.5)}
+  .btoc-m-row{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .btoc-m-row::-webkit-scrollbar{display:none}
+  .btoc-m-row a{flex:none;white-space:nowrap;padding:9px 14px;border-radius:999px;border:1px solid #dfe5df;background:#fff;color:#4a554d;font-size:14.5px;font-weight:600;text-decoration:none}
+  .btoc-m-row a.on{background:#2f4a3c;border-color:#2f4a3c;color:#fff}
+  .btoc-m .bk-size button{width:36px;height:36px}
+  .bookbody .article-body h2.bh{scroll-margin-top:calc(var(--bk-top) + 70px)}
+}
