@@ -3,7 +3,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import BookCover from "../../components/BookCover";
 import LibraryBrowser from "../../components/LibraryBrowser";
-import { libEvery, libPair, thisMonth } from "../../lib/library";
+import { libEvery, libPair, posterOf, thisMonth } from "../../lib/library";
 
 export const revalidate = 86400;
 export const metadata = { title: "서재", description: "이달의 책과 함께 읽고 싶은 책" };
@@ -17,6 +17,8 @@ export default async function Library() {
   const now = thisMonth();
   // 이번 달 책이 없으면 다가오는 첫 책을 앞세운다
   const cur = (monthly.find((b) => b.month === now) || monthly.find((b) => b.month > now) || monthly[monthly.length - 1])?.id;
+  const curBook = monthly.find((b) => b.id === cur);
+  const poster = posterOf(curBook);
   const years = [...new Set(monthly.map((b) => b.month.slice(0, 4)))];
   return (
     <>
@@ -35,6 +37,11 @@ export default async function Library() {
             <div className="label">Book of the Month</div>
             <h2>{years.length === 1 ? `${years[0]} ` : ""}이달의 책</h2>
             <p className="muted mb-lede">한 달에 한 권, 온 교회가 같은 책을 읽습니다.</p>
+            {poster && (
+              <Link href={`/library/${cur}`} className="mb-poster">
+                <img src={poster.wide} width="1600" height="900" alt={`${Number(curBook.month.slice(5))}월 이달의 책 「${curBook.title}」 포스터`} />
+              </Link>
+            )}
             <div className="mshelf">
               {monthly.map((b) => {
                 const en = libPair(every, b);
