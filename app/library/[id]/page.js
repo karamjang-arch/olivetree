@@ -21,6 +21,8 @@ export async function generateMetadata({ params }) {
   return b ? { title: b.lang === "en" ? `${b.title.replace(/\s*\(English\)$/, "")} · Library` : `${b.title} · 서재`, description: b.line } : { title: "서재" };
 }
 
+// 영어판 화면에서는 난이도·대상도 영어로
+const EN = { 입문: "Beginner", 중급: "Intermediate", 심화: "Advanced", 새신자: "New believers", 청년: "Young adults", 부부: "Couples", 부모: "Parents", 리더: "Leaders", 누구나: "Everyone" };
 const headOf = (blocks) => blocks.filter((x) => x.type === "heading_2" || x.type === "heading_1").map((x) => (x[x.type].rich_text || []).map((t) => t.plain_text).join(""));
 
 export default async function Book({ params }) {
@@ -58,7 +60,7 @@ export default async function Book({ params }) {
             <h1 className="serif post-title">{title}</h1>
             {b.original && <div className="bk-orig">{b.original}</div>}
             <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-            <div className="bk-chips">{[b.level, ...b.who].filter(Boolean).map((t) => <span key={t}>{t}</span>)}</div>
+            <div className="bk-chips">{[b.level, ...b.who].filter(Boolean).map((t) => <span key={t}>{en ? EN[t] || t : t}</span>)}</div>
             {b.buy && <a className="btn primary" href={b.buy} target="_blank" rel="noreferrer">{en ? "Get the book" : "책 구하기"}</a>}
           </div>
         </section>

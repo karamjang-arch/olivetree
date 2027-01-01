@@ -2113,3 +2113,5 @@ html.church .ev-detail.xmas .sv-ph{background:
 .fw-hero picture,.fw-hero img{display:block;width:100%;height:auto}
 .fw-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:700px){.fw-hero{padding:0}}
+.ch-card.bk.pic{background-size:cover;background-position:right center}.ch-card.bk.pic>*{max-width:54%;text-shadow:0 1px 8px rgba(8,30,40,.55)}
+.mb-poster{display:block;margin:0 0 22px;border-radius:20px;overflow:hidden;box-shadow:0 2px 4px rgba(20,30,40,.06),0 14px 30px -12px rgba(20,30,40,.35)}.mb-poster img{display:block;width:100%;height:auto}

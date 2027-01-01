@@ -1,7 +1,7 @@
 import { groupQuestions } from "../../../components/QuestionList";
 import { intoLifeCurrent, sermonFeatured, upcomingPosters, columnPicks, fmtDate } from "../../../lib/content";
 import { PAGES } from "../../../lib/church";
-import { libMonthly } from "../../../lib/library";
+import { libMonthly, posterOf } from "../../../lib/library";
 import { familyToday } from "../../../lib/family";
 
 export const revalidate = 86400;
@@ -12,6 +12,7 @@ const clean = (t = "") => t.replace(/\s*\\?\|\s*/g, " | ");
 export default async function Home() {
   const [il, { sunday }, posters, cols, { cur: book }] = await Promise.all([intoLifeCurrent(), sermonFeatured(), upcomingPosters(), columnPicks(), libMonthly()]);
   const fam = familyToday();
+  const poster = posterOf(book);
   return (
     <div className="ch-wrap">
       <section className={`ch-week${book && fam ? " n5" : book || fam ? " n4" : ""}`}>
@@ -48,8 +49,8 @@ export default async function Home() {
           <span className="go">주보 보기 →</span>
         </a>
         {book && (
-          <a href={`/library/${book.id}`} target="_top" className="ch-card bk">
-            <small>BOOK OF THE MONTH · {Number(book.month.slice(5))}월 이달의 책</small>
+          <a href={`/library/${book.id}`} target="_top" className={`ch-card bk${poster ? " pic" : ""}`} style={poster ? { backgroundImage: `linear-gradient(90deg,rgba(13,45,58,.6),rgba(13,45,58,0) 62%),url(${poster.card})` } : undefined}>
+            <small>{poster ? "" : "BOOK OF THE MONTH · "}{Number(book.month.slice(5))}월 이달의 책</small>
             <b>{book.title}</b>
             <em>{book.author}</em>
             <span className="go">함께 읽기 →</span>
