@@ -38,7 +38,7 @@ export default async function Ev({ params }) {
         </div>
         <div className="sv-body">
         {sermon && <div className="ev-apply"><span>이 예배의 설교 영상과 요약이 있습니다</span><Link href={`/sermon/${sermon.id}`}>설교 보기</Link></div>}
-        {(e.cover || e.poster) && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={e.cover ? `/api/cover/${e.id}` : `/api/poster/${e.id}?full=1`} alt={e.cover ? "" : `${e.title} 포스터`} /></figure>}
+        {(e.cover || e.poster) && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={e.cover ? `/api/cover/${e.id}` : `/api/poster/${e.id}?full=1&v=${e.v}`} alt={e.cover ? "" : `${e.title} 포스터`} /></figure>}
         {hasApply && <ApplyBar e={e} open={open} form={e.apply ? "" : form} />}
         <article className="post md ev-post"><Blocks blocks={e.blocks} ev /></article>
         {hasApply && open && (e.blocks || []).length > 4 && <ApplyBar e={e} open form={e.apply ? "" : form} />}
