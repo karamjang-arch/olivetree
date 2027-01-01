@@ -28,7 +28,8 @@ export default async function Home() {
         </a>
         {fam && (
           <a href={PAGES.family} target="_top" className="ch-card fam">
-            <small>FAMILY WORSHIP · 오늘의 가정예배</small>
+            <small>올리브 테이블 · 오늘의 가정예배</small>
+            <span className="ot" lang="en">Olive Table</span>
             <b>{fam.title.ko}</b>
             <em>{fam.ref.ko} · 나눔 질문 {fam.questions.length}개와 기도</em>
             <span className="go">온 가족이 함께 열기 →</span>
