@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 export const TYPES = [
   { k: "schedule", t: "교회 일정", c: "#c95b7a" },
   { k: "event", t: "행사", c: "#e0704f" },
-  { k: "sermon", t: "주일설교", c: "#8a5bb5" },
+  { k: "sermon", t: "주일·특별설교", c: "#8a5bb5" },
   { k: "dawn", t: "새벽설교", c: "#6f8db0" },
   { k: "honey", t: "꿀성경", c: "#b8935a" },
 ];
@@ -26,7 +26,7 @@ function byDay(items, on) {
   return m;
 }
 const Item = ({ it }) => {
-  const body = (<><i style={{ background: COLOR[it.type] }} /><small>{NAME[it.type]}</small><b>{it.title}</b></>);
+  const body = (<><i style={{ background: COLOR[it.type] }} /><small>{it.label || NAME[it.type]}</small><b>{it.title}</b></>);
   return it.href ? <Link href={it.href} className="cc-it">{body}<em>→</em></Link> : <div className="cc-it">{body}</div>;
 };
 
@@ -94,7 +94,7 @@ export function WeekStrip({ items, today }) {
             <div className="ws-h"><small>{DOW[new Date(d + "T12:00:00Z").getUTCDay()]}</small><b>{Number(d.slice(8))}</b></div>
             <div className="ws-l">
               {ev.slice(0, 3).map((it, i) => (
-                it.href ? <Link key={i} href={it.href} style={{ "--c": COLOR[it.type] }}>{it.type === "dawn" ? "새벽" : it.type === "sermon" ? "주일설교" : it.title}</Link>
+                it.href ? <Link key={i} href={it.href} style={{ "--c": COLOR[it.type] }}>{it.type === "dawn" ? "새벽" : it.type === "sermon" ? it.label : it.title}</Link>
                         : <span key={i} style={{ "--c": COLOR[it.type] }}>{it.title}</span>
               ))}
               {ev.length > 3 && <em>+{ev.length - 3}</em>}
