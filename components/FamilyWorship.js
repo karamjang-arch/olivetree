@@ -2,8 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const T = {
-  ko: { kicker: "FAMILY WORSHIP · 주님과 동행하는 2027", h: "오늘의 가정예배", lede: "하루 한 번, 온 가족이 함께 읽고 나누고 기도합니다.", today: "오늘", word: "오늘의 말씀", share: "함께 나눌 질문", pray: "함께 드리는 기도", read: "매일성경 본문", q: ["보기", "생각하기", "기대하기"], prev: "어제", next: "다음 날", toToday: "오늘로 돌아가기", week: "이번 주", none: "이 날의 가정예배는 아직 올라오지 않았습니다.", soon: "곧 첫 가정예배가 올라옵니다.", size: "글자 크기", noText: "성경을 펴서 함께 읽어 주세요.", ver: "개역개정", pw: "지난주", nw: "다음 주" },
-  en: { kicker: "FAMILY WORSHIP · WALK IN HIM 2027", h: "Today’s Family Worship", lede: "Once a day, read, share, and pray together as a family.", today: "Today", word: "Today’s Scripture", share: "Questions to Share", pray: "Prayer Together", read: "Daily reading", q: ["Look", "Think", "Look forward"], prev: "Previous", next: "Next day", toToday: "Back to today", week: "This week", none: "There is no family worship for this day yet.", soon: "The first family worship is coming soon.", size: "Text size", noText: "Please open your Bible and read together.", ver: "NKJV", pw: "Last week", nw: "Next week" },
+  ko: { kicker: "오늘의 가정예배 · 주님과 동행하는 2027", h: "올리브 테이블", lede: "하루 한 번, 온 가족이 식탁에 둘러앉아 함께 읽고 나누고 기도합니다.", today: "오늘", word: "오늘의 말씀", share: "함께 나눌 질문", pray: "함께 드리는 기도", read: "매일성경 본문", q: ["보기", "생각하기", "기대하기"], prev: "어제", next: "다음 날", toToday: "오늘로 돌아가기", week: "이번 주", none: "이 날의 가정예배는 아직 올라오지 않았습니다.", soon: "곧 첫 가정예배가 올라옵니다.", size: "글자 크기", noText: "성경을 펴서 함께 읽어 주세요.", ver: "개역개정", pw: "지난주", nw: "다음 주" },
+  en: { kicker: "TODAY’S FAMILY WORSHIP · WALK IN HIM 2027", h: "Olive Table", lede: "Once a day, gather around the table to read, share, and pray together.", today: "Today", word: "Today’s Scripture", share: "Questions to Share", pray: "Prayer Together", read: "Daily reading", q: ["Look", "Think", "Look forward"], prev: "Previous", next: "Next day", toToday: "Back to today", week: "This week", none: "There is no family worship for this day yet.", soon: "The first family worship is coming soon.", size: "Text size", noText: "Please open your Bible and read together.", ver: "NKJV", pw: "Last week", nw: "Next week" },
 };
 const DOW = { ko: ["일", "월", "화", "수", "목", "금", "토"], en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] };
 const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -20,7 +20,7 @@ const ICON = [
   <><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 5v3M4.6 9.6l2 1.8M19.4 9.6l-2 1.8" /></>,
 ];
 
-// 저녁 창가의 식탁 등불
+// 올리브 테이블: 등불 아래 펼친 성경과 올리브 가지
 function Lamp() {
   return (
     <svg className="fw-art" viewBox="0 0 320 240" aria-hidden="true">
@@ -33,7 +33,10 @@ function Lamp() {
       <path d="M40 196h272" stroke="#c99a63" strokeWidth="9" strokeLinecap="round" />
       <path d="M70 200v40M282 200v40" stroke="#a97a49" strokeWidth="8" />
       <path d="M176 186c-16-12-38-14-58-9v-32c20-5 42-3 58 9 16-12 38-14 58-9v32c-20-5-42-3-58 9z" fill="#fffaf0" /><path d="M176 154v32M132 156c11-1 22 1 32 6M132 167c11-1 22 1 32 6M188 162c10-5 21-7 32-6M188 173c10-5 21-7 32-6" stroke="#d9c49a" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      <path d="M252 190v-20h24v20zM276 174c9 0 9 12 0 12" fill="#8fb29b" stroke="#8fb29b" strokeWidth="3" /><path d="M68 190v-16h20v16zM88 177c8 0 8 10 0 10" fill="#d98c6c" stroke="#d98c6c" strokeWidth="3" />
+      <path d="M252 190v-20h24v20zM276 174c9 0 9 12 0 12" fill="#8fb29b" stroke="#8fb29b" strokeWidth="3" /><path d="M70 191c-5-10-3-20 3-25v-8h12v8c6 5 8 15 3 25z" fill="#e7dcc4" />
+      <path d="M79 158C78 138 70 120 54 106M79 158c2-20 10-34 24-44" stroke="#8fa86a" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <g fill="#a9c07e"><path d="M54 106c-12 0-17-7-18-15 11 0 18 6 18 15z" /><path d="M61 114c1-12 8-17 16-18 0 11-6 18-16 18z" /><path d="M68 125c-12 3-19-2-23-9 11-3 19 0 23 9z" /><path d="M75 139c-11 4-19 0-23-7 10-4 19-1 23 7z" /><path d="M103 114c1-12 8-16 16-17 0 11-6 17-16 17z" /><path d="M94 123c-5-10-1-18 6-23 5 9 3 18-6 23z" /><path d="M87 136c9-7 18-5 24 1-8 7-18 7-24-1z" /></g>
+      <g fill="#5f7540"><ellipse cx="66" cy="134" rx="4.6" ry="6.2" /><ellipse cx="97" cy="131" rx="4.6" ry="6.2" /><ellipse cx="58" cy="121" rx="4.2" ry="5.6" /></g>
       <path className="fw-st" d="M259 160c-4-6 4-8 0-14M269 160c-4-6 4-8 0-14" stroke="#e9d9b6" strokeWidth="2" fill="none" strokeLinecap="round" />
     </svg>
   );
@@ -84,7 +87,7 @@ export default function FamilyWorship({ days, today: built }) {
   return (
     <div className="fw" lang={lang} style={{ "--fw": SIZES[size] + "px" }}>
       <header className="fw-hero">
-        <div className="fw-ht"><small>{t.kicker}</small><h1>{t.h}</h1><p>{t.lede}</p></div>
+        <div className="fw-ht"><small>{t.kicker}</small><h1>{t.h}{lang === "ko" && <span lang="en">Olive Table</span>}</h1><p>{t.lede}</p></div>
         <Lamp />
       </header>
 
