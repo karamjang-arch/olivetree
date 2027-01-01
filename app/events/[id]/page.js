@@ -36,7 +36,7 @@ export default async function Ev({ params }) {
           {album && <AlbumButton url={album} />}
         </div>
         <div className="sv-body">
-        {e.cover && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={`/api/cover/${e.id}`} alt="" /></figure>}
+        {(e.cover || e.poster) && !(e.blocks || []).some((b) => b.type === "image") && <figure className="ev-hero"><img src={e.cover ? `/api/cover/${e.id}` : `/api/poster/${e.id}?full=1`} alt={e.cover ? "" : `${e.title} 포스터`} /></figure>}
         {hasApply && <ApplyBar e={e} open={open} form={e.apply ? "" : form} />}
         <article className="post md ev-post"><Blocks blocks={e.blocks} ev /></article>
         {hasApply && open && (e.blocks || []).length > 4 && <ApplyBar e={e} open form={e.apply ? "" : form} />}
