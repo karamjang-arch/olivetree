@@ -2,6 +2,7 @@ import { groupQuestions } from "../../../components/QuestionList";
 import { intoLifeCurrent, sermonFeatured, upcomingPosters, columnPicks, fmtDate } from "../../../lib/content";
 import { PAGES } from "../../../lib/church";
 import { libMonthly } from "../../../lib/library";
+import { familyToday } from "../../../lib/family";
 
 export const revalidate = 86400;
 export const metadata = { title: "이번 주", robots: { index: false, follow: false } };
@@ -10,9 +11,10 @@ const clean = (t = "") => t.replace(/\s*\\?\|\s*/g, " | ");
 
 export default async function Home() {
   const [il, { sunday }, posters, cols, { cur: book }] = await Promise.all([intoLifeCurrent(), sermonFeatured(), upcomingPosters(), columnPicks(), libMonthly()]);
+  const fam = familyToday();
   return (
     <div className="ch-wrap">
-      <section className={`ch-week${book ? " n4" : ""}`}>
+      <section className={`ch-week${book && fam ? " n5" : book || fam ? " n4" : ""}`}>
         <a href={PAGES.intolife} target="_top" className="ch-card il">
           <span className="il-glow" aria-hidden="true" />
           <svg className="il-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="40" /><circle cx="100" cy="100" r="70" /><circle cx="100" cy="100" r="98" /><circle className="d" cx="100" cy="2" r="2.5" /><circle className="d" cx="30" cy="100" r="2.5" /></svg>
@@ -24,6 +26,14 @@ export default async function Home() {
           <em>{il ? `${il.passage} · 나눔 질문 ${groupQuestions(il.questions).length}개` : "소그룹 나눔"}</em>
           <span className="go">이번 주 나눔 열기 →</span>
         </a>
+        {fam && (
+          <a href={PAGES.family} target="_top" className="ch-card fam">
+            <small>FAMILY WORSHIP · 오늘의 가정예배</small>
+            <b>{fam.title.ko}</b>
+            <em>{fam.ref.ko} · 나눔 질문 {fam.questions.length}개와 기도</em>
+            <span className="go">온 가족이 함께 열기 →</span>
+          </a>
+        )}
         <a href={PAGES.sermon} target="_top" className="ch-card sm" style={sunday?.video || sunday?.cover ? { backgroundImage: `linear-gradient(180deg,rgba(15,42,71,.55),rgba(15,42,71,.92)),${sunday.video ? `url(https://i.ytimg.com/vi/${sunday.video}/hqdefault.jpg)` : `url(/api/cover/${sunday.id})`}` } : undefined}>
           <small>SUNDAY · 주일설교</small>
           <b>{sunday ? clean(sunday.title) : "설교"}</b>
