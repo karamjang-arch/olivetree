@@ -1,6 +1,7 @@
 import { groupQuestions } from "../../../components/QuestionList";
 import { intoLifeCurrent, sermonFeatured, upcomingPosters, columnPicks, fmtDate } from "../../../lib/content";
 import { PAGES } from "../../../lib/church";
+import { libMonthly } from "../../../lib/library";
 
 export const revalidate = 86400;
 export const metadata = { title: "이번 주", robots: { index: false, follow: false } };
@@ -8,10 +9,10 @@ export const metadata = { title: "이번 주", robots: { index: false, follow: f
 const clean = (t = "") => t.replace(/\s*\\?\|\s*/g, " | ");
 
 export default async function Home() {
-  const [il, { sunday }, posters, cols] = await Promise.all([intoLifeCurrent(), sermonFeatured(), upcomingPosters(), columnPicks()]);
+  const [il, { sunday }, posters, cols, { cur: book }] = await Promise.all([intoLifeCurrent(), sermonFeatured(), upcomingPosters(), columnPicks(), libMonthly()]);
   return (
     <div className="ch-wrap">
-      <section className="ch-week">
+      <section className={`ch-week${book ? " n4" : ""}`}>
         <a href={PAGES.intolife} target="_top" className="ch-card il">
           <span className="il-glow" aria-hidden="true" />
           <svg className="il-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="40" /><circle cx="100" cy="100" r="70" /><circle cx="100" cy="100" r="98" /><circle className="d" cx="100" cy="2" r="2.5" /><circle className="d" cx="30" cy="100" r="2.5" /></svg>
@@ -35,6 +36,14 @@ export default async function Home() {
           <em>예배 순서와 교회 소식</em>
           <span className="go">주보 보기 →</span>
         </a>
+        {book && (
+          <a href={`/library/${book.id}`} target="_top" className="ch-card bk">
+            <small>BOOK OF THE MONTH · {Number(book.month.slice(5))}월 이달의 책</small>
+            <b>{book.title}</b>
+            <em>{book.author}</em>
+            <span className="go">함께 읽기 →</span>
+          </a>
+        )}
       </section>
 
       {posters.length > 0 && (
