@@ -1,0 +1,1701 @@
+{
+ "month": "2027-01",
+ "series": {
+  "ko": "오늘의 가정예배",
+  "en": "Today's Family Worship"
+ },
+ "labels": {
+  "passage": {
+   "ko": "오늘의 말씀",
+   "en": "Today's Scripture"
+  },
+  "questions": {
+   "ko": "함께 나눌 질문",
+   "en": "Questions to Share"
+  },
+  "prayer": {
+   "ko": "함께 드리는 기도",
+   "en": "Prayer Together"
+  },
+  "reading": {
+   "ko": "매일성경 본문",
+   "en": "Daily reading"
+  }
+ },
+ "days": [
+  {
+   "date": "2027-01-01",
+   "weekday": {
+    "ko": "금요일",
+    "en": "Friday"
+   },
+   "title": {
+    "ko": "이름을 기억하시는 하나님",
+    "en": "The God Who Remembers Names"
+   },
+   "reading": {
+    "ko": "마태복음 1:1–17",
+    "en": "Matthew 1:1–17"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 1:1, 17",
+     "en": "Matthew 1:1, 17"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "1절은 예수 그리스도를 누구와 누구의 자손이라고 말하나요?",
+     "en": "Whose Son does verse 1 say Jesus Christ is?"
+    },
+    {
+     "ko": "마태는 왜 예수님의 이야기를 긴 이름들로 시작했을까요?",
+     "en": "Why do you think Matthew began the story of Jesus with a long list of names?"
+    },
+    {
+     "ko": "오랜 세대에 걸쳐 약속을 이루신 하나님은 우리 가정에 앞으로 무엇을 하실까요?",
+     "en": "God kept His promise through many generations; what will He do for our family in the days ahead?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "우리가 주님 안에서 기뻐하고 즐거워합니다. 기쁨의 노래로 새해의 문을 엽니다. 예수님 안에는 얼마나 큰 하늘이 담겨 있는지요. 다함없는 복의 강이 주님에게서 흘러나옵니다. 사랑하는 주 예수님, 주님은 지금 우리의 몫이십니다. 올해 우리가 주님이 얼마나 귀하신지 깊이 알게 하셔서, 첫날부터 마지막 날까지 주님 안에서 기뻐하고 즐거워하게 하옵소서.",
+     "en": "We will be glad and rejoice in you. We will open the gates of the year to the sweet strains of the harp of joy. What heavens are laid up in Jesus! What rivers of infinite bliss have their source, and every drop of their fullness in Him! Since, O sweet Lord Jesus, you are the present portion of your people, favor us this year with such a sense of your preciousness that from its first to its last day, we may be glad and rejoice in you."
+    },
+    "source": {
+     "ko": "찰스 스펄전 (19세기 영국의 설교자), Daily Help",
+     "en": "Charles Spurgeon (1834–1892), Daily Help"
+    },
+    "db_id": "XM-038"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "weekday": {
+    "ko": "토요일",
+    "en": "Saturday"
+   },
+   "title": {
+    "ko": "우리와 함께 계시는 하나님",
+    "en": "God With Us"
+   },
+   "reading": {
+    "ko": "마태복음 1:18–25",
+    "en": "Matthew 1:18–25"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 1:21–23",
+     "en": "Matthew 1:21–23"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "본문에 나오는 아기의 두 이름은 무엇인가요?",
+     "en": "What two names are given to the Child in these verses?"
+    },
+    {
+     "ko": "하나님은 왜 멀리서 돕지 않으시고 우리와 함께 계시려고 오셨을까요?",
+     "en": "Why do you think God came to be with us instead of helping from far away?"
+    },
+    {
+     "ko": "우리와 함께 계시는 하나님은 혼자라고 느끼는 날의 우리에게 앞으로 무엇을 하실까요?",
+     "en": "What will \"God with us\" do for us on the days we feel alone?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 독생자를 우리에게 주셔서 우리와 같은 사람이 되게 하시고 동정녀에게서 나게 하셨습니다. 거듭나서 은혜로 주님의 자녀가 된 우리를 날마다 성령으로 새롭게 하옵소서. 성부와 성령과 함께 한 하나님으로 영원히 살아 다스리시는 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "Almighty God, who has given us your only begotten Son to take our nature upon him, and as at this time to be born of a pure virgin; grant that we being regenerate and made your children by adoption and grace, may daily be renewed by your Holy Spirit, through our Lord Jesus Christ, who lives and reigns with you and the same Spirit, ever one God, world without end. Amen."
+    },
+    "source": {
+     "ko": "조지 휫필드 (18세기 영국의 전도자)가 옮겨 쓴 공동기도서의 성탄 기도",
+     "en": "The Christmas collect of the Book of Common Prayer, as used by George Whitefield (1714–1770)"
+    },
+    "db_id": "P400-341"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "weekday": {
+    "ko": "일요일",
+    "en": "Sunday"
+   },
+   "title": {
+    "ko": "별을 따라온 사람들",
+    "en": "Those Who Followed the Star"
+   },
+   "reading": {
+    "ko": "마태복음 2:1–12",
+    "en": "Matthew 2:1–12"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 2:9–11",
+     "en": "Matthew 2:9–11"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "박사들은 집에 들어가 아기를 보고 무엇을 했나요?",
+     "en": "What did the wise men do when they came into the house and saw the young Child?"
+    },
+    {
+     "ko": "박사들은 별을 보고 왜 그토록 크게 기뻐했을까요?",
+     "en": "Why do you think the wise men rejoiced so greatly when they saw the star?"
+    },
+    {
+     "ko": "별로 박사들을 이끄신 하나님은 우리 가정을 앞으로 어떻게 예수님께 이끄실까요?",
+     "en": "God led the wise men by a star; how will He lead our family to Jesus in the days ahead?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "하나님, 별을 이끄셔서 독생자를 온 세상 사람들에게 나타내셨습니다. 지금 믿음으로 주님을 아는 우리가, 이 삶을 마친 뒤에는 주님의 영광을 얼굴로 뵙게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "O God, who by the leading of a star manifested your only begotten Son to the Gentiles: mercifully grant that we, who know you now by faith, may after this life have the fruition of your glorious Godhead; through Jesus Christ our Lord, Amen."
+    },
+    "source": {
+     "ko": "공동기도서 (1892년판), 주현절 기도",
+     "en": "The Book of Common Prayer (1892), collect for the Epiphany"
+    },
+    "db_id": "XM-044"
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "weekday": {
+    "ko": "월요일",
+    "en": "Monday"
+   },
+   "title": {
+    "ko": "가정을 지키시는 하나님",
+    "en": "The God Who Guards a Family"
+   },
+   "reading": {
+    "ko": "마태복음 2:13–23",
+    "en": "Matthew 2:13–23"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 2:13–15",
+     "en": "Matthew 2:13–15"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "요셉은 언제 일어나 아기와 그의 어머니를 데리고 떠났나요?",
+     "en": "When did Joseph arise and take the young Child and His mother?"
+    },
+    {
+     "ko": "요셉은 왜 날이 밝기를 기다리지 않았을까요?",
+     "en": "Why do you think Joseph did not wait until morning?"
+    },
+    {
+     "ko": "아기 예수님을 지키신 하나님은 우리 가정을 앞으로 어떻게 지키실까요?",
+     "en": "God kept the Child Jesus safe; how will He watch over our family in the days ahead?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 하늘에 계신 우리 아버지, 주님은 외로운 이들에게 가정을 주시는 분입니다. 주님의 백성이 살아가는 가정들을 주님의 끊임없는 돌보심에 맡겨 드립니다. 모든 쓴 뿌리와 헛된 영광을 구하는 마음과 이생의 자랑을 멀리 물리쳐 주옵소서. 믿음과 덕과 지식과 절제와 인내와 경건으로 그 가정들을 채워 주옵소서. 부부를 변함없는 사랑으로 묶어 주시고, 부모의 마음을 자녀에게로, 자녀의 마음을 부모에게로 돌이켜 주옵소서. 우리 모두 안에 뜨거운 사랑을 일으키셔서, 언제나 형제의 사랑으로 서로 아끼게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "ALMIGHTY God, our heavenly Father, who settest the solitary in families; We commend to thy continual care the homes in which thy people dwell. Put far from them, we beseech thee, every root of bitterness, the desire of vain-glory, and the pride of life. Fill them with faith, virtue, knowledge, temperance, patience, godliness. Knit together in constant affection those who, in holy wedlock, have been made one flesh; turn the heart of the fathers to the children, and the heart of the children to the fathers; and so enkindle fervent charity among us all, that we be evermore kindly affectioned with brotherly love; through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "공동기도서 (1928년판), 가정기도 「이 땅의 가정들을 위하여」",
+     "en": "The Book of Common Prayer (1928), Family Prayer, \"For a Blessing on the Families of the Land\""
+    },
+    "db_id": "BCP-032"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": {
+    "ko": "화요일",
+    "en": "Tuesday"
+   },
+   "title": {
+    "ko": "돌이키라고 부르시는 하나님",
+    "en": "The God Who Calls Us to Turn"
+   },
+   "reading": {
+    "ko": "마태복음 3:1–12",
+    "en": "Matthew 3:1–12"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 3:1–3, 8",
+     "en": "Matthew 3:1–3, 8"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "세례 요한은 무엇이 가까이 왔다고 전파했나요?",
+     "en": "What did John the Baptist say is at hand?"
+    },
+    {
+     "ko": "요한은 왜 회개에 \"열매\"가 있어야 한다고 했을까요?",
+     "en": "Why do you think John said that repentance should bear fruit?"
+    },
+    {
+     "ko": "천국을 가까이 가져오신 하나님은 돌이키는 우리에게 앞으로 무엇을 하실까요?",
+     "en": "God has brought His kingdom near; what will He do for us as we turn to Him?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하시고 영원하신 하나님, 주님은 지으신 것을 하나도 미워하지 않으시고, 돌이키는 모든 이의 죄를 용서하십니다. 우리 안에 새롭고 뉘우치는 마음을 지어 주옵소서. 우리가 죄를 슬퍼하며 우리의 연약함을 고백할 때, 모든 자비의 하나님께 온전한 용서를 받게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "Almighty and everlasting God, who hates nothing that you have made, and forgives the sins of all them that are penitent; create and make in us new and contrite hearts, that we, worthily lamenting our sins, and acknowledging our wretchedness, may obtain of you the God of all mercy, perfect remission and forgiveness, through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "조지 휫필드 (18세기 영국의 전도자)가 옮겨 쓴 공동기도서의 기도",
+     "en": "A collect of the Book of Common Prayer, as used by George Whitefield (1714–1770)"
+    },
+    "db_id": "P400-347"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "weekday": {
+    "ko": "수요일",
+    "en": "Wednesday"
+   },
+   "title": {
+    "ko": "사랑하는 아들이라 부르시는 하나님",
+    "en": "The God Who Says \"My Beloved Son\""
+   },
+   "reading": {
+    "ko": "마태복음 3:13–4:11",
+    "en": "Matthew 3:13–4:11"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 3:16–17",
+     "en": "Matthew 3:16–17"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "하늘에서 들린 소리는 예수님을 무엇이라고 불렀나요?",
+     "en": "What did the voice from heaven call Jesus?"
+    },
+    {
+     "ko": "하나님은 왜 예수님이 일을 시작하시기 전에 이 말씀을 하셨을까요?",
+     "en": "Why do you think God said this before Jesus began His work?"
+    },
+    {
+     "ko": "예수님을 사랑하는 아들이라 부르신 하나님은 예수님을 믿는 우리 가정에 앞으로 무엇을 하실까요?",
+     "en": "God called Jesus His beloved Son; what will He do for our family, who belong to Jesus?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 주님은 오늘도 우리에게 아버지로 다정하게 자신을 보여 주시고, 독생자 안에서 그 사랑의 귀한 보증을 주셨습니다. 우리가 자신을 온전히 주님께 드리고, 자녀가 아버지께 드리는 기쁜 섬김과 순종을 드리게 하옵소서. 우리를 자녀 삼으신 그 은혜를 굳게 붙드는 것이 우리 삶의 목적이 되게 하시고, 마침내 영원한 나라에서 주님의 아들 그리스도 예수와 함께 그 열매를 누리게 하옵소서. 아멘.",
+     "en": "Grant, Almighty God, that inasmuch as you show yourself to us at this day so kindly as a father, having presented to us a singular and an invaluable pledge of your favor in your only begotten Son—O grant that we may entirely devote ourselves to you, and truly render you that free service and obedience which is due to a father, so that we may have no other object in life but to confirm that adoption, with which you have once favored us, until we at length, being gathered into your eternal kingdom, shall partake of its fruit, together with Christ Jesus your Son. Amen."
+    },
+    "source": {
+     "ko": "장 칼빈 (16세기 제네바의 종교개혁자), 호세아 강의를 마치며 드린 기도",
+     "en": "John Calvin (1509–1564), prayer after a lecture on Hosea"
+    },
+    "db_id": "P400-087"
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "weekday": {
+    "ko": "목요일",
+    "en": "Thursday"
+   },
+   "title": {
+    "ko": "어둠에 비친 큰 빛",
+    "en": "A Great Light in the Darkness"
+   },
+   "reading": {
+    "ko": "마태복음 4:12–25",
+    "en": "Matthew 4:12–25"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 4:16, 18–20",
+     "en": "Matthew 4:16, 18–20"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 두 형제에게 무엇이 되게 하겠다고 말씀하셨나요?",
+     "en": "What did Jesus say He would make the two brothers?"
+    },
+    {
+     "ko": "두 사람은 어떻게 곧 그물을 버려두고 예수님을 따를 수 있었을까요?",
+     "en": "How do you think they were able to leave their nets at once and follow Him?"
+    },
+    {
+     "ko": "어부들을 먼저 찾아가 부르신 예수님은 우리 가정을 앞으로 어떤 일로 부르실까요?",
+     "en": "Jesus came to the fishermen first and called them; to what will He call our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "주님, 우리 영혼이 새벽부터 주님을 바라봅니다. 우리가 언제나 어둠에서 빛으로 서둘러 나아가게 하옵소서. 마음의 안개가 모두 걷히고, 주님의 충만한 빛이 우리 안에 머물게 하옵소서.",
+     "en": "O Lord, unto whom our soul watches from the light, grant that we may always hasten from darkness to light; that the mist of the mind may utterly pass away, and the fullness of your light abide in us."
+    },
+    "source": {
+     "ko": "모사라베 예배문 (옛 스페인 교회의 기도)",
+     "en": "The Mozarabic Office (ancient Spanish liturgy)"
+    },
+    "db_id": "XM-005"
+   }
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": {
+    "ko": "금요일",
+    "en": "Friday"
+   },
+   "title": {
+    "ko": "복이 있는 사람",
+    "en": "Blessed Are They"
+   },
+   "reading": {
+    "ko": "마태복음 5:1–12",
+    "en": "Matthew 5:1–12"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 5:3–6",
+     "en": "Matthew 5:3–6"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 어떤 사람들이 복이 있다고 말씀하시나요?",
+     "en": "Whom does Jesus call blessed in these verses?"
+    },
+    {
+     "ko": "예수님은 왜 심령이 가난한 사람과 애통하는 사람을 복이 있다고 하셨을까요?",
+     "en": "Why do you think Jesus called the poor in spirit and those who mourn blessed?"
+    },
+    {
+     "ko": "의에 주리고 목마른 이를 배부르게 하시는 하나님은 우리 가정을 앞으로 무엇으로 채우실까요?",
+     "en": "God fills those who hunger and thirst for righteousness; with what will He fill our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "주님, 주님의 은혜가 언제나 우리보다 앞서가고 우리 뒤를 따르게 하옵소서. 그 은혜로 우리가 늘 선한 일에 힘쓰게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "Lord, we pray that your grace may always prevent and follow us; and make us continually to be given to all good works, through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "조지 휫필드 (18세기 영국의 전도자)가 옮겨 쓴 공동기도서의 기도",
+     "en": "A collect of the Book of Common Prayer, as used by George Whitefield (1714–1770)"
+    },
+    "db_id": "P400-336"
+   }
+  },
+  {
+   "date": "2027-01-09",
+   "weekday": {
+    "ko": "토요일",
+    "en": "Saturday"
+   },
+   "title": {
+    "ko": "세상의 빛",
+    "en": "The Light of the World"
+   },
+   "reading": {
+    "ko": "마태복음 5:13–20",
+    "en": "Matthew 5:13–20"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 5:14–16",
+     "en": "Matthew 5:14–16"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 우리를 무엇이라고 부르시나요?",
+     "en": "What does Jesus call us in verse 14?"
+    },
+    {
+     "ko": "사람들은 우리의 착한 행실을 보고 왜 우리가 아니라 하늘 아버지께 영광을 돌리게 될까요?",
+     "en": "Why would people who see our good works glorify our Father in heaven rather than us?"
+    },
+    {
+     "ko": "우리를 세상의 빛이라 부르신 예수님은 우리 집을 통해 앞으로 누구를 비추실까요?",
+     "en": "Jesus calls us the light of the world; whom will He give light to through our home?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "하늘에 계신 아버지, 오늘 하루를 온전히 아버지를 섬기는 데 드리게 하옵소서. 우리의 생각과 말과 행동이 모두 아버지의 이름을 영화롭게 하고 모든 사람에게 선한 본이 되어, 그들이 우리의 착한 행실을 보고 하늘에 계신 아버지께 영광을 돌리게 하옵소서. 아버지는 오직 은혜와 사랑으로 우리를 아버지의 형상대로 지으셨을 뿐 아니라, 사랑하는 아들 예수 그리스도와 함께 세상이 시작되기 전에 예비하신 영원한 나라를 물려받을 상속자로 택하셨습니다. 우리의 믿음과 지식을 자라게 하시고, 성령으로 우리 마음을 밝혀 주셔서, 이 땅에 사는 동안 경건하고 흠 없는 삶을 살게 하옵소서.",
+     "en": "O heavenly Father, grant that we may bestow this day wholly in your service, so that all our thoughts, words, and deeds may redound to the glory of your Name and good example to all men, who, seeing our good works, may glorify you our heavenly Father. And since of your mere favor and love you have not only created us in your own similitude and likeness, but also have chosen us to be heirs with your dear Son Jesus Christ, of that immortal kingdom which you prepared for us before the beginning of the world, we ask you to increase our faith and knowledge, and to lighten our hearts with your Holy Spirit, so that we may in the meantime live in godly conversation and integrity of life."
+    },
+    "source": {
+     "ko": "존 녹스 (16세기 스코틀랜드의 종교개혁자)",
+     "en": "John Knox (c. 1514–1572)"
+    },
+    "db_id": "P400-264"
+   }
+  },
+  {
+   "date": "2027-01-10",
+   "weekday": {
+    "ko": "일요일",
+    "en": "Sunday"
+   },
+   "title": {
+    "ko": "먼저 가서 화목하고",
+    "en": "First Be Reconciled"
+   },
+   "reading": {
+    "ko": "마태복음 5:21–32",
+    "en": "Matthew 5:21–32"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 5:23–24",
+     "en": "Matthew 5:23–24"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 예물을 드리기 전에 먼저 무엇을 하라고 하시나요?",
+     "en": "What does Jesus tell us to do first, before offering our gift?"
+    },
+    {
+     "ko": "예수님은 왜 예물을 제단 앞에 두고 먼저 가라고 하셨을까요?",
+     "en": "Why do you think Jesus said to leave the gift before the altar and go first?"
+    },
+    {
+     "ko": "먼저 화목하라고 하신 예수님은 우리 가정의 서먹한 마음을 앞으로 어떻게 풀어 주실까요?",
+     "en": "Jesus tells us to be reconciled first; how will He mend what is strained among us?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "주님, 사랑이 없으면 우리가 하는 모든 일이 아무것도 아니라고 가르쳐 주셨습니다. 성령을 보내셔서 가장 귀한 선물인 사랑을 우리 마음에 부어 주옵소서. 사랑은 평화와 모든 덕을 하나로 묶는 띠이며, 사랑 없이 사는 사람은 주님 앞에서 죽은 사람과 같습니다. 독생자 예수 그리스도를 위하여 이 기도를 들어주옵소서. 아멘.",
+     "en": "O Lord, who has taught us that all our doings without charity are worth nothing; send your Holy Ghost, and pour into our hearts that most excellent gift of charity, the very bond of peace and of all virtues, without which, whoever lives is counted dead before you. Grant this, for your only Son Jesus Christ’s sake. Amen."
+    },
+    "source": {
+     "ko": "조지 휫필드 (18세기 영국의 전도자)가 옮겨 쓴 공동기도서의 기도",
+     "en": "A collect of the Book of Common Prayer, as used by George Whitefield (1714–1770)"
+    },
+    "db_id": "P400-340"
+   }
+  },
+  {
+   "date": "2027-01-11",
+   "weekday": {
+    "ko": "월요일",
+    "en": "Monday"
+   },
+   "title": {
+    "ko": "원수를 사랑하라",
+    "en": "Love Your Enemies"
+   },
+   "reading": {
+    "ko": "마태복음 5:33–48",
+    "en": "Matthew 5:33–48"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 5:43–45",
+     "en": "Matthew 5:43–45"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "하늘 아버지는 해와 비를 누구에게 주시나요?",
+     "en": "On whom does the Father make His sun rise and send rain?"
+    },
+    {
+     "ko": "예수님은 왜 원수를 사랑하는 사람이 하늘 아버지의 아들이 된다고 하셨을까요?",
+     "en": "Why do you think Jesus said that those who love their enemies are sons of the Father in heaven?"
+    },
+    {
+     "ko": "악인과 선인에게 해를 비추시는 아버지는 우리가 사랑하기 어려운 사람에게 앞으로 무엇을 하실까요?",
+     "en": "The Father makes His sun rise on the evil and on the good; what will He do for the person we find hard to love?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 주님은 서로 의롭게 대하고 사랑과 선의를 베풀라 하심으로 우리의 인내를 단련하십니다. 우리가 서로에게 이리가 되지 않게 하옵소서. 주님이 명하신 정의와 친절을 행하며 우리가 참으로 주님의 자녀임을 나타내게 하옵소서. 평생 옳고 바른 것을 따르다가, 하늘에 예비된 복을 마침내 누리게 하옵소서. 우리 주 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "Grant, Almighty God, that as you are pleased to try our patience by requiring mutual justice and the offices of love and benevolence—O grant that we may not be wolves one to another, but show ourselves to be really your children by observing all those duties of justice and kindness which you command, and thus follow what is right and just through the whole course of our life, that we may at length enjoy that blessedness which is laid up for us in heaven, through Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "장 칼빈 (16세기 제네바의 종교개혁자), 소선지서 강의를 마치며 드린 기도",
+     "en": "John Calvin (1509–1564), prayer after a lecture on the Minor Prophets"
+    },
+    "db_id": "P400-129"
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": {
+    "ko": "화요일",
+    "en": "Tuesday"
+   },
+   "title": {
+    "ko": "은밀한 중에 보시는 아버지",
+    "en": "The Father Who Sees in Secret"
+   },
+   "reading": {
+    "ko": "마태복음 6:1–18",
+    "en": "Matthew 6:1–18"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 6:6–8",
+     "en": "Matthew 6:6–8"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "8절은 우리가 구하기 전에 아버지께서 무엇을 아신다고 말하나요?",
+     "en": "What does verse 8 say the Father knows before we ask Him?"
+    },
+    {
+     "ko": "이미 다 아시는 아버지는 왜 우리에게 기도하라고 하실까요?",
+     "en": "If the Father already knows, why do you think He still invites us to pray?"
+    },
+    {
+     "ko": "은밀한 중에 보시는 아버지는 우리 가정의 기도에 앞으로 어떻게 갚으실까요?",
+     "en": "The Father sees in secret; how will He reward the prayers of our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "이스라엘의 하나님, 예수 그리스도의 하나님, 영원히 우리의 하나님이신 주님, 성령으로 우리를 도우셔서 주님께 바르게 나아가게 하옵소서. 깊이 공경하되 종처럼 무서워하지 않게 하시고, 거룩한 담대함으로 나아가되 함부로 하지 않게 하옵소서. 자녀로서 아버지께 말씀드리는 법을 가르쳐 주시고, 피조물로서 우리를 지으신 분 앞에 엎드리는 법도 가르쳐 주옵소서.",
+     "en": "God of Israel, God of Jesus Christ, our God forever and ever; help us now by the sacred Spirit, to approach you aright, with deepest reverence, but not with servile fear; with holiest boldness, but not with presumption. Oh teach us as children to speak to the Father, and yet, as creatures to bow before our Maker."
+    },
+    "source": {
+     "ko": "찰스 스펄전 (19세기 영국의 설교자), The Pastor in Prayer",
+     "en": "Charles Spurgeon (1834–1892), The Pastor in Prayer"
+    },
+    "db_id": "P400-282"
+   }
+  },
+  {
+   "date": "2027-01-13",
+   "weekday": {
+    "ko": "수요일",
+    "en": "Wednesday"
+   },
+   "title": {
+    "ko": "먼저 그의 나라를",
+    "en": "Seek First the Kingdom"
+   },
+   "reading": {
+    "ko": "마태복음 6:19–34",
+    "en": "Matthew 6:19–34"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 6:31–33",
+     "en": "Matthew 6:31–33"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 무엇을 염려하지 말라고 하시나요?",
+     "en": "What does Jesus tell us not to worry about?"
+    },
+    {
+     "ko": "예수님은 왜 먼저 그의 나라와 그의 의를 구하라고 하셨을까요?",
+     "en": "Why do you think Jesus said to seek first the kingdom of God and His righteousness?"
+    },
+    {
+     "ko": "우리에게 있어야 할 것을 아시는 하늘 아버지는 우리 가정에 앞으로 무엇을 더하실까요?",
+     "en": "Our heavenly Father knows what we need; what will He add to our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "사랑이 한없으신 아버지, 아버지는 우리가 모든 일에 감사하고, 아버지를 잃는 것 외에는 아무것도 두려워하지 않으며, 우리를 돌보시는 아버지께 모든 염려를 맡기기를 원하십니다. 믿음 없는 두려움과 세상의 염려에서 우리를 지켜 주옵소서. 이 땅의 어떤 구름도, 아들 우리 주 예수 그리스도 안에서 보여 주신 영원한 사랑의 빛을 가리지 못하게 하옵소서. 아멘.",
+     "en": "O MOST loving Father, who willest us to give thanks for all things, to dread nothing but the loss of thee, and to cast all our care on thee, who carest for us; Preserve us from faithless fears and worldly anxieties, and grant that no clouds of this mortal life may hide from us the light of that love which is immortal, and which thou hast manifested unto us in thy Son, Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "공동기도서 (1928년판), 가정기도 「신뢰를 구하며」",
+     "en": "The Book of Common Prayer (1928), Family Prayer, \"For Trustfulness\""
+    },
+    "db_id": "BCP-021"
+   }
+  },
+  {
+   "date": "2027-01-14",
+   "weekday": {
+    "ko": "목요일",
+    "en": "Thursday"
+   },
+   "title": {
+    "ko": "구하라, 찾으라, 두드리라",
+    "en": "Ask, Seek, Knock"
+   },
+   "reading": {
+    "ko": "마태복음 7:1–12",
+    "en": "Matthew 7:1–12"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 7:7–11",
+     "en": "Matthew 7:7–11"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 구하고 찾고 두드리는 사람에게 어떤 일이 있다고 하시나요?",
+     "en": "What does Jesus say happens to those who ask, seek, and knock?"
+    },
+    {
+     "ko": "예수님은 왜 하나님을 자식에게 좋은 것을 주는 아버지에 비유하셨을까요?",
+     "en": "Why do you think Jesus compared God to a father who gives good gifts to his children?"
+    },
+    {
+     "ko": "좋은 것으로 주시는 하늘 아버지는 우리 가정이 구하는 것에 앞으로 어떻게 답하실까요?",
+     "en": "Our Father in heaven gives good things; how will He answer what our family asks?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "주님, 주님은 지금처럼 함께 모여 기도하는 것도, 은밀한 곳에서 기도하는 것도 가르쳐 주셨습니다. 두세 사람이 주님의 이름으로 모여 구하면 들어주시겠다고 약속하셨습니다. 이제 주님의 종들이 구하는 것을 필요에 따라 이루어 주옵소서. 이 세상에서는 주님의 진리를 알게 하시고, 오는 세상에서는 영원한 생명을 주옵소서. 하나님은 선하시고 사랑이 많으시니, 영광과 다스림과 존귀가 이제와 영원히 주님께 있습니다. 아멘.",
+     "en": "O you who taught us to pray both in common as we do now, and in secret, and who promised to grant the supplications of two or three gathered together in your name—now fulfill the requests of your servants according to their wants, granting us in this world the knowledge of your truth, and in the world to come, life everlasting. For you, O God, are beneficent and loving; and unto you belong glory, dominion and honor; now and ever. Amen."
+    },
+    "source": {
+     "ko": "아르메니아 교회의 옛 예배문",
+     "en": "Liturgy of the Armenian Church"
+    },
+    "db_id": "P400-392"
+   }
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": {
+    "ko": "금요일",
+    "en": "Friday"
+   },
+   "title": {
+    "ko": "좁은 문",
+    "en": "The Narrow Gate"
+   },
+   "reading": {
+    "ko": "마태복음 7:13–20",
+    "en": "Matthew 7:13–20"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 7:13–14",
+     "en": "Matthew 7:13–14"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 생명으로 인도하는 문과 길이 어떠하다고 말씀하시나요?",
+     "en": "How does Jesus describe the gate and the way that lead to life?"
+    },
+    {
+     "ko": "생명으로 인도하는 길을 찾는 사람은 왜 적을까요?",
+     "en": "Why do you think there are few who find it?"
+    },
+    {
+     "ko": "좁은 문으로 들어가라고 부르신 예수님은 그 길에서 우리 가정을 앞으로 어떻게 이끄실까요?",
+     "en": "Jesus calls us to enter by the narrow gate; how will He lead our family along that way?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 주님은 독생자 안에서 주님의 영광을 우리에게 보여 주셨고, 지금도 복음의 거울로 날마다 그리스도를 우리 앞에 비추어 주십니다. 우리가 그분께 눈을 고정하여 길을 잃지 않게 하시고, 악한 꾀와 사탄의 속임과 세상의 유혹에 이리저리 끌려다니지 않게 하옵소서. 평생 믿음의 순종 안에 굳게 서게 하시고, 지금은 우리 안에 희미하게 빛나는 주님의 영원한 영광의 형상으로 마침내 온전히 변화되게 하옵소서. 우리 주 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "Grant, Almighty God, that as you once appeared in the person of your only begotten Son, and have rendered in him your glory visible to us, and as you daily set forth to us the same Christ in the glass of your gospel—O grant that we, fixing our eyes on him, may not go astray, nor be led here and there after wicked inventions, the fallacies of Satan, and the allurements of this world. But may we continue firm in the obedience of faith, and persevere in it through the whole course of our life, until we are at length fully transformed into the image of your eternal glory, which now in part shines in us, through the same Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "장 칼빈 (16세기 제네바의 종교개혁자), 소선지서 강의를 마치며 드린 기도",
+     "en": "John Calvin (1509–1564), prayer after a lecture on the Minor Prophets"
+    },
+    "db_id": "P400-083"
+   }
+  },
+  {
+   "date": "2027-01-16",
+   "weekday": {
+    "ko": "토요일",
+    "en": "Saturday"
+   },
+   "title": {
+    "ko": "반석 위에 지은 집",
+    "en": "The House on the Rock"
+   },
+   "reading": {
+    "ko": "마태복음 7:21–29",
+    "en": "Matthew 7:21–29"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 7:24–27",
+     "en": "Matthew 7:24–27"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "비가 내리고 바람이 불 때 두 집은 각각 어떻게 되었나요?",
+     "en": "What happened to each house when the rain fell and the winds blew?"
+    },
+    {
+     "ko": "같은 비바람을 만났는데 두 집의 끝은 왜 달랐을까요?",
+     "en": "The same storm beat on both houses; why do you think they ended so differently?"
+    },
+    {
+     "ko": "말씀을 반석으로 주신 예수님은 비바람이 올 때 우리 집을 앞으로 어떻게 붙드실까요?",
+     "en": "Jesus gives us His words as a rock; how will He hold our home when the storm comes?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 오늘 우리가 귀로 들은 말씀을 은혜로 우리 마음 깊은 곳에 심어 주옵소서. 그 말씀이 우리 안에서 선한 삶의 열매를 맺어, 주님의 이름이 존귀와 찬양을 받게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "Grant, we ask you, Almighty God, that the words which we have heard this day with our outward ears, may through your grace be so grafted inwardly in our hearts, that they may bring forth in us the fruit of good living, to the honor and praise of your name, through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "조지 휫필드 (18세기 영국의 전도자)가 옮겨 쓴 공동기도서의 기도",
+     "en": "A collect of the Book of Common Prayer, as used by George Whitefield (1714–1770)"
+    },
+    "db_id": "P400-337"
+   }
+  },
+  {
+   "date": "2027-01-17",
+   "weekday": {
+    "ko": "일요일",
+    "en": "Sunday"
+   },
+   "title": {
+    "ko": "내가 원하노니",
+    "en": "I Am Willing"
+   },
+   "reading": {
+    "ko": "마태복음 8:1–13",
+    "en": "Matthew 8:1–13"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 8:1–3",
+     "en": "Matthew 8:1–3"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 나병환자에게 손을 내밀어 무엇을 하셨나요?",
+     "en": "What did Jesus do when He put out His hand toward the leper?"
+    },
+    {
+     "ko": "말씀만으로도 고치실 수 있는 예수님은 왜 그에게 손을 대셨을까요?",
+     "en": "Jesus could have healed with a word; why do you think He touched him?"
+    },
+    {
+     "ko": "\"내가 원하노니\"라고 하신 예수님은 우리 가정의 아픈 곳에 앞으로 무엇을 하실까요?",
+     "en": "Jesus said, \"I am willing\"; what will He do for the hurting places in our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 주님 앞에서는 모든 마음이 열려 있고, 모든 소원이 드러나며, 어떤 비밀도 숨길 수 없습니다. 성령의 감동으로 우리 마음의 생각을 깨끗하게 하여 주옵소서. 우리가 주님을 온전히 사랑하고, 주님의 거룩하신 이름을 합당하게 높이게 하옵소서. 우리 주 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "Almighty God, unto whom all hearts are open, all desires known, and from whom no secrets are hid; cleanse the thoughts of our hearts by the inspiration of your Holy Spirit, that we may perfectly love you, and worthily magnify your holy Name, through Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "조지 휫필드 (18세기 영국의 전도자)가 옮겨 쓴 공동기도서의 기도",
+     "en": "A collect of the Book of Common Prayer, as used by George Whitefield (1714–1770)"
+    },
+    "db_id": "P400-338"
+   }
+  },
+  {
+   "date": "2027-01-18",
+   "weekday": {
+    "ko": "월요일",
+    "en": "Monday"
+   },
+   "title": {
+    "ko": "우리의 병을 짊어지신 분",
+    "en": "He Bore Our Sicknesses"
+   },
+   "reading": {
+    "ko": "마태복음 8:14–22",
+    "en": "Matthew 8:14–22"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 8:14–17",
+     "en": "Matthew 8:14–17"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "베드로의 장모는 열병이 떠나간 뒤에 무엇을 했나요?",
+     "en": "What did Peter's mother-in-law do after the fever left her?"
+    },
+    {
+     "ko": "예수님이 우리의 연약한 것과 병을 짊어지셨다는 말은 무슨 뜻일까요?",
+     "en": "What do you think it means that He took our infirmities and bore our sicknesses?"
+    },
+    {
+     "ko": "날이 저문 뒤에도 병든 사람을 고치신 예수님은 우리가 기도하는 아픈 이에게 앞으로 무엇을 하실까요?",
+     "en": "Jesus healed the sick even when evening had come; what will He do for the sick person we are praying for?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "자비로우신 하나님, 생명과 건강을 주시는 주님, 주님의 종 (이름)에게, 그리고 주님이 주신 치료의 은사로 그를 돌보는 이들에게 복을 내려 주옵소서. 그의 몸과 마음이 건강을 되찾게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "O MERCIFUL God, giver of life and health; Bless, we pray thee, thy servant, [N.], and those who administer to him of thy healing gifts; that he may be restored to health of body and of mind; through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "공동기도서 (1928년판), 가정기도 「아픈 이의 회복을 위하여」",
+     "en": "The Book of Common Prayer (1928), Family Prayer, \"For the Recovery of a Sick Person\""
+    },
+    "db_id": "BCP-027"
+   }
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": {
+    "ko": "화요일",
+    "en": "Tuesday"
+   },
+   "title": {
+    "ko": "바람과 바다도 순종하는 분",
+    "en": "Even the Winds and the Sea Obey Him"
+   },
+   "reading": {
+    "ko": "마태복음 8:23–34",
+    "en": "Matthew 8:23–34"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 8:23–27",
+     "en": "Matthew 8:23–27"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "바다에 큰 놀이 일어났을 때 예수님은 무엇을 하고 계셨나요?",
+     "en": "What was Jesus doing when the great tempest arose on the sea?"
+    },
+    {
+     "ko": "제자들은 예수님이 배에 함께 계신데도 왜 무서워했을까요?",
+     "en": "Why do you think the disciples were afraid even though Jesus was in the boat with them?"
+    },
+    {
+     "ko": "바람과 바다를 잔잔하게 하신 예수님은 우리 가정이 만나는 풍랑에 앞으로 무엇을 하실까요?",
+     "en": "Jesus calmed the winds and the sea; what will He do in the storms our family meets?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "우리 구주 그리스도님, 모든 이해와 말을 뛰어넘는 주님의 평화로 우리를 굳세게 하시고, 모든 악 앞에서 두려워하지 않게 지켜 주옵소서. 영과 진리로 주님을 예배하는 참된 예배자들 가운데 우리를 세워 주옵소서. 영광과 다스림과 존귀가 거룩하신 삼위일체 하나님께 이제와 영원히 있습니다. 아멘.",
+     "en": "With your peace, O Christ our Savior, which passes all understanding and words, strengthen us and keep us fearless from all evil. Reckon us among your true worshipers, who worship you in spirit and in truth; for unto the most holy Trinity belong glory, dominion, and honor, now and ever. Amen."
+    },
+    "source": {
+     "ko": "아르메니아 교회의 옛 예배문",
+     "en": "Liturgy of the Armenian Church"
+    },
+    "db_id": "P400-394"
+   }
+  },
+  {
+   "date": "2027-01-20",
+   "weekday": {
+    "ko": "수요일",
+    "en": "Wednesday"
+   },
+   "title": {
+    "ko": "죄인을 부르러 오신 분",
+    "en": "He Came to Call Sinners"
+   },
+   "reading": {
+    "ko": "마태복음 9:1–13",
+    "en": "Matthew 9:1–13"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 9:10–13",
+     "en": "Matthew 9:10–13"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 누구와 함께 음식을 잡수셨나요?",
+     "en": "With whom did Jesus sit at the table?"
+    },
+    {
+     "ko": "예수님은 왜 자신을 의사에 비유하셨을까요?",
+     "en": "Why do you think Jesus compared Himself to a physician?"
+    },
+    {
+     "ko": "죄인을 부르러 오신 예수님은 우리 가정을 통해 앞으로 누구를 부르실까요?",
+     "en": "Jesus came to call sinners; whom will He call through our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "죄인의 친구이신 구주 예수님, 주님은 참 하나님이시면서도 기꺼이 다윗의 자손이 되시고 사람이 되셔서, 잃어버린 이들을 찾아 구원하셨습니다. 저에게 자비를 베풀어 주옵소서.",
+     "en": "Jesus, friend of sinners, Savior, who, though you are the true God, were pleased to become the Son of David, and to be made man, that you might seek and save those that were lost, have mercy upon me!"
+    },
+    "source": {
+     "ko": "조지 휫필드 (18세기 영국의 전도자)",
+     "en": "George Whitefield (1714–1770)"
+    },
+    "db_id": "XM-016"
+   }
+  },
+  {
+   "date": "2027-01-21",
+   "weekday": {
+    "ko": "목요일",
+    "en": "Thursday"
+   },
+   "title": {
+    "ko": "옷자락을 만진 여인",
+    "en": "The Woman Who Touched His Garment"
+   },
+   "reading": {
+    "ko": "마태복음 9:14–26",
+    "en": "Matthew 9:14–26"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 9:20–22",
+     "en": "Matthew 9:20–22"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "열두 해 동안 앓던 여자는 예수님의 무엇을 만졌나요?",
+     "en": "What did the woman who had suffered for twelve years touch?"
+    },
+    {
+     "ko": "그 여자는 왜 앞에서 말하지 않고 뒤로 와서 옷을 만졌을까요?",
+     "en": "Why do you think she came from behind and touched His garment instead of asking openly?"
+    },
+    {
+     "ko": "돌이켜 그 여자를 보신 예수님은 우리가 말하지 못한 아픔에 앞으로 무엇을 하실까요?",
+     "en": "Jesus turned around and saw her; what will He do with the hurts we have not been able to speak?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하시고 영원하신 하나님, 슬퍼하는 이들의 위로이시며 고난받는 이들의 힘이신 주님, 어떤 환난 가운데서든 부르짖는 이들의 기도가 주님께 이르게 하옵소서. 그들이 고난 속에서도 주님의 자비가 함께 있음을 알고 기뻐하게 하옵소서. 우리 주 그리스도의 이름으로 기도합니다.",
+     "en": "Almighty and everlasting God, the comfort of the sad, the strength of sufferers, let the prayers of those who cry out of any tribulation come unto you, that all may rejoice to find that your mercy is present with them in their afflictions, through Christ our Lord."
+    },
+    "source": {
+     "ko": "마빈 빈센트 (19세기 미국의 목회자)가 엮은 목회 기도서",
+     "en": "From Marvin R. Vincent (1834–1922), Minister's Handbook"
+    },
+    "db_id": "P400-295"
+   }
+  },
+  {
+   "date": "2027-01-22",
+   "weekday": {
+    "ko": "금요일",
+    "en": "Friday"
+   },
+   "title": {
+    "ko": "목자 없는 양 같은 무리",
+    "en": "Sheep Having No Shepherd"
+   },
+   "reading": {
+    "ko": "마태복음 9:27–38",
+    "en": "Matthew 9:27–38"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 9:35–38",
+     "en": "Matthew 9:35–38"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 무리를 보시고 어떤 마음이 드셨나요?",
+     "en": "How did Jesus feel when He saw the multitudes?"
+    },
+    {
+     "ko": "마태는 왜 무리가 목자 없는 양과 같다고 했을까요?",
+     "en": "Why do you think the multitudes are described as sheep having no shepherd?"
+    },
+    {
+     "ko": "추수하는 주인은 우리 가정을 앞으로 어떤 추수의 일에 보내실까요?",
+     "en": "To what part of His harvest will the Lord of the harvest send our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "구주여, 오셔서 주님의 나라를 온 세상에 넓히시고 모든 마음을 다스려 주옵소서. 저를 주님의 성전으로 삼으시고, 주님의 손에서 선한 일에 쓰이는 도구가 되는 영광을 주옵소서. 주님, 저의 큰 두 원수인 교만과 게으름에서 저를 건져 주옵소서. 저를 지키고 보호하여 주옵소서. 저는 길을 잃기 쉬운 양입니다. 제가 믿는 것은 주님의 능력이며, 제가 기대는 것은 주님의 힘입니다. 저는 아무것도 아니오니, 주님의 오른손으로 저를 붙들어 주옵소서.",
+     "en": "Saviour, come and extend your kingdom over all the world, sway your sceptre over all hearts! Make me your temple, and honour me by making me an instrument of good in your hands! Lord, save me from pride and from sloth, my two great enemies; keep me, oh, keep and preserve me! I am an erring sheep. It is in your power that I trust, upon your strength I rely; I am less than nothing, hold me by your own right hand!"
+    },
+    "source": {
+     "ko": "찰스 스펄전 (19세기 영국의 설교자), 자서전에 실린 기도",
+     "en": "Charles Spurgeon (1834–1892), from his Autobiography"
+    },
+    "db_id": "P400-281"
+   }
+  },
+  {
+   "date": "2027-01-23",
+   "weekday": {
+    "ko": "토요일",
+    "en": "Saturday"
+   },
+   "title": {
+    "ko": "거저 받았으니 거저 주라",
+    "en": "Freely You Have Received, Freely Give"
+   },
+   "reading": {
+    "ko": "마태복음 10:1–15",
+    "en": "Matthew 10:1–15"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 10:7–8",
+     "en": "Matthew 10:7–8"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 제자들에게 가면서 무엇을 전파하라고 하셨나요?",
+     "en": "What did Jesus tell the disciples to preach as they went?"
+    },
+    {
+     "ko": "\"거저 받았으니 거저 주라\"는 말씀은 무슨 뜻일까요?",
+     "en": "What do you think \"Freely you have received, freely give\" means?"
+    },
+    {
+     "ko": "우리에게 거저 주신 하나님은 우리 가정을 통해 앞으로 누구에게 거저 주실까요?",
+     "en": "God has given freely to us; to whom will He give freely through our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "복되신 아버지, 아버지는 누구보다 넉넉히 주시는 분이며, 그 주심으로 제가 아버지와 더 깊이 하나 되는 길을 가르쳐 주셨습니다. 예수님과 성령님을 선물로 주셨을 뿐 아니라, 날마다 광야의 만나처럼 선물로 저를 둘러싸 주십니다. 제가 가진 모든 것은 아버지의 것이며, 제 돈도 저는 맡은 사람일 뿐입니다. 아버지가 기뻐하시는 대로 쓰게 하시고, 주는 이의 기쁨을 맛보게 하옵소서. 탐심이 죄임을 분명히 보게 하시고, 그것을 더욱 미워하게 하옵소서. 말로 다할 수 없는 선물이신 분의 이름으로 찬양과 다스림이 영원히 있습니다. 아멘.",
+     "en": "Blessed Father, you are above all in gifts, and out of your giving you have taught me the way to a fuller identification of myself with you. Not only your gift of Jesus and your gift of the Spirit, but every day your gifts are about me like manna in the wilderness. All I have belongs to you, and of my money I am only a trustee. Command its use as shall please you and give me the experience of the giver’s joy. Let me see clearly the sin of covetousness and deepen my hatred of its practice. In the name of your unspeakable Gift be praise and dominion forever. Amen."
+    },
+    "source": {
+     "ko": "피터 에인슬리 (20세기 초 미국의 목회자)",
+     "en": "Peter Ainslie (1867–1934)"
+    },
+    "db_id": "P400-014"
+   }
+  },
+  {
+   "date": "2027-01-24",
+   "weekday": {
+    "ko": "일요일",
+    "en": "Sunday"
+   },
+   "title": {
+    "ko": "너희 속에서 말씀하시는 성령",
+    "en": "The Spirit Who Speaks in You"
+   },
+   "reading": {
+    "ko": "마태복음 10:16–23",
+    "en": "Matthew 10:16–23"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 10:19–20",
+     "en": "Matthew 10:19–20"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 제자들 속에서 말씀하시는 분이 누구라고 하시나요?",
+     "en": "Who does Jesus say will speak in the disciples?"
+    },
+    {
+     "ko": "예수님은 왜 어떻게 또는 무엇을 말할까 염려하지 말라고 하셨을까요?",
+     "en": "Why do you think Jesus told them not to worry about how or what they should speak?"
+    },
+    {
+     "ko": "우리 속에서 말씀하시는 아버지의 성령은 우리가 말하기 두려운 때에 앞으로 무엇을 하실까요?",
+     "en": "The Spirit of our Father speaks in us; what will He do when we are afraid to speak?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 주님은 우리가 위험 가운데서 늘 떨며, 육신이 연약하여 자주 걸려 넘어지는 것을 보십니다. 주님이 약속하신 힘과 도우심을 의지하는 법을 배우게 하옵소서. 그리하여 어떤 위험도 주저하지 않고 지나가며, 주님의 깃발 아래서 담대하고 굳세게 싸우게 하옵소서. 우리를 주님의 교회 안에서 더욱 하나로 모으시고, 모든 어려움과 싸움을 마친 뒤에는 독생자의 피로 얻게 하신 복된 하늘의 안식에 이르게 하옵소서. 아멘.",
+     "en": "Grant, Almighty God, that as you see that we continually tremble in the midst of dangers, and often stumble and fall through the infirmity of our flesh—O grant that we may learn so to rely on the strength and help which you promise to us, that we may not hesitate to pass through all kinds of dangers, and boldly and firmly to fight under your banner; and may we be thus gathered more and more into the unity of your Church, until having finished all our troubles and contests, we shall at length reach that blessed and celestial rest which has been obtained for us by the blood of your only begotten Son. Amen."
+    },
+    "source": {
+     "ko": "장 칼빈 (16세기 제네바의 종교개혁자), 소선지서 강의를 마치며 드린 기도",
+     "en": "John Calvin (1509–1564), prayer after a lecture on the Minor Prophets"
+    },
+    "db_id": "P400-176"
+   }
+  },
+  {
+   "date": "2027-01-25",
+   "weekday": {
+    "ko": "월요일",
+    "en": "Monday"
+   },
+   "title": {
+    "ko": "참새보다 귀한 너희",
+    "en": "Of More Value Than Many Sparrows"
+   },
+   "reading": {
+    "ko": "마태복음 10:24–33",
+    "en": "Matthew 10:24–33"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 10:29–31",
+     "en": "Matthew 10:29–31"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 아버지께서 우리의 무엇까지 다 세셨다고 하시나요?",
+     "en": "What does Jesus say the Father has numbered?"
+    },
+    {
+     "ko": "예수님은 왜 작은 참새 이야기를 하셨을까요?",
+     "en": "Why do you think Jesus spoke about small sparrows?"
+    },
+    {
+     "ko": "참새 한 마리도 돌보시는 아버지는 두려워하는 우리를 앞으로 어떻게 돌보실까요?",
+     "en": "The Father cares for even one sparrow; how will He care for us when we are afraid?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하신 하나님, 세상이 어지럽고 혼란스러울 때 사탄은 우리를 참된 믿음에서 멀어지게 하려 합니다. 그때에도 주님이 우리를 돌보고 계심을 알게 하옵소서. 세상에서 보이는 것으로는 그것을 느끼지 못할지라도, 주님의 말씀을 의지하여 주님이 언제나 우리를 지켜보고 계심을 의심하지 않게 하옵소서. 이 확신에 힘입어 우리를 부르신 길을 계속 걷게 하옵소서.",
+     "en": "Grant, Almighty God, that as Satan strives to draw us away from every attention to true religion, when things in the world are in a state of disorder and confusion—O grant that we may know that you care for us. And if we do not perceive this by what we find in the world, may we rely on your Word, and not doubt that you ever watch over our safety; and being supported by this confidence, may we ever go on in the course of our calling."
+    },
+    "source": {
+     "ko": "장 칼빈 (16세기 제네바의 종교개혁자), 소선지서 강의를 마치며 드린 기도",
+     "en": "John Calvin (1509–1564), prayer after a lecture on the Minor Prophets"
+    },
+    "db_id": "P400-214"
+   }
+  },
+  {
+   "date": "2027-01-26",
+   "weekday": {
+    "ko": "화요일",
+    "en": "Tuesday"
+   },
+   "title": {
+    "ko": "냉수 한 그릇",
+    "en": "A Cup of Cold Water"
+   },
+   "reading": {
+    "ko": "마태복음 10:34–42",
+    "en": "Matthew 10:34–42"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 10:40–42",
+     "en": "Matthew 10:40–42"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "42절에서 작은 자에게 주는 것은 무엇인가요?",
+     "en": "What is given to one of these little ones in verse 42?"
+    },
+    {
+     "ko": "예수님은 왜 냉수 한 그릇처럼 작은 일을 말씀하셨을까요?",
+     "en": "Why do you think Jesus spoke of something as small as a cup of cold water?"
+    },
+    {
+     "ko": "작은 섬김도 잊지 않으시는 주님은 우리 집의 작은 손길을 앞으로 어떻게 쓰실까요?",
+     "en": "The Lord does not forget even small acts of service; how will He use the small kindnesses of our home?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "주님, 주님의 영광스러운 위엄이 우리 위에 머물게 하시고, 우리 손이 하는 일을 이끌어 주옵소서. 주님의 종들을 은혜로 돌아보시고, 주님의 빛으로 우리 안에 선한 일이 시작되게 인도하여 주옵소서.",
+     "en": "Let your glorious majesty, O Lord, be upon us, and guide the work of our hands. Look graciously upon your servants, and with your light direct the beginnings of good works in us."
+    },
+    "source": {
+     "ko": "옛 교회의 시편 기도 (닐과 리틀데일의 시편 주석에 실림)",
+     "en": "An old psalm collect (in Neale and Littledale, A Commentary on the Psalms)"
+    },
+    "db_id": "XM-041"
+   }
+  },
+  {
+   "date": "2027-01-27",
+   "weekday": {
+    "ko": "수요일",
+    "en": "Wednesday"
+   },
+   "title": {
+    "ko": "오실 그이가 당신이오니이까",
+    "en": "Are You the Coming One?"
+   },
+   "reading": {
+    "ko": "마태복음 11:1–6",
+    "en": "Matthew 11:1–6"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 11:2–5",
+     "en": "Matthew 11:2–5"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 요한의 제자들에게 무엇을 가서 알리라고 하셨나요?",
+     "en": "What did Jesus tell John's disciples to go and tell him?"
+    },
+    {
+     "ko": "옥에 갇힌 요한은 왜 \"오실 그이가 당신이오니이까\" 하고 물었을까요?",
+     "en": "Why do you think John, in prison, asked, \"Are You the Coming One?\""
+    },
+    {
+     "ko": "맹인을 보게 하시고 가난한 자에게 복음을 전하신 예수님은 기다리다 지친 우리에게 앞으로 무엇을 하실까요?",
+     "en": "Jesus gave sight to the blind and preached the gospel to the poor; what will He do for us when we are weary of waiting?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "주 예수님, 주님은 세상의 빛이시며, 가까이할 수 없는 빛의 광채이십니다. 주님 안에서 우리는 하나님의 빛을 봅니다. 주님의 얼굴에서 하나님의 사랑과 영광을 아는 빛이 우리에게 비쳐 옵니다. 그리고 주님은 우리의 것, 우리의 빛이며 우리의 구원이십니다. 주님과 함께라면 결코 어둠 속을 걷지 않는다는 것을 더 굳게 믿도록 가르쳐 주옵소서. 주님 안에서 누리는 기쁨이, 주님이 우리의 전부이심을 보여 주는 증거가 되게 하시고, 주님이 원하시는 모든 일을 행할 힘이 되게 하옵소서. 아멘.",
+     "en": "Lord Jesus, you are the light of the world, the effulgence of the unapproachable light, in whom we see the light of God. From your countenance radiates upon us the illumination of the knowledge of the love and glory of God. And you are ours, our light and our salvation. O teach us to believe more firmly that with you we can never walk in the darkness. Let gladness in you be the proof that you are all to us, and our strength to do all that you would have us do. Amen."
+    },
+    "source": {
+     "ko": "앤드루 머리 (19세기 남아프리카의 목회자), The New Life",
+     "en": "Andrew Murray (1828–1917), The New Life"
+    },
+    "db_id": "XM-049"
+   }
+  },
+  {
+   "date": "2027-01-28",
+   "weekday": {
+    "ko": "목요일",
+    "en": "Thursday"
+   },
+   "title": {
+    "ko": "길을 준비하는 사람",
+    "en": "The One Who Prepares the Way"
+   },
+   "reading": {
+    "ko": "마태복음 11:7–19",
+    "en": "Matthew 11:7–19"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 11:7–10",
+     "en": "Matthew 11:7–10"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 요한을 선지자보다 어떤 사람이라고 하셨나요?",
+     "en": "Jesus said John was more than what?"
+    },
+    {
+     "ko": "하나님은 왜 예수님보다 앞서 길을 준비하는 사람을 보내셨을까요?",
+     "en": "Why do you think God sent a messenger ahead of Jesus to prepare the way?"
+    },
+    {
+     "ko": "길을 미리 준비하시는 하나님은 우리 가정의 앞길에 앞으로 무엇을 준비하실까요?",
+     "en": "God prepares the way beforehand; what will He prepare on the road ahead of our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "하나님, 주님은 온유한 이를 바른길로 인도하시고 경건한 이에게 어둠 속에 빛을 비추십니다. 의심스럽고 확신이 없는 모든 순간에 주님이 우리에게 원하시는 일을 여쭙는 은혜를 주옵소서. 지혜의 성령께서 모든 그릇된 선택에서 우리를 건지시고, 주님의 빛 안에서 빛을 보며 주님의 곧은길에서 넘어지지 않게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "O GOD, by whom the meek are guided in judgment, and light riseth up in darkness for the godly; Grant us, in all our doubts and uncertainties, the grace to ask what thou wouldest have us to do, that the Spirit of Wisdom may save us from all false choices, and that in thy light we may see light, and in thy straight path may not stumble; through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "공동기도서 (1928년판), 가정기도 「인도하심을 구하며」",
+     "en": "The Book of Common Prayer (1928), Family Prayer, \"For Guidance\""
+    },
+    "db_id": "BCP-020"
+   }
+  },
+  {
+   "date": "2027-01-29",
+   "weekday": {
+    "ko": "금요일",
+    "en": "Friday"
+   },
+   "title": {
+    "ko": "내게로 오라",
+    "en": "Come to Me"
+   },
+   "reading": {
+    "ko": "마태복음 11:20–30",
+    "en": "Matthew 11:20–30"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 11:28–30",
+     "en": "Matthew 11:28–30"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 누구에게 다 자기에게로 오라고 하시나요?",
+     "en": "Whom does Jesus invite to come to Him?"
+    },
+    {
+     "ko": "쉬게 하겠다고 하신 예수님은 왜 멍에를 메라고도 하셨을까요?",
+     "en": "Jesus promises rest; why do you think He also says, \"Take My yoke upon you\"?"
+    },
+    {
+     "ko": "마음이 온유하고 겸손하신 예수님은 우리 가정의 무거운 짐에 앞으로 무엇을 하실까요?",
+     "en": "Jesus is gentle and lowly in heart; what will He do with the heavy burdens of our family?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "평강의 하나님, 주님은 돌이켜 쉬는 데에 구원이 있고, 잠잠히 신뢰하는 데에 우리의 힘이 있다고 가르쳐 주셨습니다. 성령의 능력으로 우리를 주님 앞으로 이끄셔서, 가만히 있어 주님이 하나님이심을 알게 하옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "O GOD of peace, who hast taught us that in returning and rest we shall be saved, in quietness and in confidence shall be our strength; By the might of thy Spirit lift us, we pray thee, to thy presence, where we may be still and know that thou art God; through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "공동기도서 (1928년판), 가정기도 「고요한 신뢰를 구하며」",
+     "en": "The Book of Common Prayer (1928), Family Prayer, \"For Quiet Confidence\""
+    },
+    "db_id": "BCP-019"
+   }
+  },
+  {
+   "date": "2027-01-30",
+   "weekday": {
+    "ko": "토요일",
+    "en": "Saturday"
+   },
+   "title": {
+    "ko": "안식일에 선을 행하시는 분",
+    "en": "Doing Good on the Sabbath"
+   },
+   "reading": {
+    "ko": "마태복음 12:1–13",
+    "en": "Matthew 12:1–13"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 12:9–13",
+     "en": "Matthew 12:9–13"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "예수님은 한쪽 손 마른 사람에게 무엇이라고 말씀하셨나요?",
+     "en": "What did Jesus say to the man who had a withered hand?"
+    },
+    {
+     "ko": "예수님은 왜 구덩이에 빠진 양 이야기를 하셨을까요?",
+     "en": "Why do you think Jesus spoke about a sheep that falls into a pit?"
+    },
+    {
+     "ko": "안식일에 선을 행하신 예수님은 우리 가정의 쉬는 날을 앞으로 어떻게 쓰실까요?",
+     "en": "Jesus did good on the Sabbath; how will He use our family's days of rest?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "전능하시고 지극히 거룩하시며 지극히 높으신 하나님, 가장 높은 선이시며 모든 선이시고 온전한 선이신 주님, 오직 주님만 선하십니다. 모든 찬양과 모든 영광과 모든 감사와 모든 존귀와 모든 송축을 주님께 드립니다. 우리는 모든 좋은 것을 언제나 주님께 돌려 드리겠습니다. 아멘.",
+     "en": "Almighty, most holy, most high, and supreme God, highest good, all good, wholly good, who alone are good. To you we render all praise, all glory, all thanks, all honor, all blessing, and we shall always refer all good to you. Amen."
+    },
+    "source": {
+     "ko": "아시시의 프란치스코 (13세기 이탈리아의 수도자)",
+     "en": "Francis of Assisi (c. 1181–1226)"
+    },
+    "db_id": "P400-221"
+   }
+  },
+  {
+   "date": "2027-01-31",
+   "weekday": {
+    "ko": "일요일",
+    "en": "Sunday"
+   },
+   "title": {
+    "ko": "상한 갈대를 꺾지 않으시는 분",
+    "en": "A Bruised Reed He Will Not Break"
+   },
+   "reading": {
+    "ko": "마태복음 12:14–21",
+    "en": "Matthew 12:14–21"
+   },
+   "passage": {
+    "ref": {
+     "ko": "마태복음 12:18–21",
+     "en": "Matthew 12:18–21"
+    },
+    "text": {
+     "ko": null,
+     "en": null
+    },
+    "version": {
+     "ko": "개역개정",
+     "en": "NKJV"
+    }
+   },
+   "questions": [
+    {
+     "ko": "하나님의 종은 상한 갈대와 꺼져 가는 심지를 어떻게 하신다고 하나요?",
+     "en": "What will God's Servant not do to a bruised reed and smoking flax?"
+    },
+    {
+     "ko": "상한 갈대와 꺼져 가는 심지는 어떤 사람을 가리킬까요?",
+     "en": "What kind of person do you think the bruised reed and the smoking flax stand for?"
+    },
+    {
+     "ko": "상한 갈대를 꺾지 않으시는 예수님은 우리 가운데 지친 사람에게 앞으로 무엇을 하실까요?",
+     "en": "Jesus will not break a bruised reed; what will He do for the one among us who is worn out?"
+    }
+   ],
+   "prayer": {
+    "text": {
+     "ko": "하늘에 계신 아버지, 마음의 어둠 속에서 살아가는 아버지의 모든 자녀에게 자비를 베풀어 주옵소서. 그들의 마음에 힘을 되찾아 주시고 영혼에 밝은 기운을 돌려주시며, 건강과 평안을 주옵소서. 우리 주 예수 그리스도의 이름으로 기도합니다. 아멘.",
+     "en": "O HEAVENLY Father, we beseech thee to have mercy upon all thy children who are living in mental darkness. Restore them to strength of mind and cheerfulness of spirit, and give them health and peace; through Jesus Christ our Lord. Amen."
+    },
+    "source": {
+     "ko": "공동기도서 (1928년판), 가정기도 「마음의 어둠 속에 있는 이들을 위하여」",
+     "en": "The Book of Common Prayer (1928), Family Prayer, \"For Those in Mental Darkness\""
+    },
+    "db_id": "BCP-031"
+   }
+  }
+ ]
+}
